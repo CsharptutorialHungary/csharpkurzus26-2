@@ -1,0 +1,49 @@
+using ShoppingList.App.Models;
+
+namespace ShoppingList.App.Services;
+
+public sealed class ShoppingListService(List<ShoppingItem> items)
+{
+    public IReadOnlyList<ShoppingItem> Items => items;
+
+    public List<ShoppingItem> GetItemsToBuy()
+    {
+        return items
+            .Where(item => !item.IsPurchased)
+            .OrderBy(item => item.Name)
+            .ToList();
+    }
+
+    public Dictionary<string, decimal> GetTotalPriceByCategory()
+    {
+        return items
+            .GroupBy(item => item.Category)
+            .OrderBy(group => group.Key)
+            .ToDictionary(group => group.Key, group => group.Sum(item => item.TotalPrice));
+    }
+
+    public decimal GetRemainingCost()
+    {
+        return items
+            .Where(item => !item.IsPurchased)
+            .Sum(item => item.TotalPrice);
+    }
+
+    public ShoppingItem? GetMostExpensiveItem()
+    {
+        return items
+            .OrderByDescending(item => item.TotalPrice)
+            .FirstOrDefault();
+    }
+
+    public void MarkAsPurchased(string itemName)
+    {
+        int itemIndex = items.FindIndex(item => item.Name.Equals(itemName, StringComparison.OrdinalIgnoreCase));
+        if (itemIndex < 0)
+        {
+            throw new InvalidOperationException($"Nincs ilyen tétel a listán: {itemName}");
+        }
+
+        items[itemIndex] = items[itemIndex] with { IsPurchased = true };
+    }
+}
