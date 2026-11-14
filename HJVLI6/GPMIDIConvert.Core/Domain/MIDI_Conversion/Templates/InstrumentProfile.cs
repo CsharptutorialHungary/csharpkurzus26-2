@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 
 using GPMIDIConvert.Core.Domain.Storage;
@@ -30,7 +31,7 @@ public abstract class InstrumentProfile
 
         foreach (var note in track.Notes)
         {
-            ProcessNoteArticulation(note, newEventList);
+            ProcessNoteArticulation(track, note, newEventList);
         }
 
         var sorted = newEventList
@@ -59,7 +60,7 @@ public abstract class InstrumentProfile
         ));
     }
 
-    public virtual void ProcessNoteArticulation(GuitarProNote note, List<MIDIEvent> eventList)
+    public virtual void ProcessNoteArticulation(GuitarProTrack track, GuitarProNote note, List<MIDIEvent> eventList)
     {
         if (note.Articulations is null || note.Articulations.Count == 0)
         {
@@ -67,16 +68,55 @@ public abstract class InstrumentProfile
             return;
         }
 
+        GuitarProNote processedNote = note;
+
         foreach (var articulation in note.Articulations)
         {
-            switch (articulation)
+            if (articulation is LetRingArticulation)
             {
-                default:
-                    break;
+                long newEndTick = LetRingExtend(track, note);
+                processedNote = processedNote with
+                {
+                    DurationTicks = newEndTick - note.StartTick
+                };
             }
         }
 
-        AddNote(eventList, note);
+        AddNote(eventList, processedNote);
 
+    }
+
+    public static long LetRingExtend(GuitarProTrack track, GuitarProNote note)
+    {
+        long newEndTick = note.StartTick + note.DurationTicks;
+
+        if (note.Articulations is null || !note.Articulations.Any(a => a is LetRingArticulation))
+        {
+            return newEndTick;
+        }
+
+        var notesWithGreaterStartTick = track.Notes.Where(n => n.StartTick > note.StartTick).OrderBy(n => n.StartTick);
+
+        foreach (var next in notesWithGreaterStartTick)
+        {
+            if (next.StringNumber == note.StringNumber)
+            {
+                newEndTick = Math.Max(note.StartTick + 1, next.StartTick - 1);
+                break;
+            }
+
+            if (next.Articulations is null || !next.Articulations.Any(a => a is LetRingArticulation))
+            {
+                newEndTick = Math.Max(note.StartTick + 1, next.StartTick - 1);
+                break;
+            }
+            long nextEndTick = next.StartTick + next.DurationTicks;
+            if (nextEndTick > newEndTick)
+            {
+                newEndTick = nextEndTick;
+            }
+        }
+
+        return newEndTick;
     }
 }

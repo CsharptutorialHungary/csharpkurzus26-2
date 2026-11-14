@@ -13,8 +13,9 @@ using GPMIDIConvert.Core.Domain.Storage.Interfaces;
 using GPMIDIConvert.Core.FileReader.GPIF_Extraction;
 using GPMIDIConvert.Core.Serialization;
 
-string gpFilePath = Path.Combine(AppContext.BaseDirectory, @"..\..\..\TestFiles\Welcome to Guitar Tab Player.gp");
-string midiOutputPath = Path.Combine(AppContext.BaseDirectory, @"..\..\..\TestFiles\Welcome to Guitar Tab Player.mid");
+string gpFilePath1 = Path.Combine(AppContext.BaseDirectory, @"..\..\..\TestFiles\Welcome to Guitar Tab Player.gp");
+string gpFilePath2 = Path.Combine(AppContext.BaseDirectory, @"..\..\..\TestFiles\Creed-Inside Us All.gp");
+string midiOutputPath = Path.Combine(AppContext.BaseDirectory, @"..\..\..\TestFiles\Output.mid");
 
 var extractor = new GPIFExtractor();
 var deserializer = new GPIFDeserializer();
@@ -23,7 +24,7 @@ var noteScraper = new GPNoteScraper();
 
 var builder = new EventCollectionBuilder(extractor, deserializer, calculator, noteScraper);
 const int tpqn = 480;
-GuitarProScore score = builder.BuildScoreFromFile(gpFilePath, tpqn);
+GuitarProScore score = builder.BuildScoreFromFile(gpFilePath2, tpqn);
 
 
 
