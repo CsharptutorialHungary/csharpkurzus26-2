@@ -3,7 +3,6 @@ using FinanceTracker.Core.Persistence;
 
 namespace FinanceTracker.Tests.Stubs;
 
-
 // fájlrendszer nélkül memóriában tárol, így a service tesztjei gyorsak.
 public sealed class InMemoryTransactionRepository : ITransactionRepository
 {
@@ -13,16 +12,19 @@ public sealed class InMemoryTransactionRepository : ITransactionRepository
 
     public int SaveCallCount { get; private set; }
 
-    // Ha be van állítva, minden betöltés és mentés ezt a kivételt dobja.
-    public Exception? ExceptionToThrow { get; set; }
+    // Ha be van állítva, a betöltés ezt a kivételt dobja.
+    public Exception? LoadException { get; set; }
+
+    // Ha be van állítva, a mentés ezt a kivételt dobja.
+    public Exception? SaveException { get; set; }
 
     public Task<IReadOnlyList<Transaction>> LoadAsync(CancellationToken cancellationToken = default)
     {
         LoadCallCount++;
 
-        if (ExceptionToThrow is not null)
+        if (LoadException is not null)
         {
-            throw ExceptionToThrow;
+            throw LoadException;
         }
 
         return Task.FromResult<IReadOnlyList<Transaction>>(Stored.ToList());
@@ -32,9 +34,9 @@ public sealed class InMemoryTransactionRepository : ITransactionRepository
     {
         SaveCallCount++;
 
-        if (ExceptionToThrow is not null)
+        if (SaveException is not null)
         {
-            throw ExceptionToThrow;
+            throw SaveException;
         }
 
         List<Transaction> copy = transactions.ToList();

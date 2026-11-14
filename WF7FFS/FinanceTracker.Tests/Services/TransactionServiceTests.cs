@@ -85,7 +85,7 @@ public class TransactionServiceTests
         });
     }
 
-    // Lekérdezés 
+    // Lekérdezés
 
     [Test]
     public void Transactions_AreOrderedByDateRegardlessOfInsertionOrder()
@@ -279,7 +279,7 @@ public class TransactionServiceTests
     {
         Transaction existing = CreateExpense();
         _service.Add(existing);
-        _repository.ExceptionToThrow = new DataAccessException("Sérült fájl.");
+        _repository.LoadException = new DataAccessException("Sérült fájl.");
 
         Assert.ThrowsAsync<DataAccessException>(async () => await _service.LoadAsync());
 
@@ -324,7 +324,7 @@ public class TransactionServiceTests
     public void SaveAsync_RepositoryFails_KeepsUnsavedFlag()
     {
         _service.Add(CreateExpense());
-        _repository.ExceptionToThrow = new DataAccessException("Nincs jogosultság.");
+        _repository.SaveException = new DataAccessException("Nincs jogosultság.");
 
         Assert.ThrowsAsync<DataAccessException>(async () => await _service.SaveAsync());
 

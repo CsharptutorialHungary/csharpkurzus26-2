@@ -1,49 +1,50 @@
-using FinanceTracker.Core.Exceptions;
-using FinanceTracker.Core.Models;
+using System.Text;
+
+using FinanceTracker.Client;
 using FinanceTracker.Core.Persistence;
-using FinanceTracker.Core.Queries;
 using FinanceTracker.Core.Services;
 
-// Dummy
-Console.OutputEncoding = System.Text.Encoding.UTF8;
+using Microsoft.Extensions.DependencyInjection;
 
-string filePath = Path.Combine(Path.GetTempPath(), "FinanceTracker-demo", "step3.json");
-File.Delete(filePath);
+ConfigureConsole();
+
+// Adatfájl: első parancssori argumentum, vagy a felhasználó AppData mappája.
+string dataFilePath = args.Length > 0
+    ? args[0]
+    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FinanceTracker", "transactions.json");
+
+// Dependency Injection
+ServiceCollection services = new();
+services.AddSingleton<ITransactionRepository>(_ => new JsonTransactionRepository(dataFilePath));
+services.AddSingleton<TransactionService>();
+services.AddSingleton(_ => new InputHelper(Console.In, Console.Out));
+services.AddSingleton(_ => new ConsoleRenderer(Console.Out, useColors: true));
+services.AddSingleton<ConsoleMenu>();
 
 try
 {
-    TransactionService service = new(new JsonTransactionRepository(filePath));
-    await service.LoadAsync();
+    // ServiceProvider IDisposable
+    using ServiceProvider provider = services.BuildServiceProvider();
 
-    service.Add(Transaction.Create(new DateOnly(2026, 9, 1), 450000m, TransactionType.Income, "Fizetés", "Szeptemberi bér"));
-    service.Add(Transaction.Create(new DateOnly(2026, 9, 12), 18500m, TransactionType.Expense, "Étkezés", "Heti bevásárlás"));
-    service.Add(Transaction.Create(new DateOnly(2026, 9, 20), 7200m, TransactionType.Expense, "étkezés", "Pékség"));
-    service.Add(Transaction.Create(new DateOnly(2026, 10, 3), 120000m, TransactionType.Expense, "Rezsi", "Albérlet"));
-    service.Add(Transaction.Create(new DateOnly(2026, 10, 9), 2490m, TransactionType.Expense, "Szórakozás", "Mozi"));
-
-    Console.WriteLine("Kiadások kategóriánként:");
-    foreach (CategorySummary summary in service.Transactions.Expenses().SummarizeByCategory())
-    {
-        Console.WriteLine($"  {summary.Category,-12} {summary.Total,10:N0} Ft  ({summary.Count} db, átlag {summary.Average:N0} Ft)");
-    }
-
-    Console.WriteLine("Havi egyenleg:");
-    foreach (MonthlySummary month in service.Transactions.MonthlySummaries())
-    {
-        Console.WriteLine($"  {month.Year}.{month.Month:00}  bevétel {month.TotalIncome:N0}  kiadás {month.TotalExpense:N0}  egyenleg {month.Balance:N0} Ft");
-    }
-
-    Console.WriteLine($"Legnagyobb kiadás: {service.Transactions.LargestExpense()?.Description}");
-
-    service.Undo();
-    Console.WriteLine($"Visszavonás után {service.Transactions.Count} tranzakció van, mentetlen változás: {service.HasUnsavedChanges}");
-
-    await service.SaveAsync();
-    Console.WriteLine($"Mentve, mentetlen változás: {service.HasUnsavedChanges}");
-
-    service.Remove(Guid.NewGuid());
+    ConsoleMenu menu = provider.GetRequiredService<ConsoleMenu>();
+    await menu.RunAsync();
 }
-catch (FinanceTrackerException ex)
+catch (Exception ex)
 {
-    Console.WriteLine($"Hiba: {ex.Message}");
+    // Végső exception kezelő: a várt hibákat a menü kezeli, ide csak az ismeretlen hibák jutnak.
+    Console.WriteLine($"Váratlan hiba: {ex.Message}");
+    Environment.ExitCode = 1;
+}
+
+static void ConfigureConsole()
+{
+    try
+    {
+        Console.OutputEncoding = Encoding.UTF8;
+        Console.InputEncoding = Encoding.UTF8;
+    }
+    catch (IOException)
+    {
+        // Nincs csatlakoztatott konzol.
+    }
 }
