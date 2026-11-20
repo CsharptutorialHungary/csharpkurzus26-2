@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime;
 using System.Text;
 using System.Threading.Channels;
 
+using GPMIDIConvert.Core.Domain.Configs.LibraryConfigs.Shreddage;
 using GPMIDIConvert.Core.Domain.Storage;
 
 using static GPMIDIConvert.Core.Domain.MIDI_Conversion.Templates.Library_Templates.Shreddage.ShreddageThreeJupiter;
@@ -11,7 +13,19 @@ namespace GPMIDIConvert.Core.Domain.MIDI_Conversion.Templates.Library_Templates.
 
 public class ShreddageThreeJupiter : InstrumentProfile
 {
+    private readonly ShreddageThreeJupiterConfig _config;
     public override string LibraryName => "Shreddage 3 Jupiter";
+
+    public ShreddageThreeJupiter(ShreddageThreeJupiterConfig? config)
+    {
+        if (config != null)
+        {
+            _config = config;
+        } else
+        {
+            _config = new ShreddageThreeJupiterConfig();
+        }
+    }
 
     public static class KeySwitches
     {
