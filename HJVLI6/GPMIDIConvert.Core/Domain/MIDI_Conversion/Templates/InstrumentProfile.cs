@@ -4,18 +4,24 @@ using System.Diagnostics;
 using System.Text;
 
 using GPMIDIConvert.Core.Domain.Storage;
+using GPMIDIConvert.Core.Domain.Tunings;
+
+using Spectre.Console;
 
 namespace GPMIDIConvert.Core.Domain.MIDI_Conversion.Templates;
 
 public abstract class InstrumentProfile
 {
     public abstract string LibraryName { get; }
+    public abstract GuitarTuning Tuning { get; }
 
     public MIDIScore TranslateScore(GuitarProScore score, int ticksPerQuarterNote)
     {
-        var midiTracks = new List<MIDITrack>(score.Tracks.Count);
+        List<GuitarProTrack> tracksCompatible = ValidateScoreTuning(score);
 
-        foreach (var gpTrack in score.Tracks)
+        var midiTracks = new List<MIDITrack>(tracksCompatible.Count);
+
+        foreach (var gpTrack in tracksCompatible)
         {
             midiTracks.Add(CreateTracks(gpTrack));
         }
@@ -31,7 +37,9 @@ public abstract class InstrumentProfile
 
         foreach (var note in track.Notes)
         {
-            ProcessNoteArticulation(track, note, newEventList);
+            int remappedChannel = RemapNoteToMIDIChannel(track, note);
+
+            ProcessNoteArticulation(track, note, remappedChannel, newEventList);
         }
 
         var sorted = newEventList
@@ -41,9 +49,8 @@ public abstract class InstrumentProfile
         return new MIDITrack(track.TrackID, track.Name, sorted);
     }
 
-    public static void AddNote(List<MIDIEvent> eventList, GuitarProNote note)
+    public static void AddNote(List<MIDIEvent> eventList, GuitarProNote note, int channel)
     {
-        int channel = note.StringNumber;
 
         eventList.Add(new NoteOnMIDIEvent(
             AbsoluteTick: note.StartTick,
@@ -60,11 +67,11 @@ public abstract class InstrumentProfile
         ));
     }
 
-    public virtual void ProcessNoteArticulation(GuitarProTrack track, GuitarProNote note, List<MIDIEvent> eventList)
+    public virtual void ProcessNoteArticulation(GuitarProTrack track, GuitarProNote note, int channel, List<MIDIEvent> eventList)
     {
         if (note.Articulations is null || note.Articulations.Count == 0)
         {
-            AddNote(eventList, note);
+            AddNote(eventList, note, channel);
             return;
         }
 
@@ -82,7 +89,7 @@ public abstract class InstrumentProfile
             }
         }
 
-        AddNote(eventList, processedNote);
+        AddNote(eventList, processedNote, channel);
 
     }
 
@@ -118,5 +125,196 @@ public abstract class InstrumentProfile
         }
 
         return newEndTick;
+    }
+
+    public int RemapNoteToMIDIChannel(GuitarProTrack track, GuitarProNote note)
+    {
+        List<GuitarString> trackStrings = track.Tuning.Strings.OrderByDescending(str => str.MidiPitch).ToList();
+
+        List<GuitarString> libraryStrings = Tuning.Strings.OrderByDescending(str => str.MidiPitch).ToList();
+
+        int sortedIndex = trackStrings.FindIndex(str => str.StringIndex == note.StringNumber);
+
+        if (sortedIndex < 0)
+        {
+            throw new InvalidOperationException($"String index {note.StringNumber} does not exist in track '{track.Name}'.");
+        }
+
+        if (sortedIndex >= libraryStrings.Count)
+        {
+            sortedIndex = libraryStrings.Count - 1;
+        }
+
+        GuitarString targetString = libraryStrings[sortedIndex];
+        return targetString.StringIndex - 1;
+    }
+
+    public virtual int IsTrackTuningCompatible(GuitarProTrack track)
+    {
+        List<GuitarString> trackStrings = track.Tuning.Strings.OrderByDescending(str => str.MidiPitch).ToList();
+
+        List<GuitarString> libraryStrings = Tuning.Strings.OrderByDescending(str => str.MidiPitch).ToList();
+
+        if (trackStrings.Count > libraryStrings.Count)
+        {
+            return 4;
+        }
+
+
+        var trackToLibraryString = new Dictionary<int, GuitarString>(trackStrings.Count);
+
+        bool hasLowerTrackPitch = false;
+
+        for (int i = 0; i < trackStrings.Count; i++)
+        {
+            GuitarString trackString = trackStrings[i];
+            GuitarString libraryString = libraryStrings[i];
+
+            if (trackString.MidiPitch > libraryString.MidiPitch)
+            {
+                return 4;
+            }
+
+            if (trackString.MidiPitch < libraryString.MidiPitch)
+            {
+                hasLowerTrackPitch = true;
+            }
+
+            trackToLibraryString[trackString.StringIndex] = libraryString;
+        }
+
+
+        if (track.Notes is not null)
+        {
+            foreach (var note in track.Notes)
+            {
+                if (!trackToLibraryString.TryGetValue(note.StringNumber, out GuitarString? libraryString))
+                {
+                    return 4;
+                }
+
+                if (note.MidiPitch > libraryString.MidiPitch + libraryString.maxFret)
+                {
+                    return 4;
+                }
+            }
+        }
+
+        if (hasLowerTrackPitch)
+        {
+
+            GuitarString lowestLibraryString = libraryStrings[libraryStrings.Count - 1];
+
+            if (track.Notes is not null)
+            {
+                foreach (var note in track.Notes)
+                {
+                    if (note.MidiPitch < lowestLibraryString.MidiPitch)
+                    {
+                        return 3;
+                    }
+                }
+            }
+
+            return 2;
+        }
+
+        if (libraryStrings.Count > trackStrings.Count)
+        {
+            return 1;
+        }
+
+        return 0;
+    }
+
+    public List<GuitarProTrack> ValidateScoreTuning(GuitarProScore score)
+    {
+        var lowerTuningTracks = new List<GuitarProTrack>();
+        var unsupportedRangeTracks = new List<GuitarProTrack>();
+        var incompatibleTracks = new List<GuitarProTrack>();
+
+        foreach (var track in score.Tracks)
+        {
+            int compatibilityCode = IsTrackTuningCompatible(track);
+
+            switch (compatibilityCode)
+            {
+                case 2:
+                    lowerTuningTracks.Add(track);
+                    break;
+                case 3:
+                    unsupportedRangeTracks.Add(track);
+                    break;
+                case 4:
+                    incompatibleTracks.Add(track);
+                    break;
+            }
+        }
+
+        if (lowerTuningTracks.Count == 0 && unsupportedRangeTracks.Count == 0 && incompatibleTracks.Count == 0)
+        {
+            return score.Tracks;
+        }
+
+        RenderWarningPanels(lowerTuningTracks, unsupportedRangeTracks, incompatibleTracks);
+
+        var flaggedTrackIds = lowerTuningTracks.Concat(unsupportedRangeTracks).Concat(incompatibleTracks).Select(t => t.TrackID).ToList();
+
+        string choice = AnsiConsole.Prompt(
+            new SelectionPrompt<string>()
+                .Title($"[yellow]Some tracks do not match {Markup.Escape(LibraryName)}'s native tuning. How would you like to proceed?[/]")
+                .AddChoices(
+                    "Skip flagged tracks",
+                    "Translate all tracks anyway"
+                ));
+
+        if (choice == "Skip flagged tracks")
+        {
+            return score.Tracks.Where(trk => !flaggedTrackIds.Contains(trk.TrackID)).ToList();
+        }
+
+        return score.Tracks;
+    }
+
+    private static void RenderWarningPanels(List<GuitarProTrack> lowerTuningTracks, List<GuitarProTrack> unsupportedRangeTracks, List<GuitarProTrack> incompatibleTracks)
+    {
+        if (lowerTuningTracks.Count > 0)
+        {
+            string lowerBody = string.Join("\n", lowerTuningTracks.Select(t => $"• [bold]{Markup.Escape(t.Name)}[/] (ID: {t.TrackID})"));
+
+            var lowerPanel = new Panel(new Markup(lowerBody))
+                .Header($"[yellow]Lower Tuning (Playable Higher on Neck) ({lowerTuningTracks.Count})[/]")
+                .Border(BoxBorder.Rounded)
+                .BorderColor(Color.Yellow)
+                .Expand();
+
+            AnsiConsole.Write(lowerPanel);
+        }
+
+        if (unsupportedRangeTracks.Count > 0)
+        {
+            string unsupportedBody = string.Join("\n", unsupportedRangeTracks.Select(t => $"• [bold]{Markup.Escape(t.Name)}[/] (ID: {t.TrackID})"));
+
+            var unsupportedPanel = new Panel(new Markup(unsupportedBody))
+                .Header($"[orange1]Lower Tuning (Out of Range Below Lowest String) ({unsupportedRangeTracks.Count})[/]")
+                .Border(BoxBorder.Rounded)
+                .BorderColor(Color.Orange1)
+                .Expand();
+
+            AnsiConsole.Write(unsupportedPanel);
+        }
+
+        if (incompatibleTracks.Count > 0)
+        {
+            string incompatibleBody = string.Join("\n", incompatibleTracks.Select(t => $"• [bold]{Markup.Escape(t.Name)}[/] (ID: {t.TrackID})"));
+
+            var incompatiblePanel = new Panel(new Markup(incompatibleBody))
+                .Header($"[red]Incompatible Tuning / Exceeds Max Fret ({incompatibleTracks.Count})[/]")
+                .Border(BoxBorder.Rounded)
+                .BorderColor(Color.Red)
+                .Expand();
+
+            AnsiConsole.Write(incompatiblePanel);
+        }
     }
 }

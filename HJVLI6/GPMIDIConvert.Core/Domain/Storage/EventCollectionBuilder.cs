@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 
 using GPMIDIConvert.Core.Domain.Storage.Interfaces;
+using GPMIDIConvert.Core.Domain.Tunings;
 using GPMIDIConvert.Core.FileReader.GPIF_Extraction;
 using GPMIDIConvert.Core.FileReader.Interfaces;
 using GPMIDIConvert.Core.Serialization;
@@ -51,6 +52,18 @@ public class EventCollectionBuilder : IEventCollectionBuilder
 
                 int[] trackTuningPitches = _noteScraper.ExtractTrackTuning(rawTrack);
 
+                var guitarStrings = new List<GuitarString>(trackTuningPitches.Length);
+                for (int i = 0; i < trackTuningPitches.Length; i++)
+                {
+
+                    guitarStrings.Add(new GuitarString(
+                        StringIndex: i + 1,
+                        MidiPitch: trackTuningPitches[i],
+                        maxFret: int.MaxValue
+                        ));
+                }
+                var trackTuning = new GuitarTuning(guitarStrings);
+
                 List<GuitarProNote> notesList = ExtractNotesForTrack(
                     gpif,
                     trackindex,
@@ -76,7 +89,8 @@ public class EventCollectionBuilder : IEventCollectionBuilder
                 guitarProTracks.Add(new GuitarProTrack(
                     TrackID: rawTrack.id,
                     Name: trackName,
-                    Notes: notesList));
+                    Notes: notesList,
+                    Tuning: trackTuning));
             }
         }
 

@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
+using GPMIDIConvert.Core.Domain.Tunings;
+
 namespace GPMIDIConvert.Core.Domain.Storage;
 
 public sealed record GuitarProScore(
@@ -13,7 +15,8 @@ public sealed record GuitarProScore(
 public sealed record GuitarProTrack(
     int TrackID,
     string Name,
-    List<GuitarProNote> Notes
+    List<GuitarProNote> Notes,
+    GuitarTuning Tuning
 );
 
 public sealed record GuitarProNote(

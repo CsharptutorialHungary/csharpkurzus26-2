@@ -6,6 +6,7 @@ using System.Threading.Channels;
 
 using GPMIDIConvert.Core.Domain.Configs.LibraryConfigs.Shreddage;
 using GPMIDIConvert.Core.Domain.Storage;
+using GPMIDIConvert.Core.Domain.Tunings;
 
 using static GPMIDIConvert.Core.Domain.MIDI_Conversion.Templates.Library_Templates.Shreddage.ShreddageThreeJupiter;
 
@@ -15,6 +16,17 @@ public class ShreddageThreeJupiter : InstrumentProfile
 {
     private readonly ShreddageThreeJupiterConfig _config;
     public override string LibraryName => "Shreddage 3 Jupiter";
+
+    public override GuitarTuning Tuning { get; } = new(
+    [
+        new GuitarString(1, 64, 24), // E4
+        new GuitarString(2, 59, 24), // B3
+        new GuitarString(3, 55, 24), // G3
+        new GuitarString(4, 50, 24), // D3
+        new GuitarString(5, 45, 24), // A2
+        new GuitarString(6, 40, 24), // E2
+        new GuitarString(7, 33, 24)  // A1
+    ]);
 
     public ShreddageThreeJupiter(ShreddageThreeJupiterConfig? config)
     {
