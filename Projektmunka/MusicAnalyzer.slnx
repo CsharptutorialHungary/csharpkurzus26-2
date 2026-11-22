@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/MusicAnalyzer.Cli/MusicAnalyzer.Cli.csproj" />
     <Project Path="src/MusicAnalyzer.Core/MusicAnalyzer.Core.csproj" />
   </Folder>
 </Solution>
