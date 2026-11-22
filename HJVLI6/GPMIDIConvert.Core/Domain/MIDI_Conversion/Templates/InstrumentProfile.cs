@@ -15,6 +15,8 @@ public abstract class InstrumentProfile
     public abstract string LibraryName { get; }
     public abstract GuitarTuning Tuning { get; }
 
+    public int TicksPerQuarterNote { get; set; } = 480;
+
     public MIDIScore TranslateScore(GuitarProScore score, int ticksPerQuarterNote)
     {
         List<GuitarProTrack> tracksCompatible = ValidateScoreTuning(score);
@@ -69,6 +71,11 @@ public abstract class InstrumentProfile
 
     public virtual void ProcessNoteArticulation(GuitarProTrack track, GuitarProNote note, int channel, List<MIDIEvent> eventList)
     {
+        if (IsTieDestination(note))
+        {
+            return;
+        }
+
         if (note.Articulations is null || note.Articulations.Count == 0)
         {
             AddNote(eventList, note, channel);
@@ -79,13 +86,23 @@ public abstract class InstrumentProfile
 
         foreach (var articulation in note.Articulations)
         {
-            if (articulation is LetRingArticulation)
+            switch (articulation)
             {
-                long newEndTick = LetRingExtend(track, note);
-                processedNote = processedNote with
-                {
-                    DurationTicks = newEndTick - note.StartTick
-                };
+                case TieArticulation { isOrigin: true }:
+                    long extendedDuration = CalculateTiedNoteDuration(track, note);
+                    processedNote = processedNote with
+                    {
+                        DurationTicks = extendedDuration
+                    };
+                    break;
+
+                case LetRingArticulation:
+                    long newEndTick = LetRingExtend(track, note);
+                    processedNote = processedNote with
+                    {
+                        DurationTicks = newEndTick - note.StartTick
+                    };
+                    break;
             }
         }
 
@@ -316,5 +333,144 @@ public abstract class InstrumentProfile
 
             AnsiConsole.Write(incompatiblePanel);
         }
+    }
+
+    public virtual bool HasArticulation(GuitarProNote note, NoteArticulation articulation)
+    {
+        if (note.Articulations is null)
+        {
+            return false;
+        }
+
+        if (note.Articulations.Any(a => a.GetType() == articulation.GetType()))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool ShouldSkipKeyswitch(GuitarProTrack track, GuitarProNote note, NoteArticulation targetArticulation)
+    {
+        GuitarProNote? lowestStringNoteAtTick = track.Notes.Where(n => n.StartTick == note.StartTick && HasArticulation(n, targetArticulation)).OrderBy(n => n.StringNumber).FirstOrDefault();
+
+        if (lowestStringNoteAtTick is not null && !lowestStringNoteAtTick.Equals(note))
+        {
+            return true;
+        }
+
+
+        GuitarProNote? previousNote = track.Notes.Where(n => n.StartTick < note.StartTick).OrderByDescending(n => n.StartTick).FirstOrDefault();
+
+        if (previousNote is not null)
+        {
+            bool previousBeatHadArticulation = track.Notes.Any(n => n.StartTick == previousNote.StartTick && HasArticulation(n, targetArticulation));
+
+            if (previousBeatHadArticulation)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static bool neighbouringNotesAreSustain(GuitarProTrack track, GuitarProNote note)
+    {
+        GuitarProNote? previousNote = track.Notes.Where(n => n.StartTick < note.StartTick).OrderByDescending(n => n.StartTick).FirstOrDefault();
+
+        if (previousNote is null)
+        {
+            return false;
+        }
+
+        bool previousChordIsSustain = track.Notes.Where(n => n.StartTick == previousNote.StartTick).All(IsSustain);
+
+        return previousChordIsSustain;
+    }
+
+    public static bool IsSustain(GuitarProNote note)
+    {
+        if (note.Articulations is null || note.Articulations.Count == 0)
+        {
+            return true;
+        }
+
+        if (note.Articulations.All(a => a is TieArticulation))
+        {
+            return true;
+        }
+
+        if (note.Articulations.All(a => a is PickStrokeArticulation))
+        {
+            return true;
+        }
+
+        if (note.Articulations.All(a => a is HopoArticulation))
+        {
+            return true;
+        }
+
+
+        return false;
+    }
+
+    public static bool IsTieDestination(GuitarProNote note)
+    {
+        if (note.Articulations is null)
+        {
+            return false;
+        }
+
+        if (note.Articulations.Any(a => a is TieArticulation {
+            isDestination: true }))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public static bool IsTieOrigin(GuitarProNote note)
+    {
+        if (note.Articulations is null)
+        {
+            return false;
+        }
+
+        if (note.Articulations.Any(a => a is TieArticulation {
+            isOrigin: true }))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public static long CalculateTiedNoteDuration(GuitarProTrack track, GuitarProNote note)
+    {
+        long totalDuration = note.DurationTicks;
+
+
+        List<GuitarProNote> subsequentNotesOnString = track.Notes.Where(n => n.StringNumber == note.StringNumber && n.StartTick > note.StartTick).OrderBy(n => n.StartTick).ToList();
+
+        foreach (var next in subsequentNotesOnString)
+        {
+            if (IsTieDestination(next))
+            {
+                totalDuration += next.DurationTicks;
+
+                if (!IsTieOrigin(next))
+                {
+                    break;
+                }
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        return totalDuration;
     }
 }

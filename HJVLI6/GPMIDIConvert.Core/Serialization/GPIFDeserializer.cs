@@ -14,19 +14,30 @@ public class GPIFDeserializer
     {
         if (xmlContent == null)
         {
-            throw new ArgumentNullException();
+            throw new ArgumentNullException("XML is somehow empty");
         }
 
-        using var stringReader = new StringReader(xmlContent);
-        using var xmlReader = XmlReader.Create(stringReader);
-
-        object? result = serializer.Deserialize(xmlReader);
-
-        if (result is not GPIF gpif)
+        try
         {
-            throw new InvalidDataException("Deserialization returned null.");
-        }
+            using var stringReader = new StringReader(xmlContent);
+            using var xmlReader = XmlReader.Create(stringReader);
 
-        return gpif;
+            object? result = serializer.Deserialize(xmlReader);
+
+            if (result is not GPIF gpif)
+            {
+                throw new InvalidDataException("Deserialization returned null.");
+            }
+
+            return gpif;
+        }
+        catch (InvalidOperationException e)
+        {
+            throw new InvalidDataException("Failed to deserialize GPIF XML content.", e);
+        }
+        catch (XmlException e)
+        {
+            throw new InvalidDataException("The GPIF file contains malformed XML.", e);
+        }
     }
 }
