@@ -12,7 +12,7 @@ public class OpenCommand(IFileScanner scanner, AudioLibrary library, IOutput out
     public string Usage => "open <folder>";
     public string Description => "Open a folder and list its audio files into memory.";
 
-    public CommandResult Execute(IReadOnlyList<string> args)
+    public Task<CommandResult> ExecuteAsync(IReadOnlyList<string> args, CancellationToken cancellationToken)
     {
         if (args.Count != 1 || string.IsNullOrWhiteSpace(args[0]))
         {
@@ -27,6 +27,6 @@ public class OpenCommand(IFileScanner scanner, AudioLibrary library, IOutput out
 
         logger.LogInformation("Opened {Folder}: {Count} audio files", folder, files.Count);
         output.WriteLine($"Opened {folder}: {files.Count} audio files.");
-        return CommandResult.Continue;
+        return Task.FromResult(CommandResult.Continue);
     }
 }

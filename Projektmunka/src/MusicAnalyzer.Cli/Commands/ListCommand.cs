@@ -12,14 +12,14 @@ public class ListCommand(AudioLibrary library, IOutput output) : ICommand
     public string Usage => "list [--ext mp3] [--min-size N[KB|MB]] [--sort name|size|date]";
     public string Description => "List the audio files of the opened folder.";
 
-    public CommandResult Execute(IReadOnlyList<string> args)
+    public Task<CommandResult> ExecuteAsync(IReadOnlyList<string> args, CancellationToken cancellationToken)
     {
         ListOptions options = ParseOptions(args);
 
         if (!library.IsOpen)
         {
             output.WriteLine("No folder opened. Use 'open <folder>' first.");
-            return CommandResult.Continue;
+            return Task.FromResult(CommandResult.Continue);
         }
 
         IReadOnlyList<AudioFile> files = library.Query(options);
@@ -31,7 +31,7 @@ public class ListCommand(AudioLibrary library, IOutput output) : ICommand
         }
 
         output.WriteLine($"{files.Count} file(s).");
-        return CommandResult.Continue;
+        return Task.FromResult(CommandResult.Continue);
     }
 
     public static ListOptions ParseOptions(IReadOnlyList<string> args)

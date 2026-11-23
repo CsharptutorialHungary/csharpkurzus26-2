@@ -8,7 +8,7 @@ public class HelpCommand(CommandRegistry registry, IOutput output) : ICommand
     public string Usage => "help";
     public string Description => "Show the available commands.";
 
-    public CommandResult Execute(IReadOnlyList<string> args)
+    public Task<CommandResult> ExecuteAsync(IReadOnlyList<string> args, CancellationToken cancellationToken)
     {
         List<ICommand> commands = registry.Commands.ToList();
         int width = commands.Max(c => c.Usage.Length);
@@ -18,7 +18,7 @@ public class HelpCommand(CommandRegistry registry, IOutput output) : ICommand
         {
             output.WriteLine($"  {command.Usage.PadRight(width)}  {command.Description}");
         }
-
-        return CommandResult.Continue;
+        
+        return Task.FromResult(CommandResult.Continue);
     }
 }

@@ -8,9 +8,9 @@ public class ExitCommand(IOutput output) : ICommand
     public string Usage => "exit";
     public string Description => "Quit the program.";
 
-    public CommandResult Execute(IReadOnlyList<string> args)
+    public Task<CommandResult> ExecuteAsync(IReadOnlyList<string> args, CancellationToken cancellationToken)
     {
         output.WriteLine("Bye!");
-        return CommandResult.Exit;
+        return Task.FromResult(CommandResult.Exit);
     }
 }

@@ -7,6 +7,6 @@ public interface ICommand
     string Usage { get; }
 
     string Description { get; }
-
-    CommandResult Execute(IReadOnlyList<string> args);
+    
+    Task<CommandResult> ExecuteAsync(IReadOnlyList<string> args, CancellationToken cancellationToken);
 }

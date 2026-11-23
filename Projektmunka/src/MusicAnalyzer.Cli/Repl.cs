@@ -8,7 +8,10 @@ public class Repl(IInput input, IOutput output, CommandRegistry registry, ILogge
 {
     private const string Prompt = "> ";
 
-    public void Run()
+    private readonly Lock _gate = new();
+    private CancellationTokenSource? _commandCts;
+
+    public async Task RunAsync()
     {
         while (true)
         {
@@ -21,14 +24,28 @@ public class Repl(IInput input, IOutput output, CommandRegistry registry, ILogge
                 return;
             }
 
-            if (ExecuteLine(line) == CommandResult.Exit)
+            if (await ExecuteLineAsync(line) == CommandResult.Exit)
             {
                 return;
             }
         }
     }
+    
+    public bool CancelCurrentCommand()
+    {
+        lock (_gate)
+        {
+            if (_commandCts is null)
+            {
+                return false;
+            }
 
-    private CommandResult ExecuteLine(string line)
+            _commandCts.Cancel();
+            return true;
+        }
+    }
+
+    private async Task<CommandResult> ExecuteLineAsync(string line)
     {
         try
         {
@@ -48,7 +65,12 @@ public class Repl(IInput input, IOutput output, CommandRegistry registry, ILogge
 
             List<string> args = tokens.Skip(1).ToList();
             logger.LogDebug("Executing {Command} with args [{Args}]", command.Name, string.Join(", ", args));
-            return command.Execute(args);
+            return await RunCommandAsync(command, args);
+        }
+        catch (OperationCanceledException)
+        {
+            logger.LogInformation("Command cancelled: {Line}", line);
+            output.WriteError("Command cancelled.");
         }
         catch (CommandException ex)
         {
@@ -67,5 +89,28 @@ public class Repl(IInput input, IOutput output, CommandRegistry registry, ILogge
         }
 
         return CommandResult.Continue;
+    }
+
+    private async Task<CommandResult> RunCommandAsync(ICommand command, IReadOnlyList<string> args)
+    {
+        var cts = new CancellationTokenSource();
+        lock (_gate)
+        {
+            _commandCts = cts;
+        }
+
+        try
+        {
+            return await command.ExecuteAsync(args, cts.Token);
+        }
+        finally
+        {
+            lock (_gate)
+            {
+                _commandCts = null;
+            }
+
+            cts.Dispose();
+        }
     }
 }

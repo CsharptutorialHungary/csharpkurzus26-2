@@ -44,7 +44,9 @@ Repl repl = AppComposition.BuildRepl(input, output, scanner, loggerFactory);
 var logger = loggerFactory.CreateLogger("MusicAnalyzer");
 logger.LogInformation("Session started ({Environment}), log file: {LogPath}", environment, logPath);
 
+Console.CancelKeyPress += (_, e) => e.Cancel = repl.CancelCurrentCommand();
+
 output.WriteLine("MusicAnalyzer - DJ music library tool. Type 'help' for the commands.");
-repl.Run();
+await repl.RunAsync();
 
 logger.LogInformation("Session ended");
