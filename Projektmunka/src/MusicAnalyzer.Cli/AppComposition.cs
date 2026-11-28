@@ -15,6 +15,7 @@ public static class AppComposition
         [
             new OpenCommand(scanner, library, output, loggerFactory.CreateLogger<OpenCommand>()),
             new ListCommand(library, output),
+            new AnalyzeCommand(library, new AudioAnalyzer(), new JsonAnalysisResultStore(), output, loggerFactory.CreateLogger<AnalyzeCommand>()),
             new ExitCommand(output),
         ]);
         registry.Register(new HelpCommand(registry, output));
