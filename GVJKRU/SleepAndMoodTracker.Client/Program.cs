@@ -20,7 +20,7 @@ Console.WriteLine("--- Alvás- és hangulatnapló ---");
 while (true)
 {
     Console.WriteLine();
-    Console.WriteLine("Válassz: [1] Új bejegyzés  [2] Összes bejegyzés  [3] Statisztika");
+    Console.WriteLine("Válassz: [1] Új bejegyzés  [2] Összes bejegyzés  [3] Statisztika [4] Törlés [5] Kilépés");
     Console.Write("input > ");
     string? menuChoice = Console.ReadLine();
 
@@ -39,11 +39,35 @@ while (true)
         case "3":
             PrintStatistics(tracker);
             break;
+        case "4":
+            DeleteDailyLog(tracker);
+            break;
+        case "5":
+            Console.WriteLine("Kilépés...");
+            return;
         default:
-            Console.WriteLine("Ismeretlen menüpont, 1 és 3 közötti számot adj meg.");
+            Console.WriteLine("Ismeretlen menüpont, 1 és 5 közötti számot adj meg.");
             break;
     }
 }
+
+static void DeleteDailyLog(IDailyLogManager tracker)
+{
+    Console.Write("\nMelyik nap bejegyzését törlöd? (ÉÉÉÉ-HH-NN, üresen a mai nap) > ");
+    string dateInput = Console.ReadLine() ?? "";
+
+    Either<DailyLog, Exception> result = tracker.DeleteDailyLog(dateInput);
+
+    if(result.TryGetSuccess(out DailyLog? deletedDailyLog))
+    {
+        Console.WriteLine($"Törölve: {FormatDailyLog(deletedDailyLog)}");
+    }
+    else if(result.TryGetError(out Exception? exception))
+    {
+        Console.WriteLine($"HIBA: {exception.Message}");
+    }
+}
+
 
 static void AddNewDailyLog(IDailyLogManager tracker)
 {
@@ -63,7 +87,7 @@ static void AddNewDailyLog(IDailyLogManager tracker)
 
     if(result.TryGetSuccess(out DailyLog? savedDailyLog))
     {
-        Console.WriteLine($"Sikeresen rögzítve: {FormatDailyLog(savedDailyLog)}");
+        Console.WriteLine($"\n-- Sikeresen rögzítve: {FormatDailyLog(savedDailyLog)} --");
     }
     else if(result.TryGetError(out Exception? exception))
     {

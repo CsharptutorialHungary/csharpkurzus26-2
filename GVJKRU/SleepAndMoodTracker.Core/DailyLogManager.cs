@@ -48,6 +48,33 @@ internal sealed class DailyLogManager : IDailyLogManager
         }
     }
 
+
+    public Either<DailyLog, Exception> DeleteDailyLog(string dateInput)
+    {
+        try
+        {
+            DateOnly date = ParseDate(dateInput);
+
+            DailyLog? dailyLogToDelete = _dailyLogs.FirstOrDefault(dailyLog => dailyLog.Date == date);
+
+            if (dailyLogToDelete is null)
+            {
+                throw new InvalidOperationException($"Erre a napra ({date.ToString(DateFormat)}) nincs bejegyzés, így törölni sem lehet azt.");
+            }
+
+            _dailyLogs.Remove(dailyLogToDelete);
+            _storage.Save(_dailyLogs);
+
+            return dailyLogToDelete;
+
+        }
+        catch (Exception exception)
+        {
+            return exception;
+        }
+    }
+
+
     public IReadOnlyList<DailyLog> GetAllLogs()
     {
         return _dailyLogs.OrderBy(dailyLog => dailyLog.Date).ToList();
