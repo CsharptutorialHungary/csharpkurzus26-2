@@ -35,6 +35,8 @@ partial class Menu
         ExportResults = new Button();
         ExitApplication = new Button();
         CreateEvent = new Button();
+        openFileDialog = new OpenFileDialog();
+        saveFileDialog = new SaveFileDialog();
         SuspendLayout();
         // 
         // ViewStartlist
@@ -57,6 +59,7 @@ partial class Menu
         ViewResults.TabIndex = 1;
         ViewResults.Text = "Eredmények";
         ViewResults.UseVisualStyleBackColor = true;
+        ViewResults.Click += ViewResults_Click;
         // 
         // OpenEvent
         // 
@@ -66,6 +69,7 @@ partial class Menu
         OpenEvent.TabIndex = 2;
         OpenEvent.Text = "Versenyszám megnyitása";
         OpenEvent.UseVisualStyleBackColor = true;
+        OpenEvent.Click += OpenEvent_Click;
         // 
         // SaveEvent
         // 
@@ -76,6 +80,7 @@ partial class Menu
         SaveEvent.TabIndex = 3;
         SaveEvent.Text = "Versenyszám mentése";
         SaveEvent.UseVisualStyleBackColor = true;
+        SaveEvent.Click += SaveEvent_Click;
         // 
         // ExportResults
         // 
@@ -106,6 +111,15 @@ partial class Menu
         CreateEvent.UseVisualStyleBackColor = true;
         CreateEvent.Click += CreateEvent_Click;
         // 
+        // openFileDialog
+        // 
+        openFileDialog.Filter = "XML-fájl|*.xml";
+        // 
+        // saveFileDialog
+        // 
+        saveFileDialog.FileName = "save";
+        saveFileDialog.Filter = "XML-fájl|*.xml";
+        // 
         // Menu
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -132,4 +146,6 @@ partial class Menu
     private Button ExportResults;
     private Button ExitApplication;
     private Button CreateEvent;
+    private OpenFileDialog openFileDialog;
+    private SaveFileDialog saveFileDialog;
 }

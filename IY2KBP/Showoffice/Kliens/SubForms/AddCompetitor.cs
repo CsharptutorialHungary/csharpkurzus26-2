@@ -7,6 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 
 using Event;
+using Event.Evaluation;
 
 namespace Kliens.SubForms;
 
@@ -19,29 +20,33 @@ public partial class AddCompetitor : Form
 
     private void Save_Click(object sender, EventArgs e)
     {
-        if (!int.TryParse(vnum.Text, out int vnumValue))
+        if (ApplicationState.Current.CompetitionNumber is CompetitionNumber cn)
         {
-            errorProvider.SetError(vnum, "Csak szám érték lehet");
-            return;
+            if (!int.TryParse(vnum.Text, out int vnumValue))
+            {
+                errorProvider.SetError(vnum, "Csak szám érték lehet");
+                return;
+            }
+            if (!int.TryParse(snum.Text, out int snumValue))
+            {
+                errorProvider.SetError(snum, "Csak szám érték lehet");
+                return;
+            }
+            if (ageGroup.SelectedItem is not EnumItem<AgeGroup> selectedAgeGroup) return;
+            Competitor c = new Competitor(
+                vnumValue,
+                name.Text,
+                snumValue,
+                horse.Text,
+                assoc.Text,
+                cat.Text,
+                ((EnumItem<AgeGroup>)ageGroup.SelectedItem).Value,
+                EvaluationResultFactory.Create(cn.Evaluation)
+            );
+            cn.addCompetitor(c);
+            DialogResult = DialogResult.OK;
+            Close();
         }
-        if (!int.TryParse(snum.Text, out int snumValue))
-        {
-            errorProvider.SetError(snum, "Csak szám érték lehet");
-            return;
-        }
-        if (ageGroup.SelectedItem is not EnumItem<AgeGroup> selectedAgeGroup) return;
-        Competitor c = new Competitor(
-            vnumValue,
-            name.Text,
-            snumValue,
-            horse.Text,
-            assoc.Text,
-            cat.Text,
-            ((EnumItem<AgeGroup>)ageGroup.SelectedItem).Value
-        );
-        ApplicationState.Current.CompetitionNumber!.addCompetitor(c);
-        DialogResult = DialogResult.OK;
-        Close();
     }
 
     private void AddCompetitor_Load(object sender, EventArgs e)

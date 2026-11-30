@@ -1,12 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 using System.Xml.Linq;
 
 namespace Event.Evaluation;
 
-internal class IdealTimeResult : EvaluationResult
+public class IdealTimeResult : EvaluationResult
 {
+    [DisplayName("eltérés")]
     public double IdealTime { get; set; }
 
     public override XElement ExportResult()

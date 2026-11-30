@@ -1,15 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Xml.Linq;
 
 namespace Event.Evaluation;
 
-internal class StyleResult : EvaluationResult
+public class StyleResult : EvaluationResult
 {
+    [DisplayName("stílus")]
     public double Style { get; set; }
+    [DisplayName("levonás")]
     public double StyleDeduction { get; set; }
+    [DisplayName("Összes")]
     public double FinalStyle => Style - StyleDeduction;
 
     public override XElement ExportResult()

@@ -5,7 +5,7 @@ using System.Xml.Linq;
 
 namespace Event.Evaluation;
 
-internal class FaultTimeResult : EvaluationResult
+public class FaultTimeResult : EvaluationResult
 {
     public override XElement ExportResult()
     {

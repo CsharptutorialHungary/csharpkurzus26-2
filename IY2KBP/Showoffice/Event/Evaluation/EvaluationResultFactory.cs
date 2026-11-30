@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Event.Evaluation;
 
-internal static class EvaluationResultFactory
+public static class EvaluationResultFactory
 {
     public static EvaluationResult Create(EvaluationType type)
     {

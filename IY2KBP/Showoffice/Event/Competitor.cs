@@ -79,7 +79,15 @@ namespace Event
                 OnPropertyChanged(nameof(MoneyPaid));
             }
         }
-        public EvaluationResult? Result { get; set; }
+        public EvaluationResult Result
+        {
+            get;
+            set 
+            {
+                field = value;
+                OnPropertyChanged(nameof(Result));
+            }
+        }
         public int Placement {
             get;
             set { 
@@ -99,20 +107,6 @@ namespace Event
             Category = category;
             AgeGroup = ageGroup;
             Result = result;
-        }
-            
-
-        public Competitor(int verificationNumber, string name, int startNumber, string horse, string association,
-            string category, AgeGroup ageGroup)
-        {
-            VerificationNumber = verificationNumber;
-            Name = name;
-            StartNumber = startNumber;
-            Horse = horse;
-            Association = association;
-            Category = category;
-            AgeGroup = ageGroup;
-            Result = null;
         }
         public bool Equals(Competitor? other)
         {

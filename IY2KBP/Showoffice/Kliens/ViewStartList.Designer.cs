@@ -30,7 +30,12 @@ partial class ViewStartList
     {
         components = new System.ComponentModel.Container();
         dataGridView = new DataGridView();
-        placementDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+        competitorBindingSource = new BindingSource(components);
+        panel1 = new Panel();
+        MoveDown = new Button();
+        MoveUp = new Button();
+        Delete = new Button();
+        Add = new Button();
         verificationNumberDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
         nameDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
         startNumberDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
@@ -38,15 +43,6 @@ partial class ViewStartList
         associationDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
         categoryDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
         ageGroupDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-        startFeeDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-        moneyPaidDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-        resultDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
-        competitorBindingSource = new BindingSource(components);
-        panel1 = new Panel();
-        MoveDown = new Button();
-        MoveUp = new Button();
-        Delete = new Button();
-        Add = new Button();
         ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
         ((System.ComponentModel.ISupportInitialize)competitorBindingSource).BeginInit();
         panel1.SuspendLayout();
@@ -57,20 +53,75 @@ partial class ViewStartList
         dataGridView.AutoGenerateColumns = false;
         dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dataGridView.Columns.AddRange(new DataGridViewColumn[] { placementDataGridViewTextBoxColumn, verificationNumberDataGridViewTextBoxColumn, nameDataGridViewTextBoxColumn, startNumberDataGridViewTextBoxColumn, horseDataGridViewTextBoxColumn, associationDataGridViewTextBoxColumn, categoryDataGridViewTextBoxColumn, ageGroupDataGridViewTextBoxColumn, startFeeDataGridViewTextBoxColumn, moneyPaidDataGridViewTextBoxColumn, resultDataGridViewTextBoxColumn });
+        dataGridView.Columns.AddRange(new DataGridViewColumn[] { verificationNumberDataGridViewTextBoxColumn, nameDataGridViewTextBoxColumn, startNumberDataGridViewTextBoxColumn, horseDataGridViewTextBoxColumn, associationDataGridViewTextBoxColumn, categoryDataGridViewTextBoxColumn, ageGroupDataGridViewTextBoxColumn });
         dataGridView.DataSource = competitorBindingSource;
-        dataGridView.Dock = DockStyle.Top;
+        dataGridView.Dock = DockStyle.Fill;
         dataGridView.Location = new Point(0, 0);
         dataGridView.Name = "dataGridView";
-        dataGridView.Size = new Size(1029, 426);
+        dataGridView.Size = new Size(1029, 474);
         dataGridView.TabIndex = 0;
+        dataGridView.RowEnter += dataGridView_RowEnter;
         // 
-        // placementDataGridViewTextBoxColumn
+        // competitorBindingSource
         // 
-        placementDataGridViewTextBoxColumn.DataPropertyName = "Placement";
-        placementDataGridViewTextBoxColumn.HeaderText = "Helyezés";
-        placementDataGridViewTextBoxColumn.Name = "placementDataGridViewTextBoxColumn";
-        placementDataGridViewTextBoxColumn.Visible = false;
+        competitorBindingSource.DataSource = typeof(Event.Competitor);
+        // 
+        // panel1
+        // 
+        panel1.Controls.Add(MoveDown);
+        panel1.Controls.Add(MoveUp);
+        panel1.Controls.Add(Delete);
+        panel1.Controls.Add(Add);
+        panel1.Dock = DockStyle.Bottom;
+        panel1.Location = new Point(0, 424);
+        panel1.MaximumSize = new Size(0, 50);
+        panel1.Name = "panel1";
+        panel1.Size = new Size(1029, 50);
+        panel1.TabIndex = 1;
+        // 
+        // MoveDown
+        // 
+        MoveDown.Location = new Point(385, 8);
+        MoveDown.Name = "MoveDown";
+        MoveDown.Size = new Size(75, 30);
+        MoveDown.TabIndex = 3;
+        MoveDown.Text = "Lemozgat";
+        MoveDown.UseVisualStyleBackColor = true;
+        MoveDown.Click += MoveDown_Click;
+        // 
+        // MoveUp
+        // 
+        MoveUp.Location = new Point(304, 8);
+        MoveUp.Name = "MoveUp";
+        MoveUp.Size = new Size(75, 30);
+        MoveUp.TabIndex = 2;
+        MoveUp.Text = "Felmozgat";
+        MoveUp.UseVisualStyleBackColor = true;
+        MoveUp.Click += MoveUp_Click;
+        // 
+        // Delete
+        // 
+        Delete.BackColor = Color.Red;
+        Delete.FlatStyle = FlatStyle.Flat;
+        Delete.Location = new Point(93, 8);
+        Delete.Name = "Delete";
+        Delete.Size = new Size(75, 30);
+        Delete.TabIndex = 1;
+        Delete.Text = "Törlés";
+        Delete.UseVisualStyleBackColor = false;
+        Delete.Click += Delete_Click;
+        // 
+        // Add
+        // 
+        Add.BackColor = Color.Lime;
+        Add.FlatStyle = FlatStyle.Flat;
+        Add.Location = new Point(12, 8);
+        Add.Name = "Add";
+        Add.Size = new Size(75, 30);
+        Add.TabIndex = 0;
+        Add.Text = "Hozzáadás";
+        Add.UseVisualStyleBackColor = false;
+        Add.Click += Add_Click;
         // 
         // verificationNumberDataGridViewTextBoxColumn
         // 
@@ -105,7 +156,7 @@ partial class ViewStartList
         // categoryDataGridViewTextBoxColumn
         // 
         categoryDataGridViewTextBoxColumn.DataPropertyName = "Category";
-        categoryDataGridViewTextBoxColumn.HeaderText = "Ketgória";
+        categoryDataGridViewTextBoxColumn.HeaderText = "Kategória";
         categoryDataGridViewTextBoxColumn.Name = "categoryDataGridViewTextBoxColumn";
         // 
         // ageGroupDataGridViewTextBoxColumn
@@ -114,83 +165,6 @@ partial class ViewStartList
         ageGroupDataGridViewTextBoxColumn.HeaderText = "Korcsoport";
         ageGroupDataGridViewTextBoxColumn.Name = "ageGroupDataGridViewTextBoxColumn";
         ageGroupDataGridViewTextBoxColumn.Visible = false;
-        // 
-        // startFeeDataGridViewTextBoxColumn
-        // 
-        startFeeDataGridViewTextBoxColumn.DataPropertyName = "StartFee";
-        startFeeDataGridViewTextBoxColumn.HeaderText = "Startdíj";
-        startFeeDataGridViewTextBoxColumn.Name = "startFeeDataGridViewTextBoxColumn";
-        startFeeDataGridViewTextBoxColumn.Visible = false;
-        // 
-        // moneyPaidDataGridViewTextBoxColumn
-        // 
-        moneyPaidDataGridViewTextBoxColumn.DataPropertyName = "MoneyPaid";
-        moneyPaidDataGridViewTextBoxColumn.HeaderText = "Fizetett";
-        moneyPaidDataGridViewTextBoxColumn.Name = "moneyPaidDataGridViewTextBoxColumn";
-        moneyPaidDataGridViewTextBoxColumn.Visible = false;
-        // 
-        // resultDataGridViewTextBoxColumn
-        // 
-        resultDataGridViewTextBoxColumn.DataPropertyName = "Result";
-        resultDataGridViewTextBoxColumn.HeaderText = "Result";
-        resultDataGridViewTextBoxColumn.Name = "resultDataGridViewTextBoxColumn";
-        // 
-        // competitorBindingSource
-        // 
-        competitorBindingSource.DataSource = typeof(Event.Competitor);
-        // 
-        // panel1
-        // 
-        panel1.Controls.Add(MoveDown);
-        panel1.Controls.Add(MoveUp);
-        panel1.Controls.Add(Delete);
-        panel1.Controls.Add(Add);
-        panel1.Dock = DockStyle.Bottom;
-        panel1.Location = new Point(0, 424);
-        panel1.Name = "panel1";
-        panel1.Size = new Size(1029, 50);
-        panel1.TabIndex = 1;
-        // 
-        // MoveDown
-        // 
-        MoveDown.Location = new Point(385, 8);
-        MoveDown.Name = "MoveDown";
-        MoveDown.Size = new Size(75, 30);
-        MoveDown.TabIndex = 3;
-        MoveDown.Text = "Lemozgat";
-        MoveDown.UseVisualStyleBackColor = true;
-        // 
-        // MoveUp
-        // 
-        MoveUp.Location = new Point(304, 8);
-        MoveUp.Name = "MoveUp";
-        MoveUp.Size = new Size(75, 30);
-        MoveUp.TabIndex = 2;
-        MoveUp.Text = "Felmozgat";
-        MoveUp.UseVisualStyleBackColor = true;
-        // 
-        // Delete
-        // 
-        Delete.BackColor = Color.Red;
-        Delete.FlatStyle = FlatStyle.Flat;
-        Delete.Location = new Point(93, 8);
-        Delete.Name = "Delete";
-        Delete.Size = new Size(75, 30);
-        Delete.TabIndex = 1;
-        Delete.Text = "Törlés";
-        Delete.UseVisualStyleBackColor = false;
-        // 
-        // Add
-        // 
-        Add.BackColor = Color.Lime;
-        Add.FlatStyle = FlatStyle.Flat;
-        Add.Location = new Point(12, 8);
-        Add.Name = "Add";
-        Add.Size = new Size(75, 30);
-        Add.TabIndex = 0;
-        Add.Text = "Hozzáadás";
-        Add.UseVisualStyleBackColor = false;
-        Add.Click += Add_Click;
         // 
         // ViewStartList
         // 
@@ -213,7 +187,11 @@ partial class ViewStartList
 
     private DataGridView dataGridView;
     private BindingSource competitorBindingSource;
-    private DataGridViewTextBoxColumn placementDataGridViewTextBoxColumn;
+    private Panel panel1;
+    private Button MoveDown;
+    private Button MoveUp;
+    private Button Delete;
+    private Button Add;
     private DataGridViewTextBoxColumn verificationNumberDataGridViewTextBoxColumn;
     private DataGridViewTextBoxColumn nameDataGridViewTextBoxColumn;
     private DataGridViewTextBoxColumn startNumberDataGridViewTextBoxColumn;
@@ -221,12 +199,4 @@ partial class ViewStartList
     private DataGridViewTextBoxColumn associationDataGridViewTextBoxColumn;
     private DataGridViewTextBoxColumn categoryDataGridViewTextBoxColumn;
     private DataGridViewTextBoxColumn ageGroupDataGridViewTextBoxColumn;
-    private DataGridViewTextBoxColumn startFeeDataGridViewTextBoxColumn;
-    private DataGridViewTextBoxColumn moneyPaidDataGridViewTextBoxColumn;
-    private DataGridViewTextBoxColumn resultDataGridViewTextBoxColumn;
-    private Panel panel1;
-    private Button MoveDown;
-    private Button MoveUp;
-    private Button Delete;
-    private Button Add;
 }

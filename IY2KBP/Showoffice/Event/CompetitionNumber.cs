@@ -78,9 +78,6 @@ namespace Event
                     new XElement(nameof(competitor.Association), competitor.Association),
                     new XElement(nameof(competitor.Category), competitor.Category),
                     new XElement(nameof(competitor.AgeGroup), competitor.AgeGroup),
-                    new XElement(nameof(competitor.StartFee), competitor.StartFee),
-                    new XElement(nameof(competitor.MoneyPaid), competitor.MoneyPaid),
-                    new XElement(nameof(competitor.AgeGroup), competitor.AgeGroup),
                     competitor.Result.ExportResult()
                     ));
             }
