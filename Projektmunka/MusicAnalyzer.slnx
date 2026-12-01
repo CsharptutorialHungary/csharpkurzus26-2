@@ -3,4 +3,7 @@
     <Project Path="src/MusicAnalyzer.Cli/MusicAnalyzer.Cli.csproj" />
     <Project Path="src/MusicAnalyzer.Core/MusicAnalyzer.Core.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MusicAnalyzer.Tests/MusicAnalyzer.Tests.csproj" />
+  </Folder>
 </Solution>
