@@ -57,4 +57,34 @@ public class FieldService
             .OrderByDescending(field => field.AreaHectares)
             .ToList();
     }
+
+    public double CalculateExpectedYield(Field field)
+    {
+        return field.AreaHectares * field.ExpectedYieldPerHectare;
+    }
+
+    public double CalculateTotalExpectedYield()
+    {
+        return _fields.Sum(field => CalculateExpectedYield(field));
+    }
+
+    public double GetTotalArea()
+    {
+        return _fields.Sum(field => field.AreaHectares);
+    }
+
+    public double GetAverageArea()
+    {
+        if (_fields.Count == 0)
+        {
+            return 0;
+        }
+
+        return _fields.Average(field => field.AreaHectares);
+    }
+
+    public Field? GetLargestField()
+    {
+        return _fields.MaxBy(field => field.AreaHectares);
+    }
 }

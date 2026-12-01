@@ -61,10 +61,10 @@ internal class Program
                     ShowSearchAndSortMenu(fieldService);
                     break;
                 case 5:
-                    ShowPlaceholder("Várható termés kiszámítása");
+                    ShowExpectedYield(fieldService);
                     break;
                 case 6:
-                    ShowPlaceholder("Gazdasági statisztikák");
+                    ShowStatistics(fieldService);
                     break;
                 case 7:
                     ShowPlaceholder("Adatok mentése");
@@ -222,6 +222,70 @@ internal class Program
         Console.WriteLine($"Termesztett növény: {field.CropType}");
         Console.WriteLine($"Várható hozam: {field.ExpectedYieldPerHectare.ToString(hungarianCulture)} tonna/hektár");
         Console.WriteLine($"Művelési állapot: {field.Status}");
+    }
+
+    private static void ShowExpectedYield(FieldService fieldService)
+    {
+        Console.WriteLine();
+        Console.WriteLine("========================================");
+        Console.WriteLine("       VÁRHATÓ TERMÉSMENNYISÉG");
+        Console.WriteLine("========================================");
+        Console.WriteLine();
+
+        IReadOnlyList<Field> fields = fieldService.GetAllFields();
+        if (fields.Count == 0)
+        {
+            Console.WriteLine("Jelenleg nincs nyilvántartott földterület.");
+            return;
+        }
+
+        CultureInfo hungarianCulture = CultureInfo.GetCultureInfo("hu-HU");
+        foreach (Field field in fields)
+        {
+            double expectedYield = fieldService.CalculateExpectedYield(field);
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine($"Földterület: {field.Name}");
+            Console.WriteLine($"Terület: {field.AreaHectares.ToString(hungarianCulture)} hektár");
+            Console.WriteLine($"Várható hozam: {field.ExpectedYieldPerHectare.ToString(hungarianCulture)} tonna/hektár");
+            Console.WriteLine($"Várható termés: {expectedYield.ToString(hungarianCulture)} tonna");
+        }
+
+        Console.WriteLine("----------------------------------------");
+        Console.WriteLine();
+        Console.WriteLine($"Összes várható termés: {fieldService.CalculateTotalExpectedYield().ToString(hungarianCulture)} tonna");
+    }
+
+    private static void ShowStatistics(FieldService fieldService)
+    {
+        Console.WriteLine();
+        Console.WriteLine("========================================");
+        Console.WriteLine("        GAZDASÁGI STATISZTIKÁK");
+        Console.WriteLine("========================================");
+        Console.WriteLine();
+
+        IReadOnlyList<Field> fields = fieldService.GetAllFields();
+        CultureInfo hungarianCulture = CultureInfo.GetCultureInfo("hu-HU");
+
+        Console.WriteLine($"Földterületek száma: {fields.Count}");
+        Console.WriteLine();
+        Console.WriteLine($"Összes terület: {fieldService.GetTotalArea().ToString(hungarianCulture)} hektár");
+        Console.WriteLine();
+        Console.WriteLine($"Átlagos területméret: {fieldService.GetAverageArea().ToString(hungarianCulture)} hektár");
+        Console.WriteLine();
+        Console.WriteLine("Legnagyobb földterület:");
+
+        Field? largestField = fieldService.GetLargestField();
+        if (largestField is null)
+        {
+            Console.WriteLine("Nincs nyilvántartott földterület.");
+        }
+        else
+        {
+            Console.WriteLine($"{largestField.Name} ({largestField.AreaHectares.ToString(hungarianCulture)} hektár)");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine($"Teljes várható termés: {fieldService.CalculateTotalExpectedYield().ToString(hungarianCulture)} tonna");
     }
 
     private static bool AddField(FieldService fieldService)
