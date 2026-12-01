@@ -87,4 +87,11 @@ public class FieldService
     {
         return _fields.MaxBy(field => field.AreaHectares);
     }
+
+    public void ReplaceAllFields(IEnumerable<Field> fields)
+    {
+        List<Field> replacement = new(fields);
+        _fields.Clear();
+        _fields.AddRange(replacement);
+    }
 }

@@ -12,6 +12,7 @@ internal class Program
         Console.OutputEncoding = Encoding.UTF8;
         Console.InputEncoding = Encoding.UTF8;
         FieldService fieldService = new FieldService();
+        FieldFileService fieldFileService = new FieldFileService();
 
         while (true)
         {
@@ -67,10 +68,10 @@ internal class Program
                     ShowStatistics(fieldService);
                     break;
                 case 7:
-                    ShowPlaceholder("Adatok mentése");
+                    SaveFieldsToFile(fieldService, fieldFileService);
                     break;
                 case 8:
-                    ShowPlaceholder("Adatok betöltése");
+                    LoadFieldsFromFile(fieldService, fieldFileService);
                     break;
             }
 
@@ -286,6 +287,76 @@ internal class Program
 
         Console.WriteLine();
         Console.WriteLine($"Teljes várható termés: {fieldService.CalculateTotalExpectedYield().ToString(hungarianCulture)} tonna");
+    }
+
+    private static void SaveFieldsToFile(FieldService fieldService, FieldFileService fieldFileService)
+    {
+        Console.WriteLine();
+        Console.WriteLine("========================================");
+        Console.WriteLine("             ADATOK MENTÉSE");
+        Console.WriteLine("========================================");
+        Console.WriteLine();
+
+        try
+        {
+            IReadOnlyList<Field> fields = fieldService.GetAllFields();
+            fieldFileService.SaveFields(fields);
+            Console.WriteLine("A földterületek sikeresen elmentve!");
+            Console.WriteLine();
+            Console.WriteLine($"Mentett földterületek száma: {fields.Count}");
+            Console.WriteLine($"Fájl: {fieldFileService.FilePath}");
+        }
+        catch (IOException exception)
+        {
+            Console.WriteLine($"Hiba történt a mentés során: {exception.Message}");
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            Console.WriteLine($"Nincs jogosultság a fájl mentéséhez: {exception.Message}");
+        }
+        catch (NotSupportedException exception)
+        {
+            Console.WriteLine($"A fájl mentése nem támogatott: {exception.Message}");
+        }
+    }
+
+    private static void LoadFieldsFromFile(FieldService fieldService, FieldFileService fieldFileService)
+    {
+        Console.WriteLine();
+        Console.WriteLine("========================================");
+        Console.WriteLine("            ADATOK BETÖLTÉSE");
+        Console.WriteLine("========================================");
+        Console.WriteLine();
+
+        try
+        {
+            List<Field> fields = fieldFileService.LoadFields();
+            fieldService.ReplaceAllFields(fields);
+            Console.WriteLine("A földterületek sikeresen betöltve!");
+            Console.WriteLine();
+            Console.WriteLine($"Betöltött földterületek száma: {fields.Count}");
+            Console.WriteLine($"Fájl: {fieldFileService.FilePath}");
+        }
+        catch (InvalidDataException exception)
+        {
+            Console.WriteLine($"A mentési fájl tartalma érvénytelen: {exception.Message}");
+        }
+        catch (IOException exception)
+        {
+            Console.WriteLine($"Hiba történt a betöltés során: {exception.Message}");
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            Console.WriteLine($"Nincs jogosultság a fájl olvasásához: {exception.Message}");
+        }
+        catch (System.Text.Json.JsonException exception)
+        {
+            Console.WriteLine($"A mentési fájl JSON-tartalma hibás: {exception.Message}");
+        }
+        catch (NotSupportedException exception)
+        {
+            Console.WriteLine($"A fájl tartalma nem tölthető be: {exception.Message}");
+        }
     }
 
     private static bool AddField(FieldService fieldService)
