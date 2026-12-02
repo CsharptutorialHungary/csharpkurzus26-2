@@ -23,11 +23,17 @@ public class ListCommand(AudioLibrary library, IOutput output) : ICommand
         }
 
         IReadOnlyList<AudioFile> files = library.Query(options);
+        Dictionary<string, AnalysisResult> results =
+            JsonAnalysisResultStore.Load(JsonAnalysisResultStore.PathFor(library.Folder!));
+
         foreach (AudioFile file in files)
         {
             double megabytes = file.SizeBytes / 1024.0 / 1024.0;
+            string analysis = results.TryGetValue(file.Name, out AnalysisResult? result)
+                ? string.Create(CultureInfo.InvariantCulture, $"{result.Bpm,6:F1} BPM  {result.Key ?? "-",-3}")
+                : "";
             output.WriteLine(string.Create(CultureInfo.InvariantCulture,
-                $"  {file.Name,-50} {megabytes,8:F2} MB  {file.Modified:yyyy-MM-dd HH:mm}"));
+                $"  {file.Name,-50} {megabytes,8:F2} MB  {file.Modified:yyyy-MM-dd HH:mm}  {analysis}"));
         }
 
         output.WriteLine($"{files.Count} file(s).");
