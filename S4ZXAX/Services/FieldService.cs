@@ -18,6 +18,20 @@ public class FieldService
         _fields.Add(field);
     }
 
+    public bool UpdateField(Field updatedField)
+    {
+        for (int i = 0; i < _fields.Count; i++)
+        {
+            if (_fields[i].Id == updatedField.Id)
+            {
+                _fields[i] = updatedField;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public IReadOnlyList<Field> GetAllFields()
     {
         return new List<Field>(_fields);

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using FoldNyilvantarto.Models;
 
 namespace FoldNyilvantarto.Services;
@@ -9,7 +10,8 @@ public class FieldFileService
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
-        WriteIndented = true
+        WriteIndented = true,
+        NumberHandling = JsonNumberHandling.Strict
     };
 
     public string FilePath => Path.GetFullPath(FileName);
@@ -40,11 +42,39 @@ public class FieldFileService
         }
 
         List<Field> fields = new(deserializedFields.Count);
+        HashSet<int> ids = new();
         foreach (Field? field in deserializedFields)
         {
             if (field is null)
             {
                 throw new InvalidDataException("A mentési fájl null földterületet tartalmaz.");
+            }
+
+            if (field.Id <= 0)
+            {
+                throw new InvalidDataException("A földterület azonosítójának pozitív egész számnak kell lennie.");
+            }
+
+            if (!ids.Add(field.Id))
+            {
+                throw new InvalidDataException($"Ismétlődő földterület-azonosító: {field.Id}.");
+            }
+
+            if (string.IsNullOrWhiteSpace(field.Name) ||
+                string.IsNullOrWhiteSpace(field.CropType) ||
+                string.IsNullOrWhiteSpace(field.Status))
+            {
+                throw new InvalidDataException("A földterület neve, növénye és állapota nem lehet üres.");
+            }
+
+            if (!double.IsFinite(field.AreaHectares) || field.AreaHectares <= 0)
+            {
+                throw new InvalidDataException("A földterület méretének pozitív, véges számnak kell lennie.");
+            }
+
+            if (!double.IsFinite(field.ExpectedYieldPerHectare) || field.ExpectedYieldPerHectare < 0)
+            {
+                throw new InvalidDataException("A várható hozamnak nem negatív, véges számnak kell lennie.");
             }
 
             fields.Add(field);

@@ -56,7 +56,10 @@ internal class Program
                     ShowAllFields(fieldService);
                     break;
                 case 3:
-                    ShowPlaceholder("Földterület módosítása");
+                    if (!UpdateField(fieldService))
+                    {
+                        return;
+                    }
                     break;
                 case 4:
                     ShowSearchAndSortMenu(fieldService);
@@ -318,6 +321,10 @@ internal class Program
         {
             Console.WriteLine($"A fájl mentése nem támogatott: {exception.Message}");
         }
+        catch (System.Text.Json.JsonException exception)
+        {
+            Console.WriteLine($"Az adatok JSON-formátumba alakítása nem sikerült: {exception.Message}");
+        }
     }
 
     private static void LoadFieldsFromFile(FieldService fieldService, FieldFileService fieldFileService)
@@ -395,6 +402,99 @@ internal class Program
         Console.WriteLine($"Várható hozam: {field.ExpectedYieldPerHectare} tonna/hektár");
         Console.WriteLine($"Állapot: {field.Status}");
         return true;
+    }
+
+    private static bool UpdateField(FieldService fieldService)
+    {
+        Console.WriteLine();
+        Console.WriteLine("========================================");
+        Console.WriteLine("        FÖLDTERÜLET MÓDOSÍTÁSA");
+        Console.WriteLine("========================================");
+        Console.WriteLine();
+
+        int? id = ReadPositiveId("Add meg a földterület azonosítóját: ");
+        if (id is null)
+        {
+            return false;
+        }
+
+        Field? existingField = null;
+        foreach (Field field in fieldService.GetAllFields())
+        {
+            if (field.Id == id.Value)
+            {
+                existingField = field;
+                break;
+            }
+        }
+
+        if (existingField is null)
+        {
+            Console.WriteLine("Nem található földterület ezzel az azonosítóval.");
+            return true;
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("Jelenlegi adatok:");
+        ShowFieldDetails(existingField);
+        Console.WriteLine();
+        Console.WriteLine("Add meg az új adatokat!");
+        Console.WriteLine();
+
+        string? name = ReadRequiredText("Új név: ");
+        if (name is null) return false;
+
+        double? area = ReadNumber("Új terület (hektár): ", false);
+        if (area is null) return false;
+
+        string? cropType = ReadRequiredText("Új növény: ");
+        if (cropType is null) return false;
+
+        double? expectedYield = ReadNumber("Új várható hozam: ", true);
+        if (expectedYield is null) return false;
+
+        string? status = ReadRequiredText("Új állapot: ");
+        if (status is null) return false;
+
+        Field updatedField = existingField with
+        {
+            Name = name,
+            AreaHectares = area.Value,
+            CropType = cropType,
+            ExpectedYieldPerHectare = expectedYield.Value,
+            Status = status
+        };
+
+        if (!fieldService.UpdateField(updatedField))
+        {
+            Console.WriteLine("A földterület módosítása nem sikerült.");
+            return true;
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("A földterület sikeresen módosítva!");
+        return true;
+    }
+
+    private static int? ReadPositiveId(string prompt)
+    {
+        while (true)
+        {
+            Console.Write(prompt);
+            string? input = Console.ReadLine();
+            if (input is null)
+            {
+                Console.WriteLine("\nA bevitel megszakadt.");
+                return null;
+            }
+
+            if (int.TryParse(input, out int id) && id > 0)
+            {
+                return id;
+            }
+
+            Console.WriteLine("Kérlek, adj meg egy pozitív egész azonosítót!");
+        }
     }
 
     private static string? ReadRequiredText(string prompt)
