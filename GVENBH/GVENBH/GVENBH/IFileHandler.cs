@@ -22,10 +22,9 @@ internal class FileHandler : IFileHandler
         List<Transaction>? data = JsonSerializer.Deserialize<List<Transaction>>(text);
         if (data != null)
         {
-            Console.WriteLine("  -FileHnadler: is it worked?");
-
+            return data;
         }
-        return data;
+        return new List<Transaction>();
     }
 
     public void Save(IEnumerable<Transaction> data, string filename = "mydata" )

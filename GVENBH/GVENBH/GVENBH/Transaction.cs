@@ -9,21 +9,20 @@ namespace GVENBH;
 
 internal class Transaction
 {
-    //[JsonInclude]
+    
     public DateOnly Date { get; }
-    //[JsonInclude]
-    public string Subject { get; }
-    //[JsonInclude]
+    public string Title { get; }
     public int Amount { get; }
     [JsonConstructor]
-    public Transaction(DateOnly date, string subject, int amount)
+    public Transaction(DateOnly date, string title, int amount)
     {
+
         Date = date;
-        Subject = subject;
+        Title = title;
         Amount = amount;
     }
 
-    public Transaction(string date, string subject, string amountStr)
+    public Transaction(string date, string title, string amountStr)
     {
         if (date.Equals("now"))
         {
@@ -35,7 +34,7 @@ internal class Transaction
             Date = dateOnly;
         }
 
-        Subject = subject;
+        Title = title;
 
         if (Int32.TryParse(amountStr, out int amount))
         {
@@ -51,6 +50,6 @@ internal class Transaction
 
     public override string ToString()
     {
-        return  Date.ToString("o")+" "+Subject+" "+Amount;
+        return  Date.ToString("o")+" "+Title+" "+Amount;
     }
 }

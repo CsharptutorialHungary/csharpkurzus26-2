@@ -1,4 +1,6 @@
-﻿namespace GVENBH;
+﻿using System.Text.RegularExpressions;
+
+namespace GVENBH;
 
 internal class Program
 {
@@ -17,29 +19,48 @@ internal class Program
         while (true)
         {
             Console.Write("> ");
-            string? line = Console.ReadLine();
-            if (string.IsNullOrEmpty(line))
+            string? commandLine = Console.ReadLine().Trim();
+            commandLine = Regex.Replace(commandLine, @"\s+", " ");
+            if (string.IsNullOrEmpty(commandLine))
             {
                 continue;
             }
-            string[] inputTokens = line.Split(" ");
-            if (inputTokens.Length == 4 && inputTokens[0].ToLower().Equals("new"))
+
+            string[] inputTokens = commandLine.Split(" ");
+            Console.WriteLine(inputTokens.Length);
+            if ( inputTokens[0].ToLower().Equals("new") && inputTokens.Length == 4)
             {
                 transactionManager.MakeNew(inputTokens[1], inputTokens[2], inputTokens[3]);
             }
-            if (inputTokens[0].ToLower().Equals("list"))
+
+            if (inputTokens[0].ToLower().Equals("list") || inputTokens[0].ToLower().Equals("ls"))
             {
-                var transactionList = transactionManager.GetTransactions();
-                foreach (var transaction in transactionList) {
-                    Console.WriteLine(transaction.ToString());
+                var transactionList = transactionManager.GetTransactions(inputTokens);
+                foreach (var (index, transaction) in transactionList.Index()) {
+                    Console.WriteLine(index+1 + ": "+ transaction.ToString());
                 }
             }
+
+            if (inputTokens[0].ToLower() == "summary") 
+            {
+                var summaryResult = transactionManager.GetSummary(inputTokens);
+                foreach (var item in summaryResult)
+                {
+                    Console.WriteLine(item.Key + ": " + item.Sum + "$");
+                }
+            }
+
             if (inputTokens[0].ToLower().Equals("save"))
             {
                 transactionManager.Save();
             }
+
+            if (inputTokens[0].ToLower().Equals("help")) {
+                Console.WriteLine("new Date Title Amount\n" +
+                    "list [orderby what]\n" +
+                    "save\n");
+            }
         }
     }
 }
-//TODO: listázás paraméterezése, funkciói; BETÖLTÉS; további tagolás?; input tokenizációja?; parancsok kiszervezése?
-// #megtanulni vakon gépelni
+//TODO:  kivételek; további tagolás?;  parancsok kiszervezése?
