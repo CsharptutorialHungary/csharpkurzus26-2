@@ -12,6 +12,7 @@ internal interface ITransactionContainer
     public void Add(string date, string subject, string amountStr);
     public void Populate(IEnumerable<Transaction> transactions);
     public IEnumerable<SummaryItem> GetSummary(string[] args);
+    public void Delete(int index);
 }
 public record SummaryItem(string Key, int Sum);
 internal class TransactionContainer : ITransactionContainer
@@ -80,6 +81,11 @@ internal class TransactionContainer : ITransactionContainer
     public void Populate(IEnumerable<Transaction> transactions)
     {
         _transactions = transactions.ToList();
+    }
+
+    public void Delete(int index)
+    {
+        _transactions.RemoveAt(index);
     }
 }
 

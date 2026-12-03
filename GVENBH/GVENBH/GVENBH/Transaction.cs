@@ -28,10 +28,13 @@ internal class Transaction
         {
             Date = DateOnly.FromDateTime(DateTime.Now);
         }
-        else
+        else if (DateOnly.TryParse(date, out DateOnly dateOnly))
         {
-            DateOnly.TryParse(date, out DateOnly dateOnly);
             Date = dateOnly;
+        }
+        else 
+        {
+            throw new ArgumentException("Date is not valid!");
         }
 
         Title = title;
@@ -39,12 +42,10 @@ internal class Transaction
         if (Int32.TryParse(amountStr, out int amount))
         {
             Amount = amount;
-            Console.WriteLine("siker: " + this);
-
         }
         else
         {
-            Console.WriteLine("String could not be parsed.");
+            throw new ArgumentException("Amount is not a number!");
         }
     }
 
