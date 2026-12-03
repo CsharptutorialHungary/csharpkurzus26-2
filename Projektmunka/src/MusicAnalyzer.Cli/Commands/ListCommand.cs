@@ -1,6 +1,7 @@
 using System.Globalization;
 using MusicAnalyzer.Core;
 using MusicAnalyzer.Core.Abstractions;
+using MusicAnalyzer.Core.Enums;
 using MusicAnalyzer.Core.Models;
 using MusicAnalyzer.Core.Services;
 

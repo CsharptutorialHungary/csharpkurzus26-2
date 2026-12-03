@@ -1,4 +1,5 @@
 using MusicAnalyzer.Core.Abstractions;
+using MusicAnalyzer.Core.Enums;
 
 namespace MusicAnalyzer.Cli.Commands;
 

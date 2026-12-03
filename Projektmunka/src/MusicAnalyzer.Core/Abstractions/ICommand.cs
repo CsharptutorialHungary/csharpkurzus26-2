@@ -1,3 +1,5 @@
+using MusicAnalyzer.Core.Enums;
+
 namespace MusicAnalyzer.Core.Abstractions;
 
 public interface ICommand

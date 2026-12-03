@@ -1,4 +1,4 @@
-namespace MusicAnalyzer.Core.Abstractions;
+namespace MusicAnalyzer.Core.Enums;
 
 public enum CommandResult
 {

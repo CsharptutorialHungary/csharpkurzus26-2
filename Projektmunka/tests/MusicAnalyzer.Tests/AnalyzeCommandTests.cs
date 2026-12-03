@@ -3,6 +3,7 @@ using MusicAnalyzer.Cli.Commands;
 using MusicAnalyzer.Cli.IO;
 using MusicAnalyzer.Core;
 using MusicAnalyzer.Core.Abstractions;
+using MusicAnalyzer.Core.Enums;
 using MusicAnalyzer.Core.Models;
 using MusicAnalyzer.Core.Services;
 using MusicAnalyzer.Tests.Fakes;
