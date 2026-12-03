@@ -1,5 +1,6 @@
 using MusicAnalyzer.Cli;
 using MusicAnalyzer.Core;
+using MusicAnalyzer.Core.Exceptions;
 
 namespace MusicAnalyzer.Tests;
 

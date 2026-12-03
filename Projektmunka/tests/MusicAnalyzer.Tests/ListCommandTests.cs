@@ -1,6 +1,7 @@
 using MusicAnalyzer.Cli.Commands;
 using MusicAnalyzer.Cli.IO;
 using MusicAnalyzer.Core;
+using MusicAnalyzer.Core.Exceptions;
 using MusicAnalyzer.Core.Models;
 using MusicAnalyzer.Core.Services;
 

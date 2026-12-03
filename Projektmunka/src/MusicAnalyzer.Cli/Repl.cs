@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using MusicAnalyzer.Core;
 using MusicAnalyzer.Core.Abstractions;
 using MusicAnalyzer.Core.Enums;
+using MusicAnalyzer.Core.Exceptions;
 
 namespace MusicAnalyzer.Cli;
 

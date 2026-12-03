@@ -1,5 +1,6 @@
 using System.Text;
 using MusicAnalyzer.Core;
+using MusicAnalyzer.Core.Exceptions;
 
 namespace MusicAnalyzer.Cli;
 
