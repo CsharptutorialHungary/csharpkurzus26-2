@@ -1,0 +1,6 @@
+A programban AI segítségével íródott:
+-file ba iratás(a konkret file helyének megadásával voltak problémák.)
+-logging-on belül a record adatszerkezet megvalósítása.
+
+Egyéb felhasználása: 
+-sokszor volt valamilyen "null" -hoz kapcsolódó probléma. Ezek megoldására használtam még.(Sosem "csinald meg" volt a prompt hanem "magyarázd el".)

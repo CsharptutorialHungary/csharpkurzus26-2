@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="InventoryManager.Client/InventoryManager.Client.csproj" />
+  <Project Path="InventoryManager.Core/InventoryManager.Core.csproj" />
+</Solution>
