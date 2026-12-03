@@ -1,5 +1,6 @@
 using System.Xml;
 using System.Xml.Linq;
+using System.Xml.Schema;
 
 using Event;
 
@@ -58,7 +59,6 @@ public partial class Menu : Form
                 {
                     if (saveFileDialog.ShowDialog() == DialogResult.Cancel) return;
                     ApplicationState.Current.Filepath = saveFileDialog.FileName;
-                    Save();
                 }
                 Save();
                 if (openFileDialog.ShowDialog() == DialogResult.Cancel) return;
@@ -66,20 +66,16 @@ public partial class Menu : Form
                 try
                 {
                     XDocument doc = XDocument.Load(filepath);
-                    XElement? root = doc.Element("compNumber");
-                    if (root is null)
+                    if (!XmlValidator.ValidateComp(doc))
                     {
-                        MessageBox.Show("A fájl nem a várt formátumot követi.", "XML formátum hiba", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("A fájl struktúrája nem megfelelő.");
                         return;
                     }
-                    List<XAttribute> rootAttributes = root.Attributes().ToList();
                 }
                 catch (XmlException)
                 {
                     MessageBox.Show("A fájl nem érvényes XML fájl.");
                 }
-                
-
             }
             if (dialog == DialogResult.No)
             {
