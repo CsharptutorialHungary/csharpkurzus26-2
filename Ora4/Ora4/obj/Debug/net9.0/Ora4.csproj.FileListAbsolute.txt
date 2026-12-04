@@ -1,0 +1,15 @@
+C:\Users\zolik\source\repos\Ora4\Ora4\bin\Debug\net9.0\Ora4.exe
+C:\Users\zolik\source\repos\Ora4\Ora4\bin\Debug\net9.0\Ora4.deps.json
+C:\Users\zolik\source\repos\Ora4\Ora4\bin\Debug\net9.0\Ora4.runtimeconfig.json
+C:\Users\zolik\source\repos\Ora4\Ora4\bin\Debug\net9.0\Ora4.dll
+C:\Users\zolik\source\repos\Ora4\Ora4\bin\Debug\net9.0\Ora4.pdb
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\Ora4.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\Ora4.AssemblyInfoInputs.cache
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\Ora4.AssemblyInfo.cs
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\Ora4.csproj.CoreCompileInputs.cache
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\Ora4.sourcelink.json
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\Ora4.dll
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\refint\Ora4.dll
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\Ora4.pdb
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\Ora4.genruntimeconfig.cache
+C:\Users\zolik\source\repos\Ora4\Ora4\obj\Debug\net9.0\ref\Ora4.dll
