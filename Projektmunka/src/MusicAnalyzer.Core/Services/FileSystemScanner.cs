@@ -2,7 +2,7 @@ using Microsoft.Extensions.Logging;
 using MusicAnalyzer.Core.Abstractions;
 using MusicAnalyzer.Core.Models;
 
-namespace MusicAnalyzer.Cli.Infrastructure;
+namespace MusicAnalyzer.Core.Services;
 
 public class FileSystemScanner(ILogger<FileSystemScanner> logger) : IFileScanner
 {

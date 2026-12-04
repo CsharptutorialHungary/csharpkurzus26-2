@@ -1,10 +1,10 @@
 ﻿using System.Text;
 using Microsoft.Extensions.Logging;
 using MusicAnalyzer.Cli;
-using MusicAnalyzer.Cli.Infrastructure;
 using MusicAnalyzer.Cli.IO;
 using MusicAnalyzer.Cli.Logging;
 using MusicAnalyzer.Core.Abstractions;
+using MusicAnalyzer.Core.Services;
 
 Console.OutputEncoding = Encoding.UTF8;
 

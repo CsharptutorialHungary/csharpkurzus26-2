@@ -1,5 +1,5 @@
 using Microsoft.Extensions.Logging.Abstractions;
-using MusicAnalyzer.Cli.Infrastructure;
+using MusicAnalyzer.Core.Services;
 
 namespace MusicAnalyzer.Tests;
 
