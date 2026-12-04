@@ -483,5 +483,4 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# A *.app minta ne zárja ki a ShoppingList.App projektet
 !ShoppingList.App/

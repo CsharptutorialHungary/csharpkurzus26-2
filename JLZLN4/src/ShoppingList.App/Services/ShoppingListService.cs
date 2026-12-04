@@ -4,8 +4,6 @@ namespace ShoppingList.App.Services;
 
 public sealed class ShoppingListService(List<ShoppingItem> items)
 {
-    public IReadOnlyList<ShoppingItem> Items => items;
-
     public List<ShoppingItem> GetItemsToBuy()
     {
         return items

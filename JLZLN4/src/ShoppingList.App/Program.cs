@@ -15,7 +15,7 @@ try
     List<ShoppingItem> shoppingItems = fileStorage.Load(dataFilePath);
     ShoppingListService shoppingListService = new(shoppingItems);
 
-    Console.WriteLine($"Betöltött tételek száma: {shoppingListService.Items.Count}");
+    Console.WriteLine($"Betöltött tételek száma: {shoppingItems.Count}");
 
     Console.WriteLine();
     Console.WriteLine("Még megveendő tételek:");
