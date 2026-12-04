@@ -1,16 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using GVENBH.Interfaces;
 
 namespace GVENBH;
-
-internal interface IDisplay
-{
-    public void DisplayResult(IEnumerable<Transaction> transactions);
-    public void DisplayResult(IEnumerable<SummaryItem> summaries);
-    public void DisplayError(Exception ex);
-    public void DisplayInfo(string info);
-}
 
 internal class DisplayCLI : IDisplay
 {
@@ -21,7 +11,7 @@ internal class DisplayCLI : IDisplay
 
     public void DisplayInfo(string info)
     {
-        Console.WriteLine(info);
+        Console.WriteLine($"#kék! {info}");
     }
 
     public void DisplayResult(IEnumerable<Transaction> transactions)

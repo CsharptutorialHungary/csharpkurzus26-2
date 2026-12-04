@@ -1,0 +1,22 @@
+﻿using System.Text.Json;
+
+using GVENBH.Interfaces;
+
+namespace GVENBH.Commands;
+
+internal class FileSaver : IFileSaver, IModifier
+{
+    public int ParameterCount => 1;
+
+    public void Do(ITransactionContainer container, string[] args)
+    {
+        Save(container, args[0]);
+    }
+
+    public void Save(ITransactionContainer data, string filename = "mydata" )
+    {
+        filename += ".json";
+        string jsonString = JsonSerializer.Serialize(data);
+        File.WriteAllText(filename, jsonString);
+    }
+}

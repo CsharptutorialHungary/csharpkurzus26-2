@@ -1,76 +1,54 @@
 ﻿using System.Text.RegularExpressions;
 
+using GVENBH.Commands;
+using GVENBH.Interfaces;
+using GVENBH.Queries;
+
 namespace GVENBH;
 
 internal class CommanInterpreter
 {
-    private readonly ITransactionManager _transactionManagerRef;
+    private readonly ITransactionContainer _transactionContainer;
     private readonly IDisplay _display;
     public bool Exit { get; private set; }
     private bool autoSave;
 
-    public CommanInterpreter(ITransactionManager transactionManager, IDisplay display)
+    public CommanInterpreter(ITransactionContainer container, IDisplay display)
     {
-        _transactionManagerRef = transactionManager;
+        _transactionContainer = container;
         _display = display;
     }
 
 
     public void Run(string commandLine) 
     {
-        try
-        {
-            commandLine = commandLine.Trim();
-            //commandLine = Regex.Replace(commandLine, @"\s+", " ");
-        }
-        catch (NullReferenceException ex)
-        {
-            _display.DisplayError(ex);
-        }
-        catch (ArgumentNullException ex) {
-            _display.DisplayError(ex);
-        }
-        if (string.IsNullOrWhiteSpace(commandLine))
+        
+        string[] inputTokens = commandLine.Split(" ", StringSplitOptions.RemoveEmptyEntries);
+        if(string.IsNullOrWhiteSpace(commandLine))
         {
             return;
         }
 
-        string[] inputTokens = commandLine.Split(" ", StringSplitOptions.RemoveEmptyEntries);//dont forget me bro
         
         if (inputTokens[0].ToLower() == "new" && inputTokens.Length == 4)
         {
-            bool succes = true;
-            try
-            {
-                _transactionManagerRef.MakeNew(inputTokens[1], inputTokens[2], inputTokens[3]);
-            }
-            catch (ArgumentException ex)
-            {
-                succes = false;
-                _display.DisplayError(ex);
-            }
-            if (succes)
-                _display.DisplayInfo("Successfully created : #newThingy");
+            IModifier modifier = new Add();
+            modifier.Do(_transactionContainer, inputTokens.Skip(1).ToArray());
         }
 
         if (inputTokens[0].ToLower() == "list" || inputTokens[0].ToLower().Equals("ls"))
         {
-            var transactionList = _transactionManagerRef.GetTransactions(inputTokens);
-            _display.DisplayResult(transactionList);
+            IQuery query = new Query();
             
+            query.Get(_transactionContainer, inputTokens.Skip(1).ToArray(), _display);            
         }
+        
 
         if (inputTokens[0].ToLower() == "summary")
         {
-            var summaryResult = _transactionManagerRef.GetSummary(inputTokens);
-            _display.DisplayResult(summaryResult);
+            IQuery query = new Summary();
+            query.Get(_transactionContainer, inputTokens.Skip(1).ToArray(), _display);
         }
-
-        if (inputTokens[0].ToLower()=="save")
-        {
-            _transactionManagerRef.Save();
-        }
-
         if (inputTokens[0].ToLower()=="help")
         {
             string helpMessage="new Date Title Amount\n" +
@@ -81,10 +59,11 @@ internal class CommanInterpreter
                 "exit";
             _display.DisplayInfo(helpMessage);
         }
+
         if (inputTokens[0].ToLower() == "exit") 
         {
-            if (autoSave)
-                _transactionManagerRef.Save();
+            if (autoSave) ;
+                //_transactionManagerRef.Save();
             Exit = true;
         }
         if (inputTokens[0].ToLower() == "autosave")
@@ -92,12 +71,30 @@ internal class CommanInterpreter
             autoSave = !autoSave;
             _display.DisplayInfo("AutoSave is " + (autoSave ? "en" : "dis") + "abled");
         }
+        
         if (inputTokens[0].ToLower() == "delete")
         {
-            if (int.TryParse(inputTokens[1], out int index) && (0 <= index) && index <_transactionManagerRef.GetCount())
-                _transactionManagerRef.Delete(index);
-            else
-                _display.DisplayError(new Exception("Invalid index!"));
+            IModifier modifier = new Delete();
+            try
+            {
+                modifier.Do(_transactionContainer, inputTokens.Skip(1).ToArray());
+            }catch(ArgumentOutOfRangeException ex)
+            {
+                _display.DisplayError(ex);
+            }
         }
+        if (inputTokens[0].ToLower() == "load")
+        {
+            IModifier modifier = new FileLoader();
+            modifier.Do(_transactionContainer, inputTokens.Skip(1).ToArray());
+        }
+        
+        if (inputTokens[0].ToLower()=="save")
+        {
+            IModifier modifier = new FileSaver();
+            modifier.Do(_transactionContainer, inputTokens.Skip(1).ToArray());
+        }
+
+        
     }
 }
