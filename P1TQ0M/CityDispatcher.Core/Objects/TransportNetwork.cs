@@ -32,6 +32,18 @@ public sealed class TransportNetwork
         if (city.Population >= Capital.Population)
             throw new ArgumentException("The city's population must be lower than the capital's population.");
 
+        foreach (City existingCity in _cities.Values)
+        {
+            if (existingCity.Name == city.Name || existingCity.Position == city.Position)
+                throw new ArgumentException("A city with this name or position already exists.");
+        }
+
+        foreach (TransportType transportType in city.SupportedTransportTypes)
+        {
+            if (!Capital.HasTransport(transportType))
+                throw new ArgumentException("The capital does not support this transport type.");
+        }
+
         _cities.Add(city.Id, city);
     }
 
