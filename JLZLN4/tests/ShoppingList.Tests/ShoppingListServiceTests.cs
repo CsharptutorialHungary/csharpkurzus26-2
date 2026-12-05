@@ -92,4 +92,24 @@ public class ShoppingListServiceTests
         Assert.That(purchasedItems, Has.Count.EqualTo(1));
         Assert.That(purchasedItems[0].Name, Is.EqualTo("Kenyér"));
     }
+
+
+    [Test]
+    public void AddItem_NewItem_AddsItemToList()
+    {
+        ShoppingItem newItem = new("Csoki", "Édesség", 2, 500m, false);
+
+        _service.AddItem(newItem);
+
+        Assert.That(_items, Has.Count.EqualTo(5));
+        Assert.That(_items, Does.Contain(newItem));
+    }
+
+    [Test]
+    public void AddItem_ExistingName_ThrowsInvalidOperationException()
+    {
+        ShoppingItem duplicateItem = new("tej", "Tejtermék", 1, 400m, false);
+
+        Assert.Throws<InvalidOperationException>(() => _service.AddItem(duplicateItem));
+    }
 }

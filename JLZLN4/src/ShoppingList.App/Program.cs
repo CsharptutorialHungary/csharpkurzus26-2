@@ -55,6 +55,25 @@ try
 
     Console.WriteLine($"Hátralévő költség: {shoppingListService.GetRemainingCost()} Ft");
 
+    Console.WriteLine();
+    Console.Write("Szeretnél új tételt felvenni? (i/n): ");
+    string? addAnswer = Console.ReadLine();
+    if (addAnswer == "i")
+    {
+        Console.Write("Név: ");
+        string newName = Console.ReadLine() ?? "";
+        Console.Write("Kategória: ");
+        string newCategory = Console.ReadLine() ?? "";
+        Console.Write("Darabszám: ");
+        int newQuantity = int.Parse(Console.ReadLine() ?? "");
+        Console.Write("Egységár (Ft): ");
+        decimal newUnitPrice = decimal.Parse(Console.ReadLine() ?? "");
+
+        ShoppingItem newItem = new(newName, newCategory, newQuantity, newUnitPrice, false);
+        shoppingListService.AddItem(newItem);
+        fileStorage.Save(dataFilePath, shoppingItems);
+        Console.WriteLine("Hozzáadva: " + newItem.Name);
+    }
     
     Console.Write("Melyik tételt vetted meg? (sorszám vagy név, üresen hagyva kilép): ");
     string? purchasedItemName = Console.ReadLine();
@@ -78,13 +97,20 @@ try
         Console.WriteLine($"Mentve. Hátralévő költség: {shoppingListService.GetRemainingCost()} Ft");
     }
 }
+
+
+
 catch (FileNotFoundException exception)
 {
     Console.WriteLine($"Hiba: {exception.Message}");
 }
-catch (JsonException exception)
+catch (JsonException)
 {
-    Console.WriteLine($"Hibás JSON formátum: {exception.Message}");
+    Console.WriteLine("Hibás JSON formátum, nézd meg a shopping-list.json fájlt");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Hibás számformátum, számot adj meg");
 }
 catch (InvalidOperationException exception)
 {
@@ -92,5 +118,5 @@ catch (InvalidOperationException exception)
 }
 catch (IOException exception)
 {
-    Console.WriteLine($"Nem sikerült a fájl mentése: {exception.Message}");
+    Console.WriteLine($"Nem sikerült a fájl mentése ezért: {exception.Message}");
 }

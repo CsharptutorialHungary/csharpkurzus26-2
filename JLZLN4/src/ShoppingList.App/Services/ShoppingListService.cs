@@ -42,6 +42,16 @@ public sealed class ShoppingListService(List<ShoppingItem> items)
             .FirstOrDefault();
     }
 
+    public void AddItem(ShoppingItem newItem)
+    {
+        if (items.Any(item => item.Name.Equals(newItem.Name, StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new InvalidOperationException("Ez a tétel már szerepel a listán: " + newItem.Name);
+        }
+
+        items.Add(newItem);
+    }
+
     public void MarkAsPurchased(string itemName)
     {
         int itemIndex = items.FindIndex(item => item.Name.Equals(itemName, StringComparison.OrdinalIgnoreCase));
