@@ -1,5 +1,6 @@
 ﻿using CityDispatcher.Core.Objects;
 using CityDispatcher.Core.Objects.Enums;
+
 using NUnit.Framework;
 
 namespace CityDispatcher.Tests.Objects;
@@ -12,10 +13,10 @@ public class CityTests
     {
         Position position = new Position(0, 0);
 
-        City city = new City("Budapest", 1700000, position);
+        City city = new City("Budapest", 500, position);
 
         Assert.That(city.Name, Is.EqualTo("Budapest"));
-        Assert.That(city.Population, Is.EqualTo(1700000));
+        Assert.That(city.Population, Is.EqualTo(500));
         Assert.That(city.Position, Is.EqualTo(position));
         Assert.That(city.Id, Is.Not.EqualTo(Guid.Empty));
     }
@@ -23,8 +24,8 @@ public class CityTests
     [Test]
     public void Constructor_GeneratesUniqueIds()
     {
-        City first = new City("Budapest", 1700000, new Position(0, 0));
-        City second = new City("Szeged", 160000, new Position(4, 3));
+        City first = new City("Budapest", 500, new Position(0, 0));
+        City second = new City("Szeged", 100, new Position(4, 3));
 
         Assert.That(first.Id, Is.Not.EqualTo(second.Id));
     }
@@ -32,7 +33,7 @@ public class CityTests
     [Test]
     public void Constructor_SupportsBusByDefault()
     {
-        City city = new City("Budapest", 1700000, new Position(0, 0));
+        City city = new City("Budapest", 500, new Position(0, 0));
 
         Assert.That(city.SupportedTransportTypes,
             Does.Contain(TransportType.Bus));
@@ -45,7 +46,7 @@ public class CityTests
     public void AddTransport_AddsTransportType(
         TransportType transportType)
     {
-        City city = new City("Budapest", 1700000, new Position(0, 0));
+        City city = new City("Budapest", 500, new Position(0, 0));
 
         city.AddTransport(transportType);
 
@@ -56,7 +57,7 @@ public class CityTests
     [Test]
     public void AddTransport_DoesNotAddDuplicates()
     {
-        City city = new City("Budapest", 1700000, new Position(0, 0));
+        City city = new City("Budapest", 500, new Position(0, 0));
 
         city.AddTransport(TransportType.Bus);
 
@@ -71,7 +72,7 @@ public class CityTests
     public void HasTransport_ReturnsExpectedResult(
         TransportType transportType, bool expected)
     {
-        City city = new City("Budapest", 1700000, new Position(0, 0));
+        City city = new City("Budapest", 500, new Position(0, 0));
 
         bool result = city.HasTransport(transportType);
 
