@@ -19,13 +19,18 @@ try
 
     Console.WriteLine();
     Console.WriteLine("Még megveendő tételek:");
+
+    int itemNumber = 1;
+    
     foreach (ShoppingItem item in shoppingListService.GetItemsToBuy())
     {
-        Console.WriteLine($"- {item.Name}: {item.Quantity} db x {item.UnitPrice} Ft = {item.TotalPrice} Ft");
+        Console.WriteLine(itemNumber + ". " + item.Name + ": " + item.Quantity + " db x " + item.UnitPrice + " Ft = " + item.TotalPrice + " Ft");        
+        itemNumber++;
     }
 
     Console.WriteLine();
     Console.WriteLine("Összeg kategóriánként:");
+    
     foreach (KeyValuePair<string, decimal> categoryTotal in shoppingListService.GetTotalPriceByCategory())
     {
         Console.WriteLine($"- {categoryTotal.Key}: {categoryTotal.Value} Ft");
