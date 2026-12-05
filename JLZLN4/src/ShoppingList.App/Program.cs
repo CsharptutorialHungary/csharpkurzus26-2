@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.Linq.Expressions;
+using System.Text.Json;
 
 using ShoppingList.App.Data;
 using ShoppingList.App.Models;
@@ -21,8 +22,10 @@ try
     Console.WriteLine("Még megveendő tételek:");
 
     int itemNumber = 1;
-    
-    foreach (ShoppingItem item in shoppingListService.GetItemsToBuy())
+
+    List<ShoppingItem> itemsToBuy = shoppingListService.GetItemsToBuy();
+
+    foreach (ShoppingItem item in itemsToBuy)
     {
         Console.WriteLine(itemNumber + ". " + item.Name + ": " + item.Quantity + " db x " + item.UnitPrice + " Ft = " + item.TotalPrice + " Ft");        
         itemNumber++;
@@ -45,12 +48,25 @@ try
 
     Console.WriteLine($"Hátralévő költség: {shoppingListService.GetRemainingCost()} Ft");
 
-    Console.WriteLine();
-    Console.Write("Melyik tételt vetted meg? (üresen hagyva kilép): ");
+    
+    Console.Write("Melyik tételt vetted meg? (sorszám vagy név, üresen hagyva kilép): ");
     string? purchasedItemName = Console.ReadLine();
     if (!string.IsNullOrWhiteSpace(purchasedItemName))
     {
-        shoppingListService.MarkAsPurchased(purchasedItemName.Trim());
+        if (int.TryParse(purchasedItemName,out int number))
+        {
+            if (number < 1 || number > itemsToBuy.Count)
+            {
+                throw new InvalidOperationException("Nincs ilyen sorszám: " + number);
+            }
+
+            ShoppingItem chosenItem = itemsToBuy[number - 1];
+            shoppingListService.MarkAsPurchased(chosenItem.Name);
+        }
+        else
+        {
+            shoppingListService.MarkAsPurchased(purchasedItemName.Trim());
+        }
         fileStorage.Save(dataFilePath, shoppingItems);
         Console.WriteLine($"Mentve. Hátralévő költség: {shoppingListService.GetRemainingCost()} Ft");
     }
