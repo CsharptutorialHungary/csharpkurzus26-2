@@ -15,9 +15,13 @@ internal class Program
             TransportNetwork network = new TransportNetwork(budapest);
 
             network.AddCity(szeged);
+            network.EnableTransport(budapest.Id, TransportType.Train);
+            network.EnableTransport(szeged.Id, TransportType.Train);
 
-            Connection connection = new Connection(
-                budapest, szeged, TransportType.Bus);
+            Console.WriteLine($"Budapest has train: {budapest.HasTransport(TransportType.Train)}");
+            Console.WriteLine($"Szeged has train: {szeged.HasTransport(TransportType.Train)}");
+
+            Connection connection = new Connection(budapest, szeged, TransportType.Bus);
 
             Console.WriteLine($"""
                 First city:

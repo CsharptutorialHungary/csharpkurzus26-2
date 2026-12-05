@@ -55,8 +55,7 @@ public sealed class TransportNetwork
         return _cities[cityId];
     }
 
-    public void AddConnection(Guid firstCityId,
-        Guid secondCityId, TransportType transportType)
+    public void AddConnection(Guid firstCityId, Guid secondCityId, TransportType transportType)
     {
         throw new NotImplementedException();
     }
@@ -66,9 +65,13 @@ public sealed class TransportNetwork
         throw new NotImplementedException();
     }
 
-    public void EnableTransport(Guid cityId,
-        TransportType transportType)
+    public void EnableTransport(Guid cityId, TransportType transportType)
     {
-        throw new NotImplementedException();
+        City city = GetCity(cityId);
+
+        if (city.Id != Capital.Id && !Capital.HasTransport(transportType))
+            throw new ArgumentException("The capital does not support this transport type.");
+
+        city.AddTransport(transportType);
     }
 }
