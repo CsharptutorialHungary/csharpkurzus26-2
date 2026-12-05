@@ -82,4 +82,14 @@ public class ShoppingListServiceTests
     {
         Assert.Throws<InvalidOperationException>(() => _service.MarkAsPurchased("Csoki"));
     }
+
+
+    [Test]
+    public void GetPurchasedItems_ReturnsOnlyPurchasedItems()
+    {
+        List<ShoppingItem> purchasedItems = _service.GetPurchasedItems();
+
+        Assert.That(purchasedItems, Has.Count.EqualTo(1));
+        Assert.That(purchasedItems[0].Name, Is.EqualTo("Kenyér"));
+    }
 }

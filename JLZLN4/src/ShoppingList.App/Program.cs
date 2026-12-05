@@ -30,6 +30,13 @@ try
         Console.WriteLine(itemNumber + ". " + item.Name + ": " + item.Quantity + " db x " + item.UnitPrice + " Ft = " + item.TotalPrice + " Ft");        
         itemNumber++;
     }
+    
+    Console.WriteLine();
+    Console.WriteLine("Már megvett tételek:");
+    foreach (ShoppingItem item in shoppingListService.GetPurchasedItems())
+    {
+        Console.WriteLine("- " + item.Name);
+    }
 
     Console.WriteLine();
     Console.WriteLine("Összeg kategóriánként:");

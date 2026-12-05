@@ -12,6 +12,14 @@ public sealed class ShoppingListService(List<ShoppingItem> items)
             .ToList();
     }
 
+    public List<ShoppingItem> GetPurchasedItems()
+    {
+        return items
+            .Where(item => item.IsPurchased)
+            .OrderBy(item => item.Name)
+            .ToList();
+    }
+
     public Dictionary<string, decimal> GetTotalPriceByCategory()
     {
         return items
