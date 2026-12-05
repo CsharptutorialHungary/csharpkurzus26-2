@@ -11,7 +11,7 @@ internal class DisplayCLI : IDisplay
 
     public void DisplayInfo(string info)
     {
-        Console.WriteLine($"#kék! {info}");
+        Console.WriteLine($"\e[94m  ! {info}\e[0m");
     }
 
     public void DisplayResult(IEnumerable<Transaction> transactions)

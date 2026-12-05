@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Text.Json;
+using System.Text.RegularExpressions;
 
 using GVENBH.Commands;
 using GVENBH.Interfaces;
@@ -9,92 +10,74 @@ namespace GVENBH;
 internal class CommanInterpreter
 {
     private readonly ITransactionContainer _transactionContainer;
+    private readonly ITokenProvider _tokenProvider;
     private readonly IDisplay _display;
     public bool Exit { get; private set; }
     private bool autoSave;
 
-    public CommanInterpreter(ITransactionContainer container, IDisplay display)
+    public CommanInterpreter(ITransactionContainer container, ITokenProvider tokenProvider, IDisplay display)
     {
         _transactionContainer = container;
+        _tokenProvider = tokenProvider;
         _display = display;
     }
 
 
-    public void Run(string commandLine) 
+    public void Run(string inputLine) 
     {
-        
-        string[] inputTokens = commandLine.Split(" ", StringSplitOptions.RemoveEmptyEntries);
-        if(string.IsNullOrWhiteSpace(commandLine))
-        {
-            return;
-        }
+        string[] inputTokens = inputLine.Split(" ", StringSplitOptions.RemoveEmptyEntries);
+        string command = inputTokens[0].ToLower();
+        string[] args = [.. inputTokens.Skip(1)];
 
-        
-        if (inputTokens[0].ToLower() == "new" && inputTokens.Length == 4)
+        try
         {
-            IModifier modifier = new Add();
-            modifier.Do(_transactionContainer, inputTokens.Skip(1).ToArray());
-        }
 
-        if (inputTokens[0].ToLower() == "list" || inputTokens[0].ToLower().Equals("ls"))
-        {
-            IQuery query = new Query();
-            
-            query.Get(_transactionContainer, inputTokens.Skip(1).ToArray(), _display);            
-        }
-        
-
-        if (inputTokens[0].ToLower() == "summary")
-        {
-            IQuery query = new Summary();
-            query.Get(_transactionContainer, inputTokens.Skip(1).ToArray(), _display);
-        }
-        if (inputTokens[0].ToLower()=="help")
-        {
-            string helpMessage="new Date Title Amount\n" +
-                "list [orderby what]\n" +
-                "summary (Date or Title)\n" +
-                "autosave  to toggle autosave on exit\n"+
-                "save\n"+
-                "exit";
-            _display.DisplayInfo(helpMessage);
-        }
-
-        if (inputTokens[0].ToLower() == "exit") 
-        {
-            if (autoSave) ;
-                //_transactionManagerRef.Save();
-            Exit = true;
-        }
-        if (inputTokens[0].ToLower() == "autosave")
-        {
-            autoSave = !autoSave;
-            _display.DisplayInfo("AutoSave is " + (autoSave ? "en" : "dis") + "abled");
-        }
-        
-        if (inputTokens[0].ToLower() == "delete")
-        {
-            IModifier modifier = new Delete();
-            try
+            if (_tokenProvider.Queries.TryGetValue(command, out IQuery? querY))
             {
-                modifier.Do(_transactionContainer, inputTokens.Skip(1).ToArray());
-            }catch(ArgumentOutOfRangeException ex)
+                querY.Get(_transactionContainer, args, _display);
+            }
+            else if (_tokenProvider.Modifiers.TryGetValue(command, out IModifier? modifier1))
             {
-                _display.DisplayError(ex);
+                modifier1.Do(_transactionContainer, args);
+            }
+
+
+            else if (inputTokens[0].ToLower() == "help")
+            {
+                string helpMessage = "add Date Title Amount\n" +
+                    "list [orderby what]\n" +
+                    "summary (Date or Title)\n" +
+                    "autosave  to toggle autosave on exit\n" +
+                    "save\n" +
+                    "exit";
+                _display.DisplayInfo(helpMessage);
+            }
+
+            else if (command == "exit")
+            {
+                if (autoSave)
+                {
+                    if (_tokenProvider.Modifiers.TryGetValue("save", out IModifier? modifier2))
+                    {
+                        modifier2.Do(_transactionContainer, args);
+                    }
+                }
+                Exit = true;
+            }
+            else if (command == "autosave")
+            {
+                autoSave = !autoSave;
+                _display.DisplayInfo("AutoSave is " + (autoSave ? "en" : "dis") + "abled");
+            }
+            else
+            {
+                Console.WriteLine("No idea bro...");
             }
         }
-        if (inputTokens[0].ToLower() == "load")
+        catch (Exception ex) when (ex is ArgumentOutOfRangeException or FileNotFoundException 
+                                    or UnauthorizedAccessException or JsonException or ArgumentException)
         {
-            IModifier modifier = new FileLoader();
-            modifier.Do(_transactionContainer, inputTokens.Skip(1).ToArray());
-        }
-        
-        if (inputTokens[0].ToLower()=="save")
-        {
-            IModifier modifier = new FileSaver();
-            modifier.Do(_transactionContainer, inputTokens.Skip(1).ToArray());
-        }
-
-        
+            _display.DisplayError(ex);
+        }    
     }
 }

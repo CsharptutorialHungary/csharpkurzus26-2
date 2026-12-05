@@ -24,6 +24,7 @@ internal class TransactionContainer : ITransactionContainer
 
     public void Populate(IEnumerable<Transaction> transactions)
     {
+        _transactions.Clear();
         _transactions.AddRange(transactions) ;
     }
 }

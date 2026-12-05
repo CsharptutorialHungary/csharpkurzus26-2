@@ -10,19 +10,15 @@ internal class FileLoader : IFileLoader, IModifier
 
     public void Do(ITransactionContainer container, string[] args)
     {
-        container.Populate(Load(args[0]));
+        container.Populate( Load( args.Length == 0 ? "mydata" : args[0] ));
     }
 
-    public IEnumerable<Transaction> Load(string filename = "mydata")
+    public IEnumerable<Transaction> Load(string filename)
     {
         filename += ".json";
         string text = File.ReadAllText(filename);
 
         List<Transaction>? data = JsonSerializer.Deserialize<List<Transaction>>(text);
-        if (data != null)
-        {
-            return data;
-        }
-        return new List<Transaction>();
+        return data != null ? data : new List<Transaction>();
     }
 }

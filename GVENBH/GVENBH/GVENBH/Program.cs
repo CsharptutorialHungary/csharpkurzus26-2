@@ -12,10 +12,8 @@ internal class Program
         Console.WriteLine(currentDate.ToString("o"));
 
         //ITransactionManager transactionManager = new TransactionManager();
-        CommanInterpreter interpreter = new(new TransactionContainer(), new DisplayCLI());
+        CommanInterpreter interpreter = new(new TransactionContainer(), new TokenProvider(), new DisplayCLI());
 
-        
-        //transactionManager.Load();
 
         Console.WriteLine("type 'help' for commands");
         while (!interpreter.Exit)
@@ -30,5 +28,5 @@ internal class Program
 }
             
             
-
-//TODO:  kivételek; további tagolás;  parancsok kiszervezése? összeszedni AI kérdéseket
+// IModifier-nek is adjunk displayt, akkor nem kell exceptiont dobálni és Infot is ki tudnak írni, paraméterszám kell???
+//TODO:  kivételek;  Query átdolgozása, FileXY-ok?, ,  Reflection? HELP operation írása

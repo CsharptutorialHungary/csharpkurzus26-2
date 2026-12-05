@@ -1,4 +1,6 @@
-﻿using GVENBH.Interfaces;
+﻿using GVENBH.Commands;
+using GVENBH.Interfaces;
+using GVENBH.Queries;
 
 namespace GVENBH;
 
@@ -10,9 +12,17 @@ internal class TokenProvider : ITokenProvider
 
     }
 
-    public IReadOnlyDictionary<string, IQuery> Queries => throw new NotImplementedException();
+    public IReadOnlyDictionary<string, IQuery> Queries => new Dictionary<string, IQuery>{
+        {"list", new Query()},
+        {"summary", new Summary()}
+    };
 
-    public IReadOnlyDictionary<string, IModifier> Modifiers => throw new NotImplementedException();
+    public IReadOnlyDictionary<string, IModifier> Modifiers => new Dictionary<string, IModifier>{
+        {"add", new Add()},
+        {"delete", new Delete()},
+        {"save", new FileSaver()},
+        {"load", new FileLoader()}
+    };
 
-    
+
 }

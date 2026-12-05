@@ -10,13 +10,14 @@ internal class FileSaver : IFileSaver, IModifier
 
     public void Do(ITransactionContainer container, string[] args)
     {
-        Save(container, args[0]);
+
+        Save(container, args.Length == 0 ? "mydata" : args[0] );
     }
 
-    public void Save(ITransactionContainer data, string filename = "mydata" )
+    public void Save(ITransactionContainer data, string filename )
     {
         filename += ".json";
-        string jsonString = JsonSerializer.Serialize(data);
+        string jsonString = JsonSerializer.Serialize(data.GetTransactions());
         File.WriteAllText(filename, jsonString);
     }
 }
