@@ -11,7 +11,7 @@ internal class Program
         currentDate = DateOnly.FromDateTime(DateTime.Now);
         Console.WriteLine(currentDate.ToString("o"));
 
-        CommanInterpreter interpreter = new(new TransactionContainer(), new TokenProvider(), new DisplayCLI());
+        CommanInterpreter interpreter = new(new TransactionContainer(), new OperationsProvider(), new DisplayCLI());
 
         Console.WriteLine("type 'help' for commands");
         while (!interpreter.Exit)

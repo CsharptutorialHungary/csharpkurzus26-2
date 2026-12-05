@@ -4,7 +4,7 @@ using GVENBH.Queries;
 
 namespace GVENBH;
 
-internal class TokenProvider : IOperationProvider
+internal class OperationsProvider : IOperationProvider
 {
     //TODO: reflection
     public IReadOnlyDictionary<string, IOperation> Operations => new Dictionary<string, IOperation>{
