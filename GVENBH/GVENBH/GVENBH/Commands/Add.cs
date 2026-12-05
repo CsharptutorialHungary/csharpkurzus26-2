@@ -4,28 +4,49 @@ using System.Text;
 
 using GVENBH.Interfaces;
 
-//using static System.Runtime.InteropServices.JavaScript.JSType;
-
 namespace GVENBH.Commands;
 
 internal class Add : IOperation
 {
     public void Do(ITransactionContainer container, string[] args, IDisplay display)
     {
+        
         if (args.Length < 3)
         {
-            throw new ArgumentException("Not enough parameter, requires Date Title Amount");
+            display.DisplayError("Not enough parameter, requires Date Title Amount");
         }
         DateOnly date;
         string title;
         int amount;
-        date = args[0].ToLower().Equals("now")
-            ? DateOnly.FromDateTime(DateTime.Now)
-            : DateOnly.TryParse(args[0], out DateOnly dateOnly) ? dateOnly : throw new ArgumentException("Date is not valid!");
+        if (args[0].ToLower().Equals("now"))
+        {
+            date = DateOnly.FromDateTime(DateTime.Now);
+        }
+        else
+        {
+            if (DateOnly.TryParse(args[0], out DateOnly dateOnly))
+            {
+                date = dateOnly;
+            }
+            else
+            {
+                display.DisplayError("Date is not valid!");
+                display.DisplayInfo(" exceted format: yyyy-mm-dd or 'now' for current date");
+                return;
+            }
+        }
 
         title = args[1];
 
-        amount = Int32.TryParse(args[2], out int amountTmp) ? amountTmp : throw new ArgumentException("Amount is not a number!");
+        if (Int32.TryParse(args[2], out int amountTmp))
+        {
+            amount = amountTmp;
+        }
+        else
+        {
+            display.DisplayError("Amount is not a number!");
+            return;
+        }
         container.Add(new Transaction(date, title, amount));
     }
 }

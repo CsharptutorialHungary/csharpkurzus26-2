@@ -36,17 +36,6 @@ internal class CommanInterpreter
             {
                 operation.Do(_transactionContainer, args, _display);
             }
-            else if (inputTokens[0].ToLower() == "help")
-            {
-                string helpMessage = "add Date Title Amount\n" +
-                    "list [orderby what]\n" +
-                    "summary (Date or Title)\n" +
-                    "autosave  to toggle autosave on exit\n" +
-                    "save\n" +
-                    "exit";
-                _display.DisplayInfo(helpMessage);
-            }
-
             else if (command == "exit")
             {
                 if (autoSave)
@@ -65,7 +54,7 @@ internal class CommanInterpreter
             }
             else
             {
-                Console.WriteLine("No idea bro...");
+                _display.DisplayError(" Not recognized command.");
             }
         }
         catch (Exception ex) when (ex is ArgumentOutOfRangeException or FileNotFoundException 

@@ -22,6 +22,7 @@ internal class Summary : IOperation
                 .Select(group => new SummaryItem(group.Key, group.Sum(trans => trans.Amount)));
             display.DisplayResult(res);
         }
-        throw new ArgumentException("Only 'Date' or 'Title' is acceptable parameter! ");
+        else
+            throw new ArgumentException("Only 'Date' or 'Title' is acceptable parameter! ");
     }
 }

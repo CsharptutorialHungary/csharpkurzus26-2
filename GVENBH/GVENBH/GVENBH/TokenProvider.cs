@@ -12,7 +12,8 @@ internal class TokenProvider : IOperationProvider
         {"delete", new Delete()},
         {"save", new FileSaver()},
         {"load", new FileLoader()},
-        {"list", new Query()},
+        {"list", new Listing()},
+        {"help", new Help()},
         {"summary", new Summary()}
     };
 }

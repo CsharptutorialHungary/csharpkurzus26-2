@@ -2,10 +2,12 @@
 
 namespace GVENBH.Queries;
 
-internal class Query : IOperation
+internal class Listing : IOperation
 {
     public void Do(ITransactionContainer container, string[] args, IDisplay display)
     {
+        if (container.Count == 0)
+            display.DisplayInfo("your list is empty");
         if (args.Length == 0)
         {
             display.DisplayResult(container.GetTransactions());
@@ -21,7 +23,7 @@ internal class Query : IOperation
         string orderByThis = args[1].ToLower();
         if(args[0].ToLower() != "orderby" || ! new[] {"date", "title", "amount" }.Contains(orderByThis))
         {
-            display.DisplayError(new Exception("Not recognized parameter!"));
+            display.DisplayError(new Exception("Not recognized parameter! you can only order by on of \"date\" or \"title\" or \"amount\""));
             return;
         }
 

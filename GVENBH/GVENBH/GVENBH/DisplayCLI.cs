@@ -6,7 +6,11 @@ internal class DisplayCLI : IDisplay
 {
     public void DisplayError(Exception ex)
     {
-        Console.WriteLine($"\e[31m  Error: {ex.Message}\e[0m");
+        DisplayError(ex.Message);
+    }
+    public void DisplayError(string ex)
+    {
+        Console.WriteLine($"\e[31m  Error: {ex}\e[0m");
     }
 
     public void DisplayInfo(string info)
