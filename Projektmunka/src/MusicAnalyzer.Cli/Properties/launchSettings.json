@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MusicAnalyzer.Cli": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
