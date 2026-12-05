@@ -49,7 +49,10 @@ public sealed class TransportNetwork
 
     public City GetCity(Guid cityId)
     {
-        throw new NotImplementedException();
+        if (!_cities.ContainsKey(cityId))
+            throw new KeyNotFoundException("City not found.");
+
+        return _cities[cityId];
     }
 
     public void AddConnection(Guid firstCityId,
