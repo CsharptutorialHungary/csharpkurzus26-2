@@ -7,37 +7,42 @@ internal class Program
 {
     static void Main(string[] args)
     {
-        City budapest = new City("Budapest", 1700000, new Position(0, 0));
-        City szeged = new City("Szeged", 160000, new Position(4, 3));
+        try
+        {
+            City budapest = new City("Budapest", 500, new Position(0, 0));
+            City szeged = new City("Szeged", 100, new Position(4, 3));
 
-        Connection connection = new Connection(budapest, szeged, TransportType.Bus);
+            TransportNetwork network = new TransportNetwork(budapest);
 
-        Console.WriteLine($"""
-            First city:
-            Id: {budapest.Id}
-            Name: {budapest.Name}
-            Population: {budapest.Population}
-            Position: {budapest.Position}
-           
-            Second city:
-            Id: {szeged.Id}
-            Name: {szeged.Name}
-            Population: {szeged.Population}
-            Position: {szeged.Position}
+            network.AddCity(szeged);
 
-            Distance: {connection.Distance}
-            """
-         );
+            Connection connection = new Connection(
+                budapest, szeged, TransportType.Bus);
 
-        TransportNetwork network = new TransportNetwork(budapest);
+            Console.WriteLine($"""
+                First city:
+                Id: {budapest.Id}
+                Name: {budapest.Name}
+                Population: {budapest.Population}
+                Position: {budapest.Position}
 
-        Console.WriteLine($"""
+                Second city:
+                Id: {szeged.Id}
+                Name: {szeged.Name}
+                Population: {szeged.Population}
+                Position: {szeged.Position}
 
-            Transport network:
-            Capital: {network.Capital.Name}
-            Number of cities: {network.Cities.Count}
-            Number of connections: {network.Connections.Count}
-            """
-         );
+                Distance: {connection.Distance}
+
+                Transport network:
+                Capital: {network.Capital.Name}
+                Number of cities: {network.Cities.Count}
+                Number of connections: {network.Connections.Count}
+                """);
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine($"Error: {e.Message}");
+        }
     }
 }

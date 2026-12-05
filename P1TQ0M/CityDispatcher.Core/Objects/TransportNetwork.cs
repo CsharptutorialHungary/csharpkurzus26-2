@@ -26,7 +26,13 @@ public sealed class TransportNetwork
 
     public void AddCity(City city)
     {
-        throw new NotImplementedException();
+        if (city == null)
+            throw new ArgumentNullException(nameof(city));
+
+        if (city.Population >= Capital.Population)
+            throw new ArgumentException("The city's population must be lower than the capital's population.");
+
+        _cities.Add(city.Id, city);
     }
 
     public City GetCity(Guid cityId)
