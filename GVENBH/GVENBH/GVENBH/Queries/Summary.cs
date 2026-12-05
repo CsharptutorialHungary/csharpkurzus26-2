@@ -2,10 +2,9 @@
 
 namespace GVENBH.Queries;
 
-internal class Summary : IQuery
+internal class Summary : IOperation
 {
-    public int ParameterCount => 1;
-    public void Get(ITransactionContainer container, string[] args, IDisplay display)
+    public void Do(ITransactionContainer container, string[] args, IDisplay display)
     {
         var transactions = container.GetTransactions();
         if (args.Length == 0) 

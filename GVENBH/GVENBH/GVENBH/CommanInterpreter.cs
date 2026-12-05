@@ -10,12 +10,12 @@ namespace GVENBH;
 internal class CommanInterpreter
 {
     private readonly ITransactionContainer _transactionContainer;
-    private readonly ITokenProvider _tokenProvider;
+    private readonly IOperationProvider _tokenProvider;
     private readonly IDisplay _display;
     public bool Exit { get; private set; }
     private bool autoSave;
 
-    public CommanInterpreter(ITransactionContainer container, ITokenProvider tokenProvider, IDisplay display)
+    public CommanInterpreter(ITransactionContainer container, IOperationProvider tokenProvider, IDisplay display)
     {
         _transactionContainer = container;
         _tokenProvider = tokenProvider;
@@ -32,16 +32,10 @@ internal class CommanInterpreter
         try
         {
 
-            if (_tokenProvider.Queries.TryGetValue(command, out IQuery? querY))
+            if (_tokenProvider.Operations.TryGetValue(command, out IOperation? operation))
             {
-                querY.Get(_transactionContainer, args, _display);
+                operation.Do(_transactionContainer, args, _display);
             }
-            else if (_tokenProvider.Modifiers.TryGetValue(command, out IModifier? modifier1))
-            {
-                modifier1.Do(_transactionContainer, args);
-            }
-
-
             else if (inputTokens[0].ToLower() == "help")
             {
                 string helpMessage = "add Date Title Amount\n" +
@@ -57,9 +51,9 @@ internal class CommanInterpreter
             {
                 if (autoSave)
                 {
-                    if (_tokenProvider.Modifiers.TryGetValue("save", out IModifier? modifier2))
+                    if (_tokenProvider.Operations.TryGetValue("save", out IOperation? saver))
                     {
-                        modifier2.Do(_transactionContainer, args);
+                        saver.Do(_transactionContainer, args, _display);
                     }
                 }
                 Exit = true;

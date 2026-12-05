@@ -4,25 +4,15 @@ using GVENBH.Queries;
 
 namespace GVENBH;
 
-internal class TokenProvider : ITokenProvider
+internal class TokenProvider : IOperationProvider
 {
-    public TokenProvider()
-    {
-        var types = typeof(IModifier).Assembly.DefinedTypes;
-
-    }
-
-    public IReadOnlyDictionary<string, IQuery> Queries => new Dictionary<string, IQuery>{
-        {"list", new Query()},
-        {"summary", new Summary()}
-    };
-
-    public IReadOnlyDictionary<string, IModifier> Modifiers => new Dictionary<string, IModifier>{
+    //TODO: reflection
+    public IReadOnlyDictionary<string, IOperation> Operations => new Dictionary<string, IOperation>{
         {"add", new Add()},
         {"delete", new Delete()},
         {"save", new FileSaver()},
-        {"load", new FileLoader()}
+        {"load", new FileLoader()},
+        {"list", new Query()},
+        {"summary", new Summary()}
     };
-
-
 }

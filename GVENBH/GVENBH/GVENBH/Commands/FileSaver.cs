@@ -4,11 +4,10 @@ using GVENBH.Interfaces;
 
 namespace GVENBH.Commands;
 
-internal class FileSaver : IFileSaver, IModifier
+internal class FileSaver : IFileSaver, IOperation
 {
-    public int ParameterCount => 1;
 
-    public void Do(ITransactionContainer container, string[] args)
+    public void Do(ITransactionContainer container, string[] args, IDisplay display)
     {
 
         Save(container, args.Length == 0 ? "mydata" : args[0] );

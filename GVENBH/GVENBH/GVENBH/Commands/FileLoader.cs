@@ -4,11 +4,10 @@ using GVENBH.Interfaces;
 
 namespace GVENBH.Commands;
 
-internal class FileLoader : IFileLoader, IModifier
+internal class FileLoader : IFileLoader, IOperation
 {
-    public int ParameterCount => 1;
 
-    public void Do(ITransactionContainer container, string[] args)
+    public void Do(ITransactionContainer container, string[] args, IDisplay display)
     {
         container.Populate( Load( args.Length == 0 ? "mydata" : args[0] ));
     }

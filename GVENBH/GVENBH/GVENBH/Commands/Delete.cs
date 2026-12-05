@@ -2,10 +2,9 @@
 
 namespace GVENBH.Commands;
 
-internal class Delete : IModifier
+internal class Delete : IOperation
 {
-    public int ParameterCount => 1;
-    public void Do(ITransactionContainer container, string[] args)
+    public void Do(ITransactionContainer container, string[] args, IDisplay display) 
     {
         if (args.Length != 0)
             throw new ArgumentException("Give an index number!");

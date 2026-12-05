@@ -8,10 +8,9 @@ using GVENBH.Interfaces;
 
 namespace GVENBH.Commands;
 
-internal class Add : IModifier
+internal class Add : IOperation
 {
-    public int ParameterCount => 3;
-    public void Do(ITransactionContainer container, string[] args)
+    public void Do(ITransactionContainer container, string[] args, IDisplay display)
     {
         if (args.Length < 3)
         {
