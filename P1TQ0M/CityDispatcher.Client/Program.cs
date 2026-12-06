@@ -41,6 +41,13 @@ internal class Program
                 Console.WriteLine($"{firstCity.Name} - {secondCity.Name} | " + 
                     $"{connection.TransportType} | {connection.Distance} km");
             }
+
+            Console.WriteLine("\nSzeged connections:");
+
+            foreach (Connection connection in network.GetConnections(szeged.Id))
+            {
+                Console.WriteLine($"{connection.TransportType}, {connection.Distance} km");
+            }
         }
         catch (ArgumentException e)
         {

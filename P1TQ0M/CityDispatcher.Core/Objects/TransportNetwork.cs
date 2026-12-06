@@ -79,7 +79,10 @@ public sealed class TransportNetwork
 
     public IReadOnlyList<Connection> GetConnections(Guid cityId)
     {
-        throw new NotImplementedException();
+        GetCity(cityId);
+
+        return _connections.Where(connection => connection.FirstCityId == cityId || 
+            connection.SecondCityId == cityId).ToList().AsReadOnly();
     }
 
     public void EnableTransport(Guid cityId, TransportType transportType)
