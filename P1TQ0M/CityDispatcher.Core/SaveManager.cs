@@ -5,5 +5,10 @@ namespace CityDispatcher.Core;
 
 public static class SaveManager
 {
+    public static void Save(TransportNetwork network, string filePath)
+    {
+        string json = JsonSerializer.Serialize(network, JsonSerializerOptions.Web);
 
+        File.WriteAllText(filePath, json);
+    }
 }

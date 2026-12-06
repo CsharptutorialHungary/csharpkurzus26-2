@@ -1,4 +1,5 @@
-﻿using CityDispatcher.Core.Objects;
+﻿using CityDispatcher.Core;
+using CityDispatcher.Core.Objects;
 using CityDispatcher.Core.Objects.Enums;
 
 namespace CityDispatcher.Client;
@@ -50,6 +51,9 @@ internal class Program
             {
                 Console.WriteLine($"{connection.TransportType}, {connection.Distance} km");
             }
+
+            SaveManager.Save(network, "network.json");
+            Console.WriteLine("\nSave successfull.");
         }
         catch (ArgumentException e)
         {
