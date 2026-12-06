@@ -85,6 +85,11 @@ public sealed class TransportNetwork
             connection.SecondCityId == cityId).ToList().AsReadOnly();
     }
 
+    public IReadOnlyList<City> GetCitiesByPopulation()
+    {
+        return _cities.Values.OrderByDescending(city => city.Population).ToList().AsReadOnly();
+    }
+
     public void EnableTransport(Guid cityId, TransportType transportType)
     {
         City city = GetCity(cityId);

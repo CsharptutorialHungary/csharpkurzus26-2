@@ -11,10 +11,12 @@ internal class Program
         {
             City budapest = new City("Budapest", 500, new Position(0, 0));
             City szeged = new City("Szeged", 100, new Position(4, 3));
-
+            City pecs = new City("Pecs", 80, new Position(8, 2));
+            
             TransportNetwork network = new TransportNetwork(budapest);
 
             network.AddCity(szeged);
+            network.AddCity(pecs);
             network.EnableTransport(budapest.Id, TransportType.Train);
             network.EnableTransport(szeged.Id, TransportType.Train);
             network.AddConnection(budapest.Id, szeged.Id, TransportType.Bus);
@@ -26,7 +28,7 @@ internal class Program
 
             Console.WriteLine("\nCities:");
 
-            foreach (City city in network.Cities)
+            foreach (City city in network.GetCitiesByPopulation())
             {
                 Console.WriteLine($"{city.Name} population: {city.Population}");
             }
