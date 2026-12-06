@@ -17,34 +17,36 @@ internal class Program
             network.AddCity(szeged);
             network.EnableTransport(budapest.Id, TransportType.Train);
             network.EnableTransport(szeged.Id, TransportType.Train);
+            network.AddConnection(budapest.Id, szeged.Id, TransportType.Bus);
+            network.AddConnection(budapest.Id, szeged.Id, TransportType.Train);
 
-            Console.WriteLine($"Budapest has train: {budapest.HasTransport(TransportType.Train)}");
-            Console.WriteLine($"Szeged has train: {szeged.HasTransport(TransportType.Train)}");
+            Console.WriteLine($"Capital: {network.Capital.Name}");
+            Console.WriteLine($"Number of cities: {network.Cities.Count}");
+            Console.WriteLine($"Number of connections: {network.Connections.Count}");
 
-            Connection connection = new Connection(budapest, szeged, TransportType.Bus);
+            Console.WriteLine("\nCities:");
 
-            Console.WriteLine($"""
-                First city:
-                Id: {budapest.Id}
-                Name: {budapest.Name}
-                Population: {budapest.Population}
-                Position: {budapest.Position}
+            foreach (City city in network.Cities)
+            {
+                Console.WriteLine($"{city.Name} population: {city.Population}");
+            }
 
-                Second city:
-                Id: {szeged.Id}
-                Name: {szeged.Name}
-                Population: {szeged.Population}
-                Position: {szeged.Position}
+            Console.WriteLine("\nConnections:");
 
-                Distance: {connection.Distance}
+            foreach (Connection connection in network.Connections)
+            {
+                City firstCity = network.GetCity(connection.FirstCityId);
+                City secondCity = network.GetCity(connection.SecondCityId);
 
-                Transport network:
-                Capital: {network.Capital.Name}
-                Number of cities: {network.Cities.Count}
-                Number of connections: {network.Connections.Count}
-                """);
+                Console.WriteLine($"{firstCity.Name} - {secondCity.Name} | " + 
+                    $"{connection.TransportType} | {connection.Distance} km");
+            }
         }
         catch (ArgumentException e)
+        {
+            Console.WriteLine($"Error: {e.Message}");
+        }
+        catch (KeyNotFoundException e)
         {
             Console.WriteLine($"Error: {e.Message}");
         }
