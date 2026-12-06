@@ -5,7 +5,7 @@ Konzolos C# alkalmazás (.NET 11) egy kitalált űrlövöldözős játék eredm�
 Eredményt lehet felvinni és törölni, pályánkénti toplistát, játékos szerinti listát és statisztikát lehet nézni.
 Az adatok JSON fájlban tárolódnak.
 
-**Állapot:** a recordok, az interfészek és a `JsonScoreRepository` készek, a többi osztály még tervezett.
+**Állapot:** a recordok, az interfészek és a `JsonScoreRepository` és a `ScoreboardService` készek, a többi osztály még tervezett.
 
 ## Recordok (kész)
 | Típus | Tartalma |
@@ -37,9 +37,18 @@ Konstruktor: fájlútvonal és `IUserInterface` (a hibák kiírásához).
 - `LoadScores()`: ha a fájl nem létezik, üres listát ad. Egyébként `System.Text.Json`-nal beolvassa. Sérült JSON (`JsonException`), olvasási hiba (`IOException`) vagy jogosultsághiány (`UnauthorizedAccessException`) esetén hibaüzenetet ír ki, és üres listát ad.
 - `SaveScores(scores)`: tagolt JSON-ként fájlba írja az eredményeket. Írási hiba esetén hibaüzenetet ír ki.
 
+### `ScoreboardService` (`IScoreboardService`)
+Konstruktor: `IScoreRepository`. Induláskor betölti az eredményeket egy `List<ScoreEntry>` listába, módosításkor azonnal ment.
+- `AddScore(playerName, levelName, score)`: ellenőrzi a bemenetet (üres név vagy negatív pont esetén `ArgumentException`), létrehoz egy új `ScoreEntry`-t, hozzáadja a listához és menti
+- `RemoveScore(scoreId)`: `FirstOrDefault` (LINQ) keresi az eredményt, törli és menti; hamis, ha nincs ilyen
+- `GetTopScores(levelName, maximumCount)`: `Where` (pálya szerint) + `OrderByDescending` (pont szerint) + `Take`
+- `GetScoresByPlayer(playerName)`: `Where` (játékos szerint) + `OrderByDescending` (legfrissebb elöl)
+- `GetPlayerStatistics()`: `GroupBy` (játékosonként) + `Count`, `Max`, `Average` + `OrderByDescending` (legjobb pont szerint)
+
+A névösszehasonlítás kis- és nagybetűre nem érzékeny.
+
 ## Tervezett osztályok
 | Osztály | Feladata | Függvényei |
 |---|---|---|
-| `ScoreboardService` | `List<ScoreEntry>` kezelése, LINQ | az `IScoreboardService` függvényei |
 | `ConsoleUserInterface` | Konzolos be- és kimenet | az `IUserInterface` függvényei |
 | `ScoreboardMenu` | Menü vezérlése, hibák kiírása | `Run` |
