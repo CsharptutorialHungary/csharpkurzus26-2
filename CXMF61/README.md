@@ -1,0 +1,40 @@
+# Csillagvadász eredménytábla
+
+## A projekt összefoglalása
+Konzolos C# alkalmazás (.NET 11) egy kitalált űrlövöldözős játék eredményeinek nyilvántartására.
+Eredményt lehet felvinni és törölni, pályánkénti toplistát, játékos szerinti listát és statisztikát lehet nézni.
+Az adatok JSON fájlban tárolódnak.
+
+**Állapot:** a recordok és az interfészek készek, a többi osztály még tervezett.
+
+## Recordok (kész)
+| Típus | Tartalma |
+|---|---|
+| `ScoreEntry` | Egy menet eredménye: azonosító, játékos, pálya, pontszám, időpont |
+| `PlayerStatistics` | Egy játékos összesítése: menetek száma, legjobb és átlagos pontszám |
+
+## Interfészek (kész)
+### `IScoreRepository`: tárolás
+- `LoadScores()`: betölti az eredményeket; ha nincs mentés, üres listát ad
+- `SaveScores(scores)`: elmenti az eredményeket
+
+### `IScoreboardService`: műveletek
+- `AddScore(playerName, levelName, score)`: új eredmény felvitele
+- `RemoveScore(scoreId)`: törlés; hamis, ha nincs ilyen eredmény
+- `GetTopScores(levelName, maximumCount)`: egy pálya toplistája
+- `GetScoresByPlayer(playerName)`: egy játékos eredményei
+- `GetPlayerStatistics()`: statisztika játékosonként
+
+### `IUserInterface`: be- és kimenet
+- `ReadText(prompt)`: szöveg bekérése
+- `ReadNumber(prompt)`: egész szám bekérése
+- `ShowMessage(message)`: üzenet kiírása
+- `ShowError(errorMessage)`: hibaüzenet kiírása
+
+## Tervezett osztályok
+| Osztály | Feladata | Függvényei |
+|---|---|---|
+| `JsonScoreRepository` | JSON mentés és betöltés, kivételkezelés | `LoadScores`, `SaveScores` |
+| `ScoreboardService` | `List<ScoreEntry>` kezelése, LINQ | az `IScoreboardService` függvényei |
+| `ConsoleUserInterface` | Konzolos be- és kimenet | az `IUserInterface` függvényei |
+| `ScoreboardMenu` | Menü vezérlése, hibák kiírása | `Run` |
