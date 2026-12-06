@@ -15,8 +15,12 @@ public sealed class City
     };
 
     public City(string name, int population, Position position)
+        : this(Guid.NewGuid(), name, population, position) {
+    }
+
+    internal City(Guid id, string name, int population, Position position)
     {
-        Id = Guid.NewGuid();
+        Id = id;
         Name = name;
         Population = population;
         Position = position;

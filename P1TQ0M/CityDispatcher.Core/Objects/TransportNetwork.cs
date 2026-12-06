@@ -57,6 +57,11 @@ public sealed class TransportNetwork
 
     public void AddConnection(Guid firstCityId, Guid secondCityId, TransportType transportType)
     {
+        AddConnection(Guid.NewGuid(), firstCityId, secondCityId, transportType);
+    }
+
+    internal void AddConnection(Guid id, Guid firstCityId, Guid secondCityId, TransportType transportType)
+    {
         City firstCity = GetCity(firstCityId);
         City secondCity = GetCity(secondCityId);
 
@@ -72,7 +77,7 @@ public sealed class TransportNetwork
                 throw new ArgumentException("This connection already exists.");
         }
 
-        Connection connection = new Connection(firstCity, secondCity, transportType);
+        Connection connection = new Connection(id, firstCity, secondCity, transportType);
 
         _connections.Add(connection);
     }

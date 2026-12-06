@@ -11,6 +11,10 @@ public sealed class Connection
     public double Distance { get; }
 
     public Connection(City firstCity, City secondCity, TransportType transportType)
+        : this(Guid.NewGuid(), firstCity, secondCity, transportType) {
+    }
+
+    internal Connection(Guid id, City firstCity, City secondCity, TransportType transportType)
     {
         if (firstCity.Id == secondCity.Id)
             throw new ArgumentException("A city cannot be connected to itself.");
@@ -20,7 +24,7 @@ public sealed class Connection
         if (distance <= 0)
             throw new ArgumentException("Cities must have different positions.");
 
-        Id = Guid.NewGuid();
+        Id = id;
         FirstCityId = firstCity.Id;
         SecondCityId = secondCity.Id;
         TransportType = transportType;

@@ -54,6 +54,13 @@ internal class Program
 
             SaveManager.Save(network, "network.json");
             Console.WriteLine("\nSave successfull.");
+
+            TransportNetwork loadedNetwork = SaveManager.Load("network.json");
+
+            Console.WriteLine("\nLoaded network:");
+            Console.WriteLine($"Capital: {loadedNetwork.Capital.Name}");
+            Console.WriteLine($"Number of cities: {loadedNetwork.Cities.Count}");
+            Console.WriteLine($"Number of connections: {loadedNetwork.Connections.Count}");
         }
         catch (ArgumentException e)
         {
