@@ -5,7 +5,7 @@ Konzolos C# alkalmazás (.NET 11) egy kitalált űrlövöldözős játék eredm�
 Eredményt lehet felvinni és törölni, pályánkénti toplistát, játékos szerinti listát és statisztikát lehet nézni.
 Az adatok JSON fájlban tárolódnak.
 
-**Állapot:** a recordok és az interfészek készek, a többi osztály még tervezett.
+**Állapot:** a recordok, az interfészek és a `JsonScoreRepository` készek, a többi osztály még tervezett.
 
 ## Recordok (kész)
 | Típus | Tartalma |
@@ -31,10 +31,15 @@ Az adatok JSON fájlban tárolódnak.
 - `ShowMessage(message)`: üzenet kiírása
 - `ShowError(errorMessage)`: hibaüzenet kiírása
 
+## Osztályok (kész)
+### `JsonScoreRepository` (`IScoreRepository`)
+Konstruktor: fájlútvonal és `IUserInterface` (a hibák kiírásához).
+- `LoadScores()`: ha a fájl nem létezik, üres listát ad. Egyébként `System.Text.Json`-nal beolvassa. Sérült JSON (`JsonException`), olvasási hiba (`IOException`) vagy jogosultsághiány (`UnauthorizedAccessException`) esetén hibaüzenetet ír ki, és üres listát ad.
+- `SaveScores(scores)`: tagolt JSON-ként fájlba írja az eredményeket. Írási hiba esetén hibaüzenetet ír ki.
+
 ## Tervezett osztályok
 | Osztály | Feladata | Függvényei |
 |---|---|---|
-| `JsonScoreRepository` | JSON mentés és betöltés, kivételkezelés | `LoadScores`, `SaveScores` |
 | `ScoreboardService` | `List<ScoreEntry>` kezelése, LINQ | az `IScoreboardService` függvényei |
 | `ConsoleUserInterface` | Konzolos be- és kimenet | az `IUserInterface` függvényei |
 | `ScoreboardMenu` | Menü vezérlése, hibák kiírása | `Run` |
