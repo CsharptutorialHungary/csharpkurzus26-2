@@ -1,0 +1,8 @@
+[
+  { "name": "Tej", "category": "Tejtermék", "quantity": 2, "unitPrice": 389, "isPurchased": false },
+  { "name": "Kenyér", "category": "Pékáru", "quantity": 1, "unitPrice": 699, "isPurchased": true },
+  { "name": "Alma", "category": "Gyümölcs", "quantity": 6, "unitPrice": 89, "isPurchased": false },
+  { "name": "Sajt", "category": "Tejtermék", "quantity": 1, "unitPrice": 1290, "isPurchased": false },
+  { "name": "Banán", "category": "Gyümölcs", "quantity": 4, "unitPrice": 120, "isPurchased": true },
+  { "name": "Kifli", "category": "Pékáru", "quantity": 5, "unitPrice": 59, "isPurchased": false }
+]
