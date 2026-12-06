@@ -1,6 +1,7 @@
 ﻿using CityDispatcher.Core;
 using CityDispatcher.Core.Objects;
 using CityDispatcher.Core.Objects.Enums;
+using System.Text.Json;
 
 namespace CityDispatcher.Client;
 
@@ -69,6 +70,14 @@ internal class Program
         catch (KeyNotFoundException e)
         {
             Console.WriteLine($"Error: {e.Message}");
+        }
+        catch (IOException e)
+        {
+            Console.WriteLine($"File error: {e.Message}");
+        }
+        catch (JsonException e)
+        {
+            Console.WriteLine($"JSON error: {e.Message}");
         }
     }
 }
