@@ -1,5 +1,4 @@
-﻿using System.Linq.Expressions;
-using System.Text.Json;
+﻿using System.Text.Json;
 
 using ShoppingList.App.Data;
 using ShoppingList.App.Models;
@@ -51,6 +50,12 @@ try
     {
         Console.WriteLine();
         Console.WriteLine($"Legdrágább tétel: {mostExpensiveItem.Name} ({mostExpensiveItem.TotalPrice} Ft)");
+    }
+
+    ShoppingItem? cheapestItem = shoppingListService.GetCheapestItem();
+    if (cheapestItem != null)
+    {
+        Console.WriteLine("Legolcsóbb tétel: " + cheapestItem.Name + " (" + cheapestItem.TotalPrice + " Ft)");
     }
 
     Console.WriteLine($"Hátralévő költség: {shoppingListService.GetRemainingCost()} Ft");

@@ -42,6 +42,14 @@ public sealed class ShoppingListService(List<ShoppingItem> items)
             .FirstOrDefault();
     }
 
+
+    public ShoppingItem? GetCheapestItem()
+    {
+        return items
+            .OrderBy(item => item.TotalPrice)
+            .FirstOrDefault();
+    }
+
     public void AddItem(ShoppingItem newItem)
     {
         if (items.Any(item => item.Name.Equals(newItem.Name, StringComparison.OrdinalIgnoreCase)))
