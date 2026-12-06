@@ -5,7 +5,7 @@ Konzolos C# alkalmazás (.NET 11) egy kitalált űrlövöldözős játék eredm�
 Eredményt lehet felvinni és törölni, pályánkénti toplistát, játékos szerinti listát és statisztikát lehet nézni.
 Az adatok JSON fájlban tárolódnak.
 
-**Állapot:** a recordok, az interfészek és a `JsonScoreRepository` és a `ScoreboardService` készek, a többi osztály még tervezett.
+**Állapot:** a recordok, az interfészek és a `JsonScoreRepository`, a `ScoreboardService` és a `ConsoleUserInterface` készek, a többi osztály még tervezett.
 
 ## Recordok (kész)
 | Típus | Tartalma |
@@ -47,8 +47,13 @@ Konstruktor: `IScoreRepository`. Induláskor betölti az eredményeket egy `List
 
 A névösszehasonlítás kis- és nagybetűre nem érzékeny.
 
+### `ConsoleUserInterface` (`IUserInterface`)
+- `ReadText(prompt)`: kiírja a kérdést, és beolvas egy sort (üres szöveget ad, ha nincs bemenet)
+- `ReadNumber(prompt)`: addig kérdez újra, amíg egész számot kap (`int.TryParse`), hibás bevitelnél hibaüzenetet ír ki
+- `ShowMessage(message)`: üzenet kiírása
+- `ShowError(errorMessage)`: piros, „Hiba:” előtagú üzenet kiírása
+
 ## Tervezett osztályok
 | Osztály | Feladata | Függvényei |
 |---|---|---|
-| `ConsoleUserInterface` | Konzolos be- és kimenet | az `IUserInterface` függvényei |
 | `ScoreboardMenu` | Menü vezérlése, hibák kiírása | `Run` |
