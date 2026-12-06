@@ -57,7 +57,24 @@ public sealed class TransportNetwork
 
     public void AddConnection(Guid firstCityId, Guid secondCityId, TransportType transportType)
     {
-        throw new NotImplementedException();
+        City firstCity = GetCity(firstCityId);
+        City secondCity = GetCity(secondCityId);
+
+        if (!firstCity.HasTransport(transportType) || !secondCity.HasTransport(transportType))
+            throw new ArgumentException("Both cities must support this transport type.");
+
+        foreach (Connection existingConnection in _connections)
+        {
+            bool sameDirection = existingConnection.FirstCityId == firstCityId && existingConnection.SecondCityId == secondCityId;
+            bool oppositeDirection = existingConnection.FirstCityId == secondCityId && existingConnection.SecondCityId == firstCityId;
+
+            if ((sameDirection || oppositeDirection) && existingConnection.TransportType == transportType)
+                throw new ArgumentException("This connection already exists.");
+        }
+
+        Connection connection = new Connection(firstCity, secondCity, transportType);
+
+        _connections.Add(connection);
     }
 
     public IReadOnlyList<Connection> GetConnections(Guid cityId)
