@@ -4,9 +4,10 @@ namespace CXMF61.Interfaces;
 
 public interface IScoreboardService
 {
-    void AddScore(string playerName, string levelName, int score);
+    // Igaz, ha az eredmény felvétele és mentése sikerült.
+    bool AddScore(string playerName, string levelName, int score);
 
-    // Hamis, ha nincs ilyen azonosítójú eredmény.
+    // Igaz, ha az eredmény törlése és a mentés sikerült.
     bool RemoveScore(Guid scoreId);
 
     IReadOnlyList<ScoreEntry> GetTopScores(string levelName, int maximumCount);

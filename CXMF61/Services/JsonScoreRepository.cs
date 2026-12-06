@@ -32,6 +32,7 @@ public class JsonScoreRepository : IScoreRepository
         catch (JsonException)
         {
             userInterface.ShowError("A mentett fájl sérült, üres eredménytáblával indulunk.");
+            BackUpCorruptedFile();
         }
         catch (IOException exception)
         {
@@ -45,12 +46,13 @@ public class JsonScoreRepository : IScoreRepository
         return new List<ScoreEntry>();
     }
 
-    public void SaveScores(IEnumerable<ScoreEntry> scores)
+    public bool SaveScores(IEnumerable<ScoreEntry> scores)
     {
         try
         {
             string json = JsonSerializer.Serialize(scores, SerializerOptions);
             File.WriteAllText(filePath, json);
+            return true;
         }
         catch (IOException exception)
         {
@@ -59,6 +61,24 @@ public class JsonScoreRepository : IScoreRepository
         catch (UnauthorizedAccessException)
         {
             userInterface.ShowError("Nincs jogosultság a fájl írásához.");
+        }
+
+        return false;
+    }
+
+    // A sérült fájl másolatát megőrzi, mert az első mentés felülírná az eredetit.
+    private void BackUpCorruptedFile()
+    {
+        string backupFilePath = filePath + ".bak";
+
+        try
+        {
+            File.Copy(filePath, backupFilePath, overwrite: true);
+            userInterface.ShowMessage($"A sérült fájl másolata: {backupFilePath}");
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            userInterface.ShowError($"A sérült fájl másolata nem készült el: {exception.Message}");
         }
     }
 }

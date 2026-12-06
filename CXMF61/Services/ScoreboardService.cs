@@ -14,7 +14,7 @@ public class ScoreboardService : IScoreboardService
         scores = scoreRepository.LoadScores();
     }
 
-    public void AddScore(string playerName, string levelName, int score)
+    public bool AddScore(string playerName, string levelName, int score)
     {
         if (string.IsNullOrWhiteSpace(playerName) || string.IsNullOrWhiteSpace(levelName))
         {
@@ -27,7 +27,7 @@ public class ScoreboardService : IScoreboardService
         }
 
         scores.Add(new ScoreEntry(Guid.NewGuid(), playerName.Trim(), levelName.Trim(), score, DateTime.Now));
-        scoreRepository.SaveScores(scores);
+        return scoreRepository.SaveScores(scores);
     }
 
     public bool RemoveScore(Guid scoreId)
@@ -40,8 +40,7 @@ public class ScoreboardService : IScoreboardService
         }
 
         scores.Remove(scoreToRemove);
-        scoreRepository.SaveScores(scores);
-        return true;
+        return scoreRepository.SaveScores(scores);
     }
 
     public IReadOnlyList<ScoreEntry> GetTopScores(string levelName, int maximumCount)

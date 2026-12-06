@@ -56,8 +56,10 @@ public class ScoreboardMenu
 
         try
         {
-            scoreboardService.AddScore(playerName, levelName, score);
-            userInterface.ShowMessage("Az eredmény mentve.");
+            if (scoreboardService.AddScore(playerName, levelName, score))
+            {
+                userInterface.ShowMessage("Az eredmény mentve.");
+            }
         }
         catch (ArgumentException exception)
         {
@@ -118,7 +120,7 @@ public class ScoreboardMenu
         }
 
         bool isRemoved = scoreboardService.RemoveScore(playerScores[selectedNumber - 1].Id);
-        userInterface.ShowMessage(isRemoved ? "Az eredmény törölve." : "Az eredmény már nem létezik.");
+        userInterface.ShowMessage(isRemoved ? "Az eredmény törölve." : "A törlés nem sikerült.");
     }
 
     // Igazat ad vissza, ha volt mit kiírni.

@@ -1,0 +1,13 @@
+# Fordítás eredménye
+bin/
+obj/
+
+# Fejlesztőkörnyezetek
+.vs/
+.vscode/
+.idea/
+*.user
+
+# A program futás közben létrehozott adatai
+scores.json
+scores.json.bak

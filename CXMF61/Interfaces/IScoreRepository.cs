@@ -7,5 +7,6 @@ public interface IScoreRepository
     // Ha még nincs mentés, üres listát ad vissza.
     List<ScoreEntry> LoadScores();
 
-    void SaveScores(IEnumerable<ScoreEntry> scores);
+    // Igaz, ha a mentés sikerült.
+    bool SaveScores(IEnumerable<ScoreEntry> scores);
 }
