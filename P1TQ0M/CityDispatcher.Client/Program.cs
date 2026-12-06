@@ -24,9 +24,11 @@ internal class Program
             network.AddConnection(budapest.Id, szeged.Id, TransportType.Bus);
             network.AddConnection(budapest.Id, szeged.Id, TransportType.Train);
 
-            Console.WriteLine($"Capital: {network.Capital.Name}");
-            Console.WriteLine($"Number of cities: {network.Cities.Count}");
-            Console.WriteLine($"Number of connections: {network.Connections.Count}");
+            Console.WriteLine($"""
+                Capital: {network.Capital.Name}
+                Number of cities: {network.Cities.Count}
+                Number of connections: {network.Connections.Count}
+                """);
 
             Console.WriteLine("\nCities:");
 
@@ -42,8 +44,7 @@ internal class Program
                 City firstCity = network.GetCity(connection.FirstCityId);
                 City secondCity = network.GetCity(connection.SecondCityId);
 
-                Console.WriteLine($"{firstCity.Name} - {secondCity.Name} | " + 
-                    $"{connection.TransportType} | {connection.Distance} km");
+                Console.WriteLine($"{firstCity.Name} - {secondCity.Name} | {connection.TransportType} | {connection.Distance} km");
             }
 
             Console.WriteLine("\nSzeged connections:");
@@ -58,10 +59,13 @@ internal class Program
 
             TransportNetwork loadedNetwork = SaveManager.Load("network.json");
 
-            Console.WriteLine("\nLoaded network:");
-            Console.WriteLine($"Capital: {loadedNetwork.Capital.Name}");
-            Console.WriteLine($"Number of cities: {loadedNetwork.Cities.Count}");
-            Console.WriteLine($"Number of connections: {loadedNetwork.Connections.Count}");
+            Console.WriteLine($"""
+                
+                Loaded network:
+                Capital: {loadedNetwork.Capital.Name}
+                Number of cities: {loadedNetwork.Cities.Count}
+                Number of connections: {loadedNetwork.Connections.Count}
+                """);
         }
         catch (ArgumentException e)
         {
