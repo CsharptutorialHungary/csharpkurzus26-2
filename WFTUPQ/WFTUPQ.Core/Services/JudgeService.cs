@@ -57,6 +57,11 @@ public sealed class JudgeService(
                 ?? throw new InvalidOperationException("The project builder succeeded without returning an output path.");
         }
 
+        if (!File.Exists(fullTargetPath))
+        {
+            throw new FileNotFoundException($"Target file '{fullTargetPath}' was not found.", fullTargetPath);
+        }
+
         var extension = Path.GetExtension(fullTargetPath);
         var executablePath = extension.Equals(".dll", StringComparison.OrdinalIgnoreCase) ? "dotnet" : fullTargetPath;
         var arguments = extension.Equals(".dll", StringComparison.OrdinalIgnoreCase)
