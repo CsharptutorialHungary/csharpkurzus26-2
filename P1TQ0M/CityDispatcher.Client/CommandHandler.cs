@@ -50,6 +50,10 @@ internal class CommandHandler
                     Console.Clear();
                     break;
 
+                case "connect":
+                    ConnectCities();
+                    break;
+
                 default:
                     Console.WriteLine("Unknown command.");
                     break;
@@ -65,6 +69,7 @@ internal class CommandHandler
         Console.WriteLine("list - Shows all cities");
         Console.WriteLine("addtransport - Enable a transport type");
         Console.WriteLine("clear - Clear the console");
+        Console.WriteLine("connect - Connect two cities");
         Console.WriteLine("exit - Exit the application");
     }
 
@@ -201,7 +206,7 @@ internal class CommandHandler
         }
 
         Console.WriteLine("Available transport types:");
-        Console.WriteLine("Train, Tram, Trolley, Metro");
+        Console.WriteLine("Bus, Train, Tram, Trolley, Metro");
 
         Console.Write("Transport type: ");
         string? input = Console.ReadLine();
@@ -223,6 +228,55 @@ internal class CommandHandler
         catch (ArgumentException e)
         {
             Console.WriteLine($"Error: {e.Message}");
+        }
+    }
+
+    private void ConnectCities()
+    {
+        if (_network == null)
+        {
+            Console.WriteLine("No network exists.");
+            return;
+        }
+
+        Console.Write("First city name: ");
+        string? firstName = Console.ReadLine();
+
+        Console.Write("Second city name: ");
+        string? secondName = Console.ReadLine();
+
+        City? firstCity = FindCity(firstName);
+        City? secondCity = FindCity(secondName);
+
+        if (firstCity == null || secondCity == null)
+        {
+            Console.WriteLine("City not found.");
+            return;
+        }
+
+        Console.WriteLine("Available transport types:");
+        Console.WriteLine("Train, Tram, Trolley, Metro");
+
+        Console.Write("Transport type: ");
+        string? input = Console.ReadLine();
+
+        bool isValid = Enum.TryParse(input, true, out TransportType transportType);
+
+        if (!isValid || !Enum.IsDefined(transportType))
+        {
+            Console.WriteLine("Invalid transport type.");
+            return;
+        }
+
+        try
+        {
+            _network.AddConnection(firstCity.Id, secondCity.Id, transportType);
+
+            Console.WriteLine("Cities successfully connected.");
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine(e.Message);
         }
     }
 }
