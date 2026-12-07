@@ -34,6 +34,10 @@ internal class CommandHandler
                     CreateNetwork();
                     break;
 
+                case "addcity":
+                    AddCity();
+                    break;
+
                 default:
                     Console.WriteLine("Unknown command.");
                     break;
@@ -45,6 +49,7 @@ internal class CommandHandler
     {
         Console.WriteLine("Available commands:");
         Console.WriteLine("new - Create new network");
+        Console.WriteLine("addcity - Adds a new city");
         Console.WriteLine("exit - Exit the application");
     }
 
@@ -78,5 +83,59 @@ internal class CommandHandler
         _network = new TransportNetwork(capital);
 
         Console.WriteLine("Network created.");
+    }
+
+    private void AddCity()
+    {
+        if (_network == null)
+        {
+            Console.WriteLine("You must declare a capital city first.");
+            return;
+        }
+
+        Console.Write("City name: ");
+        string? name = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            Console.WriteLine("Invalid name.");
+            return;
+        }
+
+        Console.Write("Population: ");
+        string? input = Console.ReadLine();
+
+        bool isValid = int.TryParse(input, out int population);
+
+        if (!isValid || population <= 0)
+        {
+            Console.WriteLine("Invalid population.");
+            return;
+        }
+
+        Console.Write("X coordinate: ");
+        bool isValidX = int.TryParse(Console.ReadLine(), out int x);
+
+        Console.Write("Y coordinate: ");
+        bool isValidY = int.TryParse(Console.ReadLine(), out int y);
+
+        if (!isValidX || !isValidY)
+        {
+            Console.WriteLine("Invalid coordinates.");
+            return;
+        }
+
+        try
+        {
+            City city = new City(name.Trim(), population, new Position(x, y));
+
+            _network.AddCity(city);
+
+            Console.WriteLine("City successfully added.");
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine($"Error: {e.Message}");
+        }
     }
 }
