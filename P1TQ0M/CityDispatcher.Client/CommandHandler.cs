@@ -31,7 +31,7 @@ internal class CommandHandler
                     return;
 
                 case "new":
-                    CreateNetwork();
+                    AddCapital();
                     break;
 
                 case "addcity":
@@ -48,12 +48,12 @@ internal class CommandHandler
     private void ShowHelp()
     {
         Console.WriteLine("Available commands:");
-        Console.WriteLine("new - Create new network");
+        Console.WriteLine("addcapital - Creates the capital city");
         Console.WriteLine("addcity - Adds a new city");
         Console.WriteLine("exit - Exit the application");
     }
 
-    private void CreateNetwork()
+    private void AddCapital()
     {
         if (_network != null)
         {
