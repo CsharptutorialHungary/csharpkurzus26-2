@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WFTUPQ.Core", "WFTUPQ.Core\WFTUPQ.Core.csproj", "{5A27C8A1-75D5-42EF-A4A1-C774C613323B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WFTUPQ.Cli", "WFTUPQ.Cli\WFTUPQ.Cli.csproj", "{AA6DDA97-A99E-48E6-90F3-7317D16D752D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WFTUPQ.Tests", "WFTUPQ.Tests\WFTUPQ.Tests.csproj", "{9F762A15-BA83-4E3B-8C90-302E2DBDF112}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5A27C8A1-75D5-42EF-A4A1-C774C613323B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A27C8A1-75D5-42EF-A4A1-C774C613323B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A27C8A1-75D5-42EF-A4A1-C774C613323B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A27C8A1-75D5-42EF-A4A1-C774C613323B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA6DDA97-A99E-48E6-90F3-7317D16D752D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA6DDA97-A99E-48E6-90F3-7317D16D752D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA6DDA97-A99E-48E6-90F3-7317D16D752D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA6DDA97-A99E-48E6-90F3-7317D16D752D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F762A15-BA83-4E3B-8C90-302E2DBDF112}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F762A15-BA83-4E3B-8C90-302E2DBDF112}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F762A15-BA83-4E3B-8C90-302E2DBDF112}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F762A15-BA83-4E3B-8C90-302E2DBDF112}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
