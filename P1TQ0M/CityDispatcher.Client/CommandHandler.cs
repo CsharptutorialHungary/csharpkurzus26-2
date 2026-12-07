@@ -83,7 +83,7 @@ internal class CommandHandler
         Console.WriteLine("addtransport - Enable a transport type");
         Console.WriteLine("clear - Clear the console");
         Console.WriteLine("connect - Connect two cities");
-        Console.WriteLine("connections - List all connections");
+        Console.WriteLine("connections - List all or filter connections by city");
         Console.WriteLine("save - Save the network");
         Console.WriteLine("load - Load the network");
         Console.WriteLine("exit - Exit the application");
@@ -304,13 +304,35 @@ internal class CommandHandler
             return;
         }
 
-        if (_network.Connections.Count == 0)
+        Console.Write("City name (leave empty to list all): ");
+        string? name = Console.ReadLine();
+
+        IReadOnlyList<Connection> connections;
+
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            connections = _network.Connections;
+        }
+        else
+        {
+            City? city = FindCity(name.Trim());
+
+            if (city == null)
+            {
+                Console.WriteLine("City not found.");
+                return;
+            }
+
+            connections = _network.GetConnections(city.Id);
+        }
+
+        if (connections.Count == 0)
         {
             Console.WriteLine("No connections exist.");
             return;
         }
 
-        foreach (Connection connection in _network.Connections)
+        foreach (Connection connection in connections)
         {
             City firstCity = _network.GetCity(connection.FirstCityId);
             City secondCity = _network.GetCity(connection.SecondCityId);
