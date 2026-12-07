@@ -42,6 +42,10 @@ internal class CommandHandler
                     ShowCities();
                     break;
 
+                case "addtransport":
+                    EnableTransport();
+                    break;
+
                 default:
                     Console.WriteLine("Unknown command.");
                     break;
@@ -55,6 +59,7 @@ internal class CommandHandler
         Console.WriteLine("addcapital - Creates the capital city");
         Console.WriteLine("addcity - Adds a new city");
         Console.WriteLine("list - Shows all cities");
+        Console.WriteLine("addtransport - Enable a transport type");
         Console.WriteLine("exit - Exit the application");
     }
 
@@ -154,6 +159,65 @@ internal class CommandHandler
         foreach (City city in _network.GetCitiesByPopulation())
         {
             Console.WriteLine($"{city.Name} | Population: {city.Population} | Position: ({city.Position.X}, {city.Position.Y})");
+        }
+    }
+
+    private City? FindCity(string? name)
+    {
+        if (_network == null)
+            return null;
+
+        foreach (City city in _network.Cities)
+        {
+            if (city.Name == name)
+                return city;
+        }
+
+        return null;
+    }
+
+    private void EnableTransport()
+    {
+        if (_network == null)
+        {
+            Console.WriteLine("No network exists.");
+            return;
+        }
+
+        Console.Write("City name: ");
+        string? name = Console.ReadLine();
+
+        City? city = FindCity(name);
+
+        if (city == null)
+        {
+            Console.WriteLine("City not found.");
+            return;
+        }
+
+        Console.WriteLine("Available transport types:");
+        Console.WriteLine("Train, Tram, Trolley, Metro");
+
+        Console.Write("Transport type: ");
+        string? input = Console.ReadLine();
+
+        bool isValid = Enum.TryParse(input, true, out TransportType transportType);
+
+        if (!isValid || !Enum.IsDefined(transportType))
+        {
+            Console.WriteLine("Invalid transport type.");
+            return;
+        }
+
+        try
+        {
+            _network.EnableTransport(city.Id, transportType);
+
+            Console.WriteLine("Transport successfully created.");
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine($"Error: {e.Message}");
         }
     }
 }
