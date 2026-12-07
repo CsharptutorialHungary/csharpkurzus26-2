@@ -1,6 +1,7 @@
 ﻿using CityDispatcher.Core;
 using CityDispatcher.Core.Objects;
 using CityDispatcher.Core.Objects.Enums;
+using System.Text.Json;
 
 namespace CityDispatcher.Client;
 
@@ -62,6 +63,10 @@ internal class CommandHandler
                     SaveNetwork();
                     break;
 
+                case "load":
+                    LoadNetwork();
+                    break;
+
                 default:
                     Console.WriteLine("Unknown command.");
                     break;
@@ -80,6 +85,7 @@ internal class CommandHandler
         Console.WriteLine("connect - Connect two cities");
         Console.WriteLine("connections - List all connections");
         Console.WriteLine("save - Save the network");
+        Console.WriteLine("load - Load the network");
         Console.WriteLine("exit - Exit the application");
     }
 
@@ -334,6 +340,36 @@ internal class CommandHandler
         catch (UnauthorizedAccessException e)
         {
             Console.WriteLine($"Access error: {e.Message}");
+        }
+    }
+
+    private void LoadNetwork()
+    {
+        try
+        {
+            _network = SaveManager.Load("network.json");
+
+            Console.WriteLine("Network successfully loaded.");
+        }
+        catch (IOException e)
+        {
+            Console.WriteLine($"File error: {e.Message}");
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            Console.WriteLine($"Access error: {e.Message}");
+        }
+        catch (JsonException e)
+        {
+            Console.WriteLine($"JSON error: {e.Message}");
+        }
+        catch (ArgumentException e)
+        {
+            Console.WriteLine($"Error: {e.Message}");
+        }
+        catch (KeyNotFoundException e)
+        {
+            Console.WriteLine($"Error: {e.Message}");
         }
     }
 }
