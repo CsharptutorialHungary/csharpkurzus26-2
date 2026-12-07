@@ -1,0 +1,6 @@
+@startuml
+class GPIFExtractor {
+    + <<async>> ExtractGpifXmlAsync(filePath:string) : Task<string>
+}
+IGPIFExtractor <|-- GPIFExtractor
+@enduml

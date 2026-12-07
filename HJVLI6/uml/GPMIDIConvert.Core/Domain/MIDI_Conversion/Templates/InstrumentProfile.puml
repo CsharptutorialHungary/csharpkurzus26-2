@@ -1,0 +1,22 @@
+@startuml
+abstract class InstrumentProfile {
+    + {abstract} LibraryName : string <<get>>
+    + TicksPerQuarterNote : int <<get>> <<set>> = 480
+    + TranslateScore(score:GuitarProScore, ticksPerQuarterNote:int) : MIDIScore
+    + CreateTracks(track:GuitarProTrack) : MIDITrack
+    + {static} AddNote(eventList:List<MIDIEvent>, note:GuitarProNote, channel:int) : void
+    + <<virtual>> ProcessNoteArticulation(track:GuitarProTrack, note:GuitarProNote, channel:int, eventList:List<MIDIEvent>) : void
+    + {static} LetRingExtend(track:GuitarProTrack, note:GuitarProNote) : long
+    + RemapNoteToMIDIChannel(track:GuitarProTrack, note:GuitarProNote) : int
+    + <<virtual>> IsTrackTuningCompatible(track:GuitarProTrack) : int
+    + ValidateScoreTuning(score:GuitarProScore) : List<GuitarProTrack>
+    + <<virtual>> HasArticulation(note:GuitarProNote, articulation:NoteArticulation) : bool
+    + ShouldSkipKeyswitch(track:GuitarProTrack, note:GuitarProNote, targetArticulation:NoteArticulation) : bool
+    + {static} neighbouringNotesAreSustain(track:GuitarProTrack, note:GuitarProNote) : bool
+    + {static} IsSustain(note:GuitarProNote) : bool
+    + {static} IsTieDestination(note:GuitarProNote) : bool
+    + {static} IsTieOrigin(note:GuitarProNote) : bool
+    + {static} CalculateTiedNoteDuration(track:GuitarProTrack, note:GuitarProNote) : long
+}
+InstrumentProfile --> "Tuning" GuitarTuning
+@enduml

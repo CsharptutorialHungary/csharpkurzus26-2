@@ -7,6 +7,105 @@ namespace GPMIDIConvert.Core.Serialization;
 
 // NOTE: Generated code may require at least .NET Framework 4.5 or .NET Core/Standard 2.0.
 /// <remarks/>
+/// 
+
+/// <summary>
+/// Ez a legnagyobb mennyiségű kódblokk, ami nem az én kezem által lett létrehozva.
+/// Ezt úgy sikerült generálni, hogy egy Guitar Pro fájlba minden egyes artikuláció kombinációt és attribútumot
+/// amit a Guitar Pro 8-nak a kotta szerkeztőjében be tudtam tenni, azt beletettem egy tabletúrába. 
+/// Majd ennek a tabletúrának fogtam a .gpif fájlát és Visual Studio-nak a beépített XML generáljóba behajítottam
+/// 
+/// "Edit > Paste Special > Paste XML as Classes"
+/// 
+/// Ezt a 4200+ soros deszerializáló osztályt hagyta magaután, aminek neve GPIF.
+/// A Guitar Pro dokumentáció alapján muszály voltam pár helyen átírni például a byte adattípusú
+/// property-ket integerre, hogy nagyobb legyen az értéktartomány:
+/// 
+/// A feldolgozás során ténylegesen használt főbb property-k:
+/// 
+/// 
+/// 
+/// 
+/// 1. Score
+/// - A dal metaadati, Title (szám neve), Artist (szerző)
+/// 
+/// 2. Tracks
+/// A hangsávok tömbje
+/// 
+/// 3. Track
+/// - Track[].id: hangsáv azonosítója
+/// - Name: név
+/// - Tuning: Staves.Staff[0].Properties.Property, a hangsáv hangolása
+/// 
+/// 4. Tuning
+/// - Track-ben lévő hangolás
+/// - Pitches: A hangolási hangoknak a MIDI pitch értéke sztringként pl. "40 45 50 55 59 64"
+/// 
+/// 5. MasterBars
+/// - Az ütemek globális szerkezete
+/// - Time: ütemmutató
+/// - Bars: sávokhoz tartozó ütemazonosító, tömb
+/// 
+/// 6. Bars[]
+/// Egy adott hangsáv (track) egyetlen ütemét reprezentálja.
+/// Tartalmazza a kulcsot (Clef) és a "Voices" mezőt, 
+/// amely szóközzel elválasztott szólam-azonosítókat tárol (pl. "0 1 -1 -1")
+/// 
+/// 
+/// 7. Beats[]
+/// Egy adott szólam egyetlen időpontban megszólaló ritmikai eseményét
+/// (egy hangot, egy akkordot vagy egy szünetet) reprezentálja
+/// 
+/// - Rhythm.@ref: Egy id-mutató a Rhythms tömbre, amely megadja, mennyi ideig tart az ütés.
+/// - Notes: Szóközzel elválasztott GPIFNote azonosítók listája 
+/// (pl. "10 11 12" egy háromhangos akkordnál). 
+/// Ha a Notes üres vagy hiányzik, akkor az ütés szünetet jelent.
+/// - Dynamic: Az ütés dinamikai jelzése (ami erősséget jelképez)
+/// pl. "PPP", "PP", "P", "MP", "MF", "F", "FF", "FFF"
+/// 
+/// 
+/// 8. Notes[]
+/// Egyetlen konkrét, megszólaltatott hang adatait tárolja
+/// 
+/// - String: melyik húron van
+/// - Fret: melyik bundon van
+/// - Midi: az explicit MIDI-hangmagassága 
+/// 
+/// - Velocity: Egyedi leütési erősség, ha ez nincs megadva, akkor 
+/// a Beat-nek a Dynamic property alapján számolódik ki
+/// 
+/// - Hang-szintű artikulációk:
+/// - Vannak amelyek dedikált property-ként jelennek meg közvetlenül a GPIFNote példányon
+/// - Vannak amelyek a GPIFNoteProperty[] Properties tömbjében található,
+/// - Van numerikus azonosítójú is pl. XProperty
+/// Ennek teljes listáját az UML diagrammon lehet megtekinteni
+/// 
+/// 
+/// 9. Rhythms
+/// Egy újrafelhasználható ritmussablon, hogy ne kelljen 
+/// minden negyedhangnál újra leírni ugyanazokat az XML-elemeket
+/// 
+/// NoteValue: Az alap hangérték szövegesen, pl.:
+/// "Whole", "Half", "Quarter", "Eighth", "16th", "32nd", "64th"
+/// 
+/// AugmentationDot: A pontozások száma
+/// pl. egy pontozott negyednél 1, ami 1.5× -szeresére növeli a hosszt
+/// 
+/// PrimaryTuplet: Szabálytalan ritmusosztás
+/// - Num: hangok száma
+/// - Den: helyek száma
+/// pl. num = 3, és den = 2, vagyis 3 hang jut 2 helyére
+/// 
+/// 
+/// 
+/// 
+/// 
+/// A hangjegyek és hozzá kapcsolódó fundamentális tulajdonságok eszes kinyeréséhez szükséges
+/// szekvencia a használt esetekben olvasható ennek leírása.
+/// </summary>
+/// 
+
+
 [System.SerializableAttribute()]
 [System.ComponentModel.DesignerCategoryAttribute("code")]
 [System.Xml.Serialization.XmlTypeAttribute(AnonymousType = true)]

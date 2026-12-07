@@ -1,0 +1,116 @@
+@startuml
+abstract class NoteArticulation <<record>> {
+}
+class PalmMuteArticulation <<sealed>> <<record>> {
+}
+class DeadNoteArticulation <<sealed>> <<record>> {
+}
+class DeadSlapArticulation <<sealed>> <<record>> {
+}
+class LetRingArticulation <<sealed>> <<record>> {
+}
+class TapArticulation <<sealed>> <<record>> {
+}
+class SlapArticulation <<sealed>> <<record>> {
+}
+class PopArticulation <<sealed>> <<record>> {
+}
+class GhostNoteArticulation <<sealed>> <<record>> {
+}
+class PickStrokeArticulation <<sealed>> <<record>> {
+    + direction : string <<get>> <<init>>
+}
+class BrushArticulation <<sealed>> <<record>> {
+    + direction : string <<get>> <<init>>
+    + durationTicks : int <<get>> <<init>>
+}
+class ArpeggioArticulation <<sealed>> <<record>> {
+    + direction : string <<get>> <<init>>
+    + durationTicks : int <<get>> <<init>>
+}
+class GolpeArticulation <<sealed>> <<record>> {
+    + type : string <<get>> <<init>>
+}
+class OrnamentArticulation <<sealed>> <<record>> {
+    + type : string <<get>> <<init>>
+}
+class GraceNoteArticulation <<sealed>> <<record>> {
+    + placement : string <<get>> <<init>>
+}
+class TremoloPickingArticulation <<sealed>> <<record>> {
+    + fraction : string <<get>> <<init>>
+}
+class TrillArticulation <<sealed>> <<record>> {
+    + targetPitch : int <<get>> <<init>>
+    + speedTicks : int <<get>> <<init>>
+}
+class AccentArticulation <<sealed>> <<record>> {
+    + accentFlags : int <<get>> <<init>>
+}
+class SlideArticulation <<sealed>> <<record>> {
+    + slideFlags : int <<get>> <<init>>
+}
+class VibratoArticulation <<sealed>> <<record>> {
+    + strength : string <<get>> <<init>>
+    + isTremolo : bool <<get>> <<init>>
+}
+class TieArticulation <<sealed>> <<record>> {
+    + isOrigin : bool <<get>> <<init>>
+    + isDestination : bool <<get>> <<init>>
+}
+class LegatoArticulation <<sealed>> <<record>> {
+    + isOrigin : bool <<get>> <<init>>
+    + isDestination : bool <<get>> <<init>>
+}
+class HopoArticulation <<sealed>> <<record>> {
+    + isOrigin : bool <<get>> <<init>>
+    + isDestination : bool <<get>> <<init>>
+}
+class HarmonicArticulation <<sealed>> <<record>> {
+    + Type : string <<get>> <<init>>
+    + Fret : decimal <<get>> <<init>>
+}
+class WhammyArticulation <<sealed>> <<record>> {
+    + OriginValue : decimal <<get>> <<init>>
+    + OriginOffset : decimal <<get>> <<init>>
+    + MiddleValue : decimal <<get>> <<init>>
+    + MiddleOffset1 : decimal <<get>> <<init>>
+    + MiddleOffset2 : decimal <<get>> <<init>>
+    + DestinationValue : decimal <<get>> <<init>>
+    + DestinationOffset : decimal <<get>> <<init>>
+}
+class BendArticulation <<sealed>> <<record>> {
+    + OriginValue : decimal <<get>> <<init>>
+    + OriginOffset : decimal <<get>> <<init>>
+    + MiddleValue : decimal <<get>> <<init>>
+    + MiddleOffset1 : decimal <<get>> <<init>>
+    + MiddleOffset2 : decimal <<get>> <<init>>
+    + DestinationValue : decimal <<get>> <<init>>
+    + DestinationOffset : decimal <<get>> <<init>>
+}
+NoteArticulation <|-- PalmMuteArticulation
+NoteArticulation <|-- DeadNoteArticulation
+NoteArticulation <|-- DeadSlapArticulation
+NoteArticulation <|-- LetRingArticulation
+NoteArticulation <|-- TapArticulation
+NoteArticulation <|-- SlapArticulation
+NoteArticulation <|-- PopArticulation
+NoteArticulation <|-- GhostNoteArticulation
+NoteArticulation <|-- PickStrokeArticulation
+NoteArticulation <|-- BrushArticulation
+NoteArticulation <|-- ArpeggioArticulation
+NoteArticulation <|-- GolpeArticulation
+NoteArticulation <|-- OrnamentArticulation
+NoteArticulation <|-- GraceNoteArticulation
+NoteArticulation <|-- TremoloPickingArticulation
+NoteArticulation <|-- TrillArticulation
+NoteArticulation <|-- AccentArticulation
+NoteArticulation <|-- SlideArticulation
+NoteArticulation <|-- VibratoArticulation
+NoteArticulation <|-- TieArticulation
+NoteArticulation <|-- LegatoArticulation
+NoteArticulation <|-- HopoArticulation
+NoteArticulation <|-- HarmonicArticulation
+NoteArticulation <|-- WhammyArticulation
+NoteArticulation <|-- BendArticulation
+@enduml

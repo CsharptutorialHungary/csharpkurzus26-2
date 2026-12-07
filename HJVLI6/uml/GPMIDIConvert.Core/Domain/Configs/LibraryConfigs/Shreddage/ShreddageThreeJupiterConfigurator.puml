@@ -1,0 +1,8 @@
+@startuml
+class ShreddageThreeJupiterConfigurator {
+    + LibraryName : string <<get>>
+    + ShreddageThreeJupiterConfigurator(config:ILibraryConfig<ShreddageThreeJupiterConfig>)
+    + ConfigureAndCreate() : InstrumentProfile
+}
+ILibraryConfigurator <|-- ShreddageThreeJupiterConfigurator
+@enduml

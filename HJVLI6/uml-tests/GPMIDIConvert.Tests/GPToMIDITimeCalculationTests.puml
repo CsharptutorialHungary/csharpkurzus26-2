@@ -1,0 +1,10 @@
+@startuml
+class GPToMIDITimeCalculationTests {
+    + SetUp() : void
+    + calculateTheMeasureTicks_ValidTimeSignatures_WhichReturnsExpectedTicks(timeSignature:string, tpqn:int, expectedTicks:long) : void
+    + calculateTheMeasureTicks_InvalidTimeSignature_ButThrowsFormatException(badSignature:string) : void
+    + calculateTheRhythmTicks_EighthTriplet_ReturnsTwoThirdsOfEighthNote_WhichReturns160Ticks() : void
+    + calculateTheRhythmTicks_DottedQuarter_WhichReturns720Ticks() : void
+}
+GPToMIDITimeCalculationTests o-> "_calculator" GPToMIDITimeCalculator
+@enduml

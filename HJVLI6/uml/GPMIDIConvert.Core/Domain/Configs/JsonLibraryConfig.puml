@@ -1,0 +1,11 @@
+@startuml
+class "JsonLibraryConfig`1"<T> {
+    + JsonLibraryConfig(path:string)
+    + LoadConfig() : T
+    + ResetConfig() : T
+    + SaveConfig(settings:T) : void
+}
+class "ILibraryConfig`1"<T> {
+}
+"ILibraryConfig`1" "<T>" <|-- "JsonLibraryConfig`1"
+@enduml

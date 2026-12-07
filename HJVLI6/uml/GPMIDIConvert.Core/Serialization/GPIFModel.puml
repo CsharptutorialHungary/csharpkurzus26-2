@@ -1,0 +1,591 @@
+@startuml
+class GPIF <<partial>> {
+    - gPVersionField : string
+    + GPVersion : string <<get>> <<set>>
+}
+class GPIFGPRevision <<partial>> {
+    - requiredField : int
+    - recommendedField : int
+    - valueField : int
+    + required : int <<get>> <<set>>
+    + recommended : int <<get>> <<set>>
+    + Value : int <<get>> <<set>>
+}
+class GPIFEncoding <<partial>> {
+    - encodingDescriptionField : string
+    + EncodingDescription : string <<get>> <<set>>
+}
+class GPIFScore <<partial>> {
+    - titleField : string
+    - subTitleField : string
+    - artistField : string
+    - albumField : string
+    - wordsField : string
+    - musicField : string
+    - wordsAndMusicField : string
+    - copyrightField : string
+    - tabberField : string
+    - instructionsField : string
+    - noticesField : string
+    - firstPageHeaderField : string
+    - firstPageFooterField : string
+    - pageHeaderField : string
+    - pageFooterField : string
+    - scoreSystemsDefaultLayoutField : int
+    - scoreSystemsLayoutField : object
+    - scoreZoomPolicyField : string
+    - scoreZoomField : int
+    - multiVoiceField : int
+    + Title : string <<get>> <<set>>
+    + SubTitle : string <<get>> <<set>>
+    + Artist : string <<get>> <<set>>
+    + Album : string <<get>> <<set>>
+    + Words : string <<get>> <<set>>
+    + Music : string <<get>> <<set>>
+    + WordsAndMusic : string <<get>> <<set>>
+    + Copyright : string <<get>> <<set>>
+    + Tabber : string <<get>> <<set>>
+    + Instructions : string <<get>> <<set>>
+    + Notices : string <<get>> <<set>>
+    + FirstPageHeader : string <<get>> <<set>>
+    + FirstPageFooter : string <<get>> <<set>>
+    + PageHeader : string <<get>> <<set>>
+    + PageFooter : string <<get>> <<set>>
+    + ScoreSystemsDefaultLayout : string <<get>> <<set>>
+    + ScoreSystemsLayout : object <<get>> <<set>>
+    + ScoreZoomPolicy : string <<get>> <<set>>
+    + ScoreZoom : string <<get>> <<set>>
+    + MultiVoice : string <<get>> <<set>>
+}
+class GPIFMasterTrack <<partial>> {
+    - tracksField : string
+    + Tracks : string <<get>> <<set>>
+}
+class GPIFMasterTrackAutomations <<partial>> {
+}
+class GPIFMasterTrackAutomationsAutomation <<partial>> {
+    - typeField : string
+    - linearField : bool
+    - barField : int
+    - positionField : double
+    - visibleField : bool
+    - valueField : string
+    + Type : string <<get>> <<set>>
+    + Linear : bool <<get>> <<set>>
+    + Bar : int <<get>> <<set>>
+    + Position : double <<get>> <<set>>
+    + Visible : bool <<get>> <<set>>
+    + Value : string <<get>> <<set>>
+}
+class GPIFMasterTrackRSE <<partial>> {
+}
+class GPIFMasterTrackRSEEffect <<partial>> {
+    - parametersField : string
+    - idField : string
+    + Parameters : string <<get>> <<set>>
+    + id : string <<get>> <<set>>
+}
+class GPIFTracks <<partial>> {
+}
+class GPIFTracksTrack <<partial>> {
+    - nameField : string
+    - shortNameField : string
+    - colorField : string
+    - systemsDefautLayoutField : int
+    - systemsLayoutField : string
+    - autoBrushField : object
+    - palmMuteField : decimal
+    - autoAccentuationField : decimal
+    - playingStyleField : string
+    - useOneChannelPerStringField : object
+    - iconIdField : int
+    - forcedSoundField : int
+    - playbackStateField : string
+    - audioEngineStateField : string
+    - idField : int
+    + Name : string <<get>> <<set>>
+    + ShortName : string <<get>> <<set>>
+    + Color : string <<get>> <<set>>
+    + SystemsDefautLayout : int <<get>> <<set>>
+    + SystemsLayout : string <<get>> <<set>>
+    + AutoBrush : object <<get>> <<set>>
+    + PalmMute : decimal <<get>> <<set>>
+    + AutoAccentuation : decimal <<get>> <<set>>
+    + PlayingStyle : string <<get>> <<set>>
+    + UseOneChannelPerString : object <<get>> <<set>>
+    + IconId : int <<get>> <<set>>
+    + ForcedSound : int <<get>> <<set>>
+    + PlaybackState : string <<get>> <<set>>
+    + AudioEngineState : string <<get>> <<set>>
+    + id : int <<get>> <<set>>
+}
+class GPIFTracksTrackInstrumentSet <<partial>> {
+    - nameField : string
+    - typeField : string
+    - lineCountField : int
+    + Name : string <<get>> <<set>>
+    + Type : string <<get>> <<set>>
+    + LineCount : int <<get>> <<set>>
+}
+class GPIFTracksTrackInstrumentSetElements <<partial>> {
+}
+class GPIFTracksTrackInstrumentSetElementsElement <<partial>> {
+    - nameField : string
+    - typeField : string
+    - soundbankNameField : object
+    + Name : string <<get>> <<set>>
+    + Type : string <<get>> <<set>>
+    + SoundbankName : object <<get>> <<set>>
+}
+class GPIFTracksTrackInstrumentSetElementsElementArticulations <<partial>> {
+}
+class GPIFTracksTrackInstrumentSetElementsElementArticulationsArticulation <<partial>> {
+    - nameField : object
+    - staffLineField : int
+    - noteheadsField : string
+    - techniquePlacementField : string
+    - techniqueSymbolField : object
+    - inputMidiNumbersField : object
+    - outputRSESoundField : object
+    - outputMidiNumberField : int
+    + Name : object <<get>> <<set>>
+    + StaffLine : int <<get>> <<set>>
+    + Noteheads : string <<get>> <<set>>
+    + TechniquePlacement : string <<get>> <<set>>
+    + TechniqueSymbol : object <<get>> <<set>>
+    + InputMidiNumbers : object <<get>> <<set>>
+    + OutputRSESound : object <<get>> <<set>>
+    + OutputMidiNumber : int <<get>> <<set>>
+}
+class GPIFTracksTrackTranspose <<partial>> {
+    - chromaticField : int
+    - octaveField : int
+    + Chromatic : int <<get>> <<set>>
+    + Octave : int <<get>> <<set>>
+}
+class GPIFTracksTrackRSE <<partial>> {
+}
+class GPIFTracksTrackRSEChannelStrip <<partial>> {
+    - parametersField : string
+    - versionField : string
+    + Parameters : string <<get>> <<set>>
+    + version : string <<get>> <<set>>
+}
+class GPIFTracksTrackRSEChannelStripAutomation <<partial>> {
+    - typeField : string
+    - linearField : bool
+    - barField : int
+    - positionField : double
+    - visibleField : bool
+    - valueField : decimal
+    + Type : string <<get>> <<set>>
+    + Linear : bool <<get>> <<set>>
+    + Bar : int <<get>> <<set>>
+    + Position : double <<get>> <<set>>
+    + Visible : bool <<get>> <<set>>
+    + Value : decimal <<get>> <<set>>
+}
+class GPIFTracksTrackSounds <<partial>> {
+}
+class GPIFTracksTrackSoundsSound <<partial>> {
+    - nameField : string
+    - labelField : string
+    - pathField : string
+    - roleField : string
+    + Name : string <<get>> <<set>>
+    + Label : string <<get>> <<set>>
+    + Path : string <<get>> <<set>>
+    + Role : string <<get>> <<set>>
+}
+class GPIFTracksTrackSoundsSoundMIDI <<partial>> {
+    - lSBField : int
+    - mSBField : int
+    - programField : int
+    + LSB : int <<get>> <<set>>
+    + MSB : int <<get>> <<set>>
+    + Program : int <<get>> <<set>>
+}
+class GPIFTracksTrackSoundsSoundRSE <<partial>> {
+    - soundbankPatchField : string
+    - elementsSettingsField : object
+    + SoundbankPatch : string <<get>> <<set>>
+    + ElementsSettings : object <<get>> <<set>>
+}
+class GPIFTracksTrackSoundsSoundRSEPickups <<partial>> {
+    - overloudPositionField : int
+    - volumesField : string
+    - tonesField : string
+    + OverloudPosition : int <<get>> <<set>>
+    + Volumes : string <<get>> <<set>>
+    + Tones : string <<get>> <<set>>
+}
+class GPIFTracksTrackSoundsSoundRSEEffect <<partial>> {
+    - parametersField : string
+    - idField : string
+    + Parameters : string <<get>> <<set>>
+    + id : string <<get>> <<set>>
+}
+class GPIFTracksTrackMidiConnection <<partial>> {
+    - portField : int
+    - primaryChannelField : int
+    - secondaryChannelField : int
+    - foreOneChannelPerStringField : bool
+    + Port : int <<get>> <<set>>
+    + PrimaryChannel : int <<get>> <<set>>
+    + SecondaryChannel : int <<get>> <<set>>
+    + ForeOneChannelPerString : bool <<get>> <<set>>
+}
+class GPIFTracksTrackLyrics <<partial>> {
+    - dispatchedField : bool
+    + dispatched : bool <<get>> <<set>>
+}
+class GPIFTracksTrackLyricsLine <<partial>> {
+    - textField : string
+    - offsetField : int
+    + Text : string <<get>> <<set>>
+    + Offset : int <<get>> <<set>>
+}
+class GPIFTracksTrackStaves <<partial>> {
+}
+class GPIFTracksTrackStavesStaff <<partial>> {
+}
+class GPIFTracksTrackStavesStaffProperties <<partial>> {
+    - nameField : string
+    + Name : string <<get>> <<set>>
+}
+class GPIFTracksTrackStavesStaffPropertiesProperty <<partial>> {
+    - enableField : object
+    - itemsField : object
+    - pitchesField : string
+    - flatField : object
+    - instrumentField : string
+    - labelField : string
+    - labelVisibleField : bool
+    - labelVisibleFieldSpecified : bool
+    - bitsetField : int
+    - bitsetFieldSpecified : bool
+    - numberField : int
+    - numberFieldSpecified : bool
+    - fretField : int
+    - fretFieldSpecified : bool
+    - nameField : string
+    + Enable : object <<get>> <<set>>
+    + Items : object <<get>> <<set>>
+    + Pitches : string <<get>> <<set>>
+    + Flat : object <<get>> <<set>>
+    + Instrument : string <<get>> <<set>>
+    + Label : string <<get>> <<set>>
+    + LabelVisible : bool <<get>> <<set>>
+    + LabelVisibleSpecified : bool <<get>> <<set>>
+    + Bitset : int <<get>> <<set>>
+    + BitsetSpecified : bool <<get>> <<set>>
+    + Number : int <<get>> <<set>>
+    + NumberSpecified : bool <<get>> <<set>>
+    + Fret : int <<get>> <<set>>
+    + FretSpecified : bool <<get>> <<set>>
+    + name : string <<get>> <<set>>
+}
+class GPIFTracksTrackAutomations <<partial>> {
+}
+class GPIFTracksTrackAutomationsAutomation <<partial>> {
+    - typeField : string
+    - linearField : bool
+    - barField : int
+    - positionField : double
+    - visibleField : bool
+    - valueField : string
+    + Type : string <<get>> <<set>>
+    + Linear : bool <<get>> <<set>>
+    + Bar : int <<get>> <<set>>
+    + Position : double <<get>> <<set>>
+    + Visible : bool <<get>> <<set>>
+    + Value : string <<get>> <<set>>
+}
+class GPIFMasterBar <<partial>> {
+    - timeField : string
+    - freeTimeField : object
+    - doubleBarField : object
+    - barsField : string
+    + Time : string <<get>> <<set>>
+    + FreeTime : object <<get>> <<set>>
+    + DoubleBar : object <<get>> <<set>>
+    + Bars : string <<get>> <<set>>
+}
+class GPIFMasterBarKey <<partial>> {
+    - accidentalCountField : int
+    - modeField : string
+    - transposeAsField : string
+    + AccidentalCount : int <<get>> <<set>>
+    + Mode : string <<get>> <<set>>
+    + TransposeAs : string <<get>> <<set>>
+}
+class GPIFMasterBarRepeat <<partial>> {
+    - startField : bool
+    - endField : bool
+    - countField : int
+    + start : bool <<get>> <<set>>
+    + end : bool <<get>> <<set>>
+    + count : int <<get>> <<set>>
+}
+class GPIFBar <<partial>> {
+    - clefField : string
+    - voicesField : string
+    - idField : int
+    + Clef : string <<get>> <<set>>
+    + Voices : string <<get>> <<set>>
+    + id : int <<get>> <<set>>
+}
+class GPIFVoice <<partial>> {
+    - beatsField : string
+    - idField : int
+    + Beats : string <<get>> <<set>>
+    + id : int <<get>> <<set>>
+}
+class GPIFBeat <<partial>> {
+    - graceNotesField : string
+    - dynamicField : string
+    - transposedPitchStemOrientationField : string
+    - concertPitchStemOrientationField : string
+    - arpeggioField : string
+    - golpeField : string
+    - deadSlappedField : object
+    - tremoloField : string
+    - notesField : string
+    - idField : int
+    + GraceNotes : string <<get>> <<set>>
+    + Dynamic : string <<get>> <<set>>
+    + TransposedPitchStemOrientation : string <<get>> <<set>>
+    + ConcertPitchStemOrientation : string <<get>> <<set>>
+    + Arpeggio : string <<get>> <<set>>
+    + Golpe : string <<get>> <<set>>
+    + DeadSlapped : object <<get>> <<set>>
+    + Tremolo : string <<get>> <<set>>
+    + Notes : string <<get>> <<set>>
+    + id : int <<get>> <<set>>
+}
+class GPIFBeatRhythm <<partial>> {
+    - refField : int
+    + @ref : int <<get>> <<set>>
+}
+class GPIFBeatWhammy <<partial>> {
+    - originValueField : decimal
+    - middleValueField : decimal
+    - destinationValueField : decimal
+    - originOffsetField : decimal
+    - middleOffset1Field : decimal
+    - middleOffset2Field : decimal
+    - destinationOffsetField : decimal
+    + originValue : decimal <<get>> <<set>>
+    + middleValue : decimal <<get>> <<set>>
+    + destinationValue : decimal <<get>> <<set>>
+    + originOffset : decimal <<get>> <<set>>
+    + middleOffset1 : decimal <<get>> <<set>>
+    + middleOffset2 : decimal <<get>> <<set>>
+    + destinationOffset : decimal <<get>> <<set>>
+}
+class GPIFBeatLegato <<partial>> {
+    - originField : bool
+    - destinationField : bool
+    + origin : bool <<get>> <<set>>
+    + destination : bool <<get>> <<set>>
+}
+class GPIFBeatProperty <<partial>> {
+    - enableField : object
+    - strengthField : string
+    - floatField : decimal
+    - floatFieldSpecified : bool
+    - directionField : string
+    - nameField : string
+    + Enable : object <<get>> <<set>>
+    + Strength : string <<get>> <<set>>
+    + Float : decimal <<get>> <<set>>
+    + FloatSpecified : bool <<get>> <<set>>
+    + Direction : string <<get>> <<set>>
+    + name : string <<get>> <<set>>
+}
+class GPIFBeatXProperty <<partial>> {
+    - floatField : double
+    - floatFieldSpecified : bool
+    - intField : int
+    - intFieldSpecified : bool
+    - idField : uint
+    + Float : double <<get>> <<set>>
+    + FloatSpecified : bool <<get>> <<set>>
+    + Int : int <<get>> <<set>>
+    + IntSpecified : bool <<get>> <<set>>
+    + id : uint <<get>> <<set>>
+}
+class GPIFNote <<partial>> {
+    - letRingField : object
+    - accentField : int
+    - accentFieldSpecified : bool
+    - antiAccentField : string
+    - vibratoField : string
+    - ornamentField : string
+    - trillField : int
+    - trillFieldSpecified : bool
+    - velocityField : int
+    - velocityFieldSpecified : bool
+    - instrumentArticulationField : int
+    - idField : int
+    + LetRing : object <<get>> <<set>>
+    + Accent : int <<get>> <<set>>
+    + AccentSpecified : bool <<get>> <<set>>
+    + AntiAccent : string <<get>> <<set>>
+    + Vibrato : string <<get>> <<set>>
+    + Ornament : string <<get>> <<set>>
+    + Trill : int <<get>> <<set>>
+    + TrillSpecified : bool <<get>> <<set>>
+    + Velocity : int <<get>> <<set>>
+    + VelocitySpecified : bool <<get>> <<set>>
+    + InstrumentArticulation : int <<get>> <<set>>
+    + id : int <<get>> <<set>>
+}
+class GPIFNoteTie <<partial>> {
+    - originField : bool
+    - destinationField : bool
+    + origin : bool <<get>> <<set>>
+    + destination : bool <<get>> <<set>>
+}
+class GPIFNoteProperty <<partial>> {
+    - flagsField : int
+    - flagsFieldSpecified : bool
+    - floatField : decimal
+    - floatFieldSpecified : bool
+    - hTypeField : string
+    - hFretField : decimal
+    - hFretFieldSpecified : bool
+    - enableField : object
+    - stringField : int
+    - stringFieldSpecified : bool
+    - numberField : int
+    - numberFieldSpecified : bool
+    - fretField : int
+    - fretFieldSpecified : bool
+    - nameField : string
+    + Flags : int <<get>> <<set>>
+    + FlagsSpecified : bool <<get>> <<set>>
+    + Float : decimal <<get>> <<set>>
+    + FloatSpecified : bool <<get>> <<set>>
+    + HType : string <<get>> <<set>>
+    + HFret : decimal <<get>> <<set>>
+    + HFretSpecified : bool <<get>> <<set>>
+    + Enable : object <<get>> <<set>>
+    + String : int <<get>> <<set>>
+    + StringSpecified : bool <<get>> <<set>>
+    + Number : int <<get>> <<set>>
+    + NumberSpecified : bool <<get>> <<set>>
+    + Fret : int <<get>> <<set>>
+    + FretSpecified : bool <<get>> <<set>>
+    + name : string <<get>> <<set>>
+}
+class GPIFNotePropertyPitch <<partial>> {
+    - stepField : string
+    - accidentalField : string
+    - octaveField : int
+    + Step : string <<get>> <<set>>
+    + Accidental : string <<get>> <<set>>
+    + Octave : int <<get>> <<set>>
+}
+class GPIFNoteXProperties <<partial>> {
+}
+class GPIFNoteXPropertiesXProperty <<partial>> {
+    - intField : int
+    - idField : uint
+    + Int : int <<get>> <<set>>
+    + Float : double <<get>> <<set>>
+    + id : uint <<get>> <<set>>
+}
+class GPIFRhythm <<partial>> {
+    - noteValueField : string
+    - idField : int
+    + NoteValue : string <<get>> <<set>>
+    + id : int <<get>> <<set>>
+}
+class GPIFRhythmAugmentationDot <<partial>> {
+    - countField : int
+    + count : int <<get>> <<set>>
+}
+class GPIFRhythmPrimaryTuplet <<partial>> {
+    - numField : int
+    - denField : int
+    + num : int <<get>> <<set>>
+    + den : int <<get>> <<set>>
+}
+class GPIFScoreView <<partial>> {
+    - idField : int
+    + id : int <<get>> <<set>>
+}
+GPIF --> "gPRevisionField" GPIFGPRevision
+GPIF --> "encodingField" GPIFEncoding
+GPIF --> "scoreField" GPIFScore
+GPIF --> "masterTrackField" GPIFMasterTrack
+GPIF --> "tracksField" GPIFTracks
+GPIF --> "GPRevision" GPIFGPRevision
+GPIF --> "Encoding" GPIFEncoding
+GPIF --> "Score" GPIFScore
+GPIF --> "MasterTrack" GPIFMasterTrack
+GPIF --> "Tracks" GPIFTracks
+GPIFMasterTrack --> "automationsField" GPIFMasterTrackAutomations
+GPIFMasterTrack --> "rSEField" GPIFMasterTrackRSE
+GPIFMasterTrack --> "Automations" GPIFMasterTrackAutomations
+GPIFMasterTrack --> "RSE" GPIFMasterTrackRSE
+GPIFMasterTrackAutomations --> "automationField" GPIFMasterTrackAutomationsAutomation
+GPIFTracks --> "trackField" GPIFTracksTrack
+GPIFTracksTrack --> "instrumentSetField" GPIFTracksTrackInstrumentSet
+GPIFTracksTrack --> "transposeField" GPIFTracksTrackTranspose
+GPIFTracksTrack --> "rSEField" GPIFTracksTrackRSE
+GPIFTracksTrack --> "soundsField" GPIFTracksTrackSounds
+GPIFTracksTrack --> "midiConnectionField" GPIFTracksTrackMidiConnection
+GPIFTracksTrack --> "lyricsField" GPIFTracksTrackLyrics
+GPIFTracksTrack --> "stavesField" GPIFTracksTrackStaves
+GPIFTracksTrack --> "automationsField" GPIFTracksTrackAutomations
+GPIFTracksTrack --> "InstrumentSet" GPIFTracksTrackInstrumentSet
+GPIFTracksTrack --> "Transpose" GPIFTracksTrackTranspose
+GPIFTracksTrack --> "RSE" GPIFTracksTrackRSE
+GPIFTracksTrack --> "Sounds" GPIFTracksTrackSounds
+GPIFTracksTrack --> "MidiConnection" GPIFTracksTrackMidiConnection
+GPIFTracksTrack --> "Lyrics" GPIFTracksTrackLyrics
+GPIFTracksTrack --> "Staves" GPIFTracksTrackStaves
+GPIFTracksTrack --> "Automations" GPIFTracksTrackAutomations
+GPIFTracksTrackInstrumentSet --> "elementsField" GPIFTracksTrackInstrumentSetElements
+GPIFTracksTrackInstrumentSet --> "Elements" GPIFTracksTrackInstrumentSetElements
+GPIFTracksTrackInstrumentSetElements --> "elementField" GPIFTracksTrackInstrumentSetElementsElement
+GPIFTracksTrackInstrumentSetElementsElement --> "articulationsField" GPIFTracksTrackInstrumentSetElementsElementArticulations
+GPIFTracksTrackInstrumentSetElementsElement --> "Articulations" GPIFTracksTrackInstrumentSetElementsElementArticulations
+GPIFTracksTrackInstrumentSetElementsElementArticulations --> "articulationField" GPIFTracksTrackInstrumentSetElementsElementArticulationsArticulation
+GPIFTracksTrackRSE --> "channelStripField" GPIFTracksTrackRSEChannelStrip
+GPIFTracksTrackRSE --> "ChannelStrip" GPIFTracksTrackRSEChannelStrip
+GPIFTracksTrackSounds --> "soundField" GPIFTracksTrackSoundsSound
+GPIFTracksTrackSoundsSound --> "mIDIField" GPIFTracksTrackSoundsSoundMIDI
+GPIFTracksTrackSoundsSound --> "rSEField" GPIFTracksTrackSoundsSoundRSE
+GPIFTracksTrackSoundsSound --> "MIDI" GPIFTracksTrackSoundsSoundMIDI
+GPIFTracksTrackSoundsSound --> "RSE" GPIFTracksTrackSoundsSoundRSE
+GPIFTracksTrackSoundsSoundRSE --> "pickupsField" GPIFTracksTrackSoundsSoundRSEPickups
+GPIFTracksTrackSoundsSoundRSE --> "Pickups" GPIFTracksTrackSoundsSoundRSEPickups
+GPIFTracksTrackStaves --> "staffField" GPIFTracksTrackStavesStaff
+GPIFTracksTrackStavesStaff --> "propertiesField" GPIFTracksTrackStavesStaffProperties
+GPIFTracksTrackStavesStaff --> "Properties" GPIFTracksTrackStavesStaffProperties
+GPIFTracksTrackAutomations --> "automationField" GPIFTracksTrackAutomationsAutomation
+GPIFMasterBar --> "keyField" GPIFMasterBarKey
+GPIFMasterBar --> "repeatField" GPIFMasterBarRepeat
+GPIFMasterBar --> "Key" GPIFMasterBarKey
+GPIFMasterBar --> "Repeat" GPIFMasterBarRepeat
+GPIFBeat --> "rhythmField" GPIFBeatRhythm
+GPIFBeat --> "whammyField" GPIFBeatWhammy
+GPIFBeat --> "legatoField" GPIFBeatLegato
+GPIFBeat --> "Rhythm" GPIFBeatRhythm
+GPIFBeat --> "Whammy" GPIFBeatWhammy
+GPIFBeat --> "Legato" GPIFBeatLegato
+GPIFNote --> "tieField" GPIFNoteTie
+GPIFNote --> "xPropertiesField" GPIFNoteXProperties
+GPIFNote --> "Tie" GPIFNoteTie
+GPIFNote --> "XProperties" GPIFNoteXProperties
+GPIFNoteProperty --> "pitchField" GPIFNotePropertyPitch
+GPIFNoteProperty --> "Pitch" GPIFNotePropertyPitch
+GPIFNoteXProperties --> "xPropertyField" GPIFNoteXPropertiesXProperty
+GPIFRhythm --> "augmentationDotField" GPIFRhythmAugmentationDot
+GPIFRhythm --> "primaryTupletField" GPIFRhythmPrimaryTuplet
+GPIFRhythm --> "AugmentationDot" GPIFRhythmAugmentationDot
+GPIFRhythm --> "PrimaryTuplet" GPIFRhythmPrimaryTuplet
+@enduml

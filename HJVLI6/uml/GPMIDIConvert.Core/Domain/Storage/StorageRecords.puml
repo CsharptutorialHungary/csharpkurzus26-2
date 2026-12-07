@@ -1,0 +1,25 @@
+@startuml
+class GuitarProScore <<sealed>> <<record>> {
+    + Title : string <<get>> <<init>>
+    + Artist : string <<get>> <<init>>
+}
+class GuitarProTrack <<sealed>> <<record>> {
+    + TrackID : int <<get>> <<init>>
+    + Name : string <<get>> <<init>>
+}
+class GuitarProNote <<sealed>> <<record>> {
+    + NoteID : int <<get>> <<init>>
+    + MidiPitch : int <<get>> <<init>>
+    + Velocity : int <<get>> <<init>>
+    + StartTick : long <<get>> <<init>>
+    + DurationTicks : long <<get>> <<init>>
+    + StringNumber : int <<get>> <<init>>
+    + Fret : int <<get>> <<init>>
+}
+class "List`1"<T> {
+}
+GuitarProScore --> "Tracks<GuitarProTrack>" "List`1"
+GuitarProTrack --> "Notes<GuitarProNote>" "List`1"
+GuitarProTrack --> "Tuning" GuitarTuning
+GuitarProNote --> "Articulations<NoteArticulation>" "List`1"
+@enduml

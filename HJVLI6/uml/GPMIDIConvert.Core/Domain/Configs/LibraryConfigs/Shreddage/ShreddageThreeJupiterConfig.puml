@@ -1,0 +1,7 @@
+@startuml
+class ShreddageThreeJupiterConfig <<sealed>> <<record>> {
+    + NoteTimingRandomization : float <<get>> <<init>>
+    + AlternatePickingThreshold : float <<get>> <<init>>
+    + EconomyPicking : bool <<get>> <<init>> = true
+}
+@enduml

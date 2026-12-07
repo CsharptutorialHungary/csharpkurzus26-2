@@ -1,0 +1,6 @@
+@startuml
+class "IEnumerable`1"<T> {
+}
+class "JsonLibraryConfig`1"<T> {
+}
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class GPIFDeserializerTests {
+    + SetUp() : void
+    + deserialize_NullXml_ThrowsArgumentNullException() : void
+    + deserialize_AUnclosedXml_ThrowsInvalidDataException() : void
+    + deserialize_TheMinimalValidGpif_WhichPopulatesVersionAndScore() : void
+}
+GPIFDeserializerTests o-> "_deserializer" GPIFDeserializer
+@enduml

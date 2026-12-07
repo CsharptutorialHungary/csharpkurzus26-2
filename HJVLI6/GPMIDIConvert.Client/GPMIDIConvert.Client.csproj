@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="UML Diagrammok\" />
     <Folder Include="Output\" />
     <Folder Include="TestFiles\" />
   </ItemGroup>

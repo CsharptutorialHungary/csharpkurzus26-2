@@ -10,12 +10,22 @@ using Spectre.Console;
 
 namespace GPMIDIConvert.Core.Domain.Configs.LibraryConfigs.Shreddage;
 
+/// <summary>
+/// A Shreddage 3 Jupiter Library konzolalapú beállítómenüjét kezelő osztály,
+/// amely betölti, módosítja, menti és visszaállítja a ShreddageThreeJupiterConfig beállításokat,
+/// majd létrehozza a ShreddageThreeJupiter" InstrumentProfile példányt
+/// </summary>
 public class ShreddageThreeJupiterConfigurator : ILibraryConfigurator
 {
     private readonly ILibraryConfig<ShreddageThreeJupiterConfig> _config;
 
     public string LibraryName => "Shreddage 3 Jupiter";
 
+    /// <summary>
+    /// Konstruktor létrehozza a ShreddageThreeJupiterConfigurator" osztály új példányát a konfigurációkezelő függőség befecskendezésével.
+    /// 
+    /// Elmenti a ILibraryConfig T példányt a belső _config-ba.
+    /// </summary>
     public ShreddageThreeJupiterConfigurator(ILibraryConfig<ShreddageThreeJupiterConfig> config)
     {
         _config = config;
@@ -103,3 +113,7 @@ public class ShreddageThreeJupiterConfigurator : ILibraryConfigurator
         return new ShreddageThreeJupiter(config);
     }
 }
+
+/*
+ * 
+ */
