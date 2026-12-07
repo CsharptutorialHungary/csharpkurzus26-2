@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Event/Event.csproj" />
+  <Project Path="Kliens/Kliens.csproj" />
+</Solution>

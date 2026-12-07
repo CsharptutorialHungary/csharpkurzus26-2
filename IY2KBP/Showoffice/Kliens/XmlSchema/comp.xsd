@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="compNumber">
+        <xs:complexType>
+
+            <!-- compNumber attribútumai -->
+            <xs:attribute name="Name" type="xs:string" use="required"/>
+            <xs:attribute name="Evaluation" type="xs:string" use="required"/>
+            <xs:attribute name="IsAgeGroup" type="xs:boolean" use="required"/>
+            <xs:attribute name="CourseLenght" type="xs:decimal" use="required"/>
+            <xs:attribute name="BaseTime" type="xs:decimal" use="required"/>
+
+            <!-- compNumber tartalma -->
+            <xs:sequence>
+
+                <xs:element name="competitors">
+
+                    <xs:complexType>
+
+                        <!-- 0 vagy több competitor -->
+                        <xs:sequence minOccurs="0" maxOccurs="unbounded">
+
+                            <xs:element name="competitor">
+
+                                <xs:complexType>
+
+                                    <xs:sequence>
+
+                                        <xs:element name="VerificationNumber" type="xs:string"/>
+                                        <xs:element name="Name" type="xs:string"/>
+                                        <xs:element name="StartNumber" type="xs:int"/>
+                                        <xs:element name="Horse" type="xs:string"/>
+                                        <xs:element name="Association" type="xs:string"/>
+                                        <xs:element name="Category" type="xs:string"/>
+                                        <xs:element name="AgeGroup" type="xs:string"/>
+                                        <xs:element name="StartFee" type="xs:decimal"/>
+                                        <xs:element name="MoneyPaid" type="xs:decimal"/>
+
+                                        <xs:element name="result">
+
+                                            <xs:complexType>
+
+                                                <xs:sequence>
+
+                                                    <xs:element name="Time" type="xs:decimal"/>
+                                                    <xs:element name="FaultPoints" type="xs:decimal"/>
+													<xs:element name="IdealTime" type="xs:decimal">
+													<xs:element name="Style" type="xs:decimal">
+													<xs:element name="StyleDeduction" type="xs:decimal">
+													<xs:element name="FinalStyle" type="xs:decimal">
+
+                                                </xs:sequence>
+
+                                            </xs:complexType>
+
+                                        </xs:element>
+
+                                    </xs:sequence>
+
+                                </xs:complexType>
+
+                            </xs:element>
+
+                        </xs:sequence>
+
+                    </xs:complexType>
+
+                </xs:element>
+
+            </xs:sequence>
+
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
