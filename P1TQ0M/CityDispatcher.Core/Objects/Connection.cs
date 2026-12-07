@@ -1,0 +1,33 @@
+﻿using CityDispatcher.Core.Objects.Enums;
+
+namespace CityDispatcher.Core.Objects;
+
+public sealed class Connection
+{
+    public Guid Id { get; }
+    public Guid FirstCityId { get; }
+    public Guid SecondCityId { get; }
+    public TransportType TransportType { get; }
+    public double Distance { get; }
+
+    public Connection(City firstCity, City secondCity, TransportType transportType)
+        : this(Guid.NewGuid(), firstCity, secondCity, transportType) {
+    }
+
+    internal Connection(Guid id, City firstCity, City secondCity, TransportType transportType)
+    {
+        if (firstCity.Id == secondCity.Id)
+            throw new ArgumentException("A city cannot be connected to itself.");
+
+        double distance = firstCity.Position.DistanceTo(secondCity.Position);
+
+        if (distance <= 0)
+            throw new ArgumentException("Cities must have different positions.");
+
+        Id = id;
+        FirstCityId = firstCity.Id;
+        SecondCityId = secondCity.Id;
+        TransportType = transportType;
+        Distance = distance;
+    }
+}
