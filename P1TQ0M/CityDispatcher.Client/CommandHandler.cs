@@ -46,6 +46,10 @@ internal class CommandHandler
                     EnableTransport();
                     break;
 
+                case "clear":
+                    Console.Clear();
+                    break;
+
                 default:
                     Console.WriteLine("Unknown command.");
                     break;
@@ -60,6 +64,7 @@ internal class CommandHandler
         Console.WriteLine("addcity - Adds a new city");
         Console.WriteLine("list - Shows all cities");
         Console.WriteLine("addtransport - Enable a transport type");
+        Console.WriteLine("clear - Clear the console");
         Console.WriteLine("exit - Exit the application");
     }
 
