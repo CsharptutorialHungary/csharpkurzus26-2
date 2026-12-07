@@ -30,12 +30,16 @@ internal class CommandHandler
                     Console.WriteLine("Exiting.");
                     return;
 
-                case "new":
+                case "addcapital":
                     AddCapital();
                     break;
 
                 case "addcity":
                     AddCity();
+                    break;
+
+                case "list":
+                    ShowCities();
                     break;
 
                 default:
@@ -50,6 +54,7 @@ internal class CommandHandler
         Console.WriteLine("Available commands:");
         Console.WriteLine("addcapital - Creates the capital city");
         Console.WriteLine("addcity - Adds a new city");
+        Console.WriteLine("list - Shows all cities");
         Console.WriteLine("exit - Exit the application");
     }
 
@@ -136,6 +141,19 @@ internal class CommandHandler
         catch (ArgumentException e)
         {
             Console.WriteLine($"Error: {e.Message}");
+        }
+    }
+    private void ShowCities()
+    {
+        if (_network == null)
+        {
+            Console.WriteLine("No network exists.");
+            return;
+        }
+
+        foreach (City city in _network.GetCitiesByPopulation())
+        {
+            Console.WriteLine($"{city.Name} | Population: {city.Population} | Position: ({city.Position.X}, {city.Position.Y})");
         }
     }
 }
