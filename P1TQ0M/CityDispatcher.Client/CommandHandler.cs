@@ -54,6 +54,10 @@ internal class CommandHandler
                     ConnectCities();
                     break;
 
+                case "connections":
+                    ShowConnections();
+                    break;
+
                 default:
                     Console.WriteLine("Unknown command.");
                     break;
@@ -70,6 +74,7 @@ internal class CommandHandler
         Console.WriteLine("addtransport - Enable a transport type");
         Console.WriteLine("clear - Clear the console");
         Console.WriteLine("connect - Connect two cities");
+        Console.WriteLine("connections - List all connections");
         Console.WriteLine("exit - Exit the application");
     }
 
@@ -255,7 +260,7 @@ internal class CommandHandler
         }
 
         Console.WriteLine("Available transport types:");
-        Console.WriteLine("Train, Tram, Trolley, Metro");
+        Console.WriteLine("Bus, Train, Tram, Trolley, Metro");
 
         Console.Write("Transport type: ");
         string? input = Console.ReadLine();
@@ -277,6 +282,29 @@ internal class CommandHandler
         catch (ArgumentException e)
         {
             Console.WriteLine(e.Message);
+        }
+    }
+
+    private void ShowConnections()
+    {
+        if (_network == null)
+        {
+            Console.WriteLine("No network exists.");
+            return;
+        }
+
+        if (_network.Connections.Count == 0)
+        {
+            Console.WriteLine("No connections exist.");
+            return;
+        }
+
+        foreach (Connection connection in _network.Connections)
+        {
+            City firstCity = _network.GetCity(connection.FirstCityId);
+            City secondCity = _network.GetCity(connection.SecondCityId);
+
+            Console.WriteLine($"{firstCity.Name} - {secondCity.Name} | {connection.TransportType} | {connection.Distance:F2} km");
         }
     }
 }
