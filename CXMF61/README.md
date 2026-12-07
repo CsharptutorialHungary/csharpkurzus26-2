@@ -67,3 +67,5 @@ Top-level statements, osztály nélkül. Létrehozza és összekötve átadja az
 dotnet run
 ```
 Az eredmények a `scores.json` fájlba kerülnek, ami az első mentéskor jön létre.
+
+U.I.: A README és a gitignore-hoz használtam mesterséges inteligencia segítségét.
