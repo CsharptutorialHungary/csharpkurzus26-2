@@ -1,0 +1,7 @@
+@startuml
+class GPNoteScraper {
+    + ExtractTrackTuning(track:GPIFTracksTrack) : int[]
+    + NoteScraper(note:GPIFNote, beat:GPIFBeat, trackTuningPitches:int[], startTick:long, durationTicks:long) : GuitarProNote
+}
+IGPNoteScraper <|-- GPNoteScraper
+@enduml

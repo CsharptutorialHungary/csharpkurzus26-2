@@ -1,0 +1,24 @@
+@startuml
+class "IEnumerable`1"<T> {
+}
+class "JsonLibraryConfig`1"<T> {
+}
+class FileExplorer {
+    + FileExplorer(startingDirectory:string)
+    + SelectFile() : string
+}
+IFileExplorer <|-- FileExplorer
+class GPToMIDIApp {
+    + GPToMIDIApp(fileExplorer:IFileExplorer, libraryConfigs:IEnumerable<ILibraryConfigurator>, converter:IConverter, output:string)
+    + Run() : void
+}
+class GPToMIDIConverter {
+    + GPToMIDIConverter(eventCollectionBuilder:IEventCollectionBuilder, midiFileBuilder:IMIDIFileBuilder, ticksPerQuarterNote:int)
+    + ConvertToMIDI(gpFilePath:string, profile:InstrumentProfile, outputDirectory:string) : string
+}
+IConverter <|-- GPToMIDIConverter
+interface IConverter {
+}
+interface IFileExplorer {
+}
+@enduml

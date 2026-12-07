@@ -1,0 +1,33 @@
+@startuml
+class GPIFDeserializerTests {
+    + SetUp() : void
+    + deserialize_NullXml_ThrowsArgumentNullException() : void
+    + deserialize_AUnclosedXml_ThrowsInvalidDataException() : void
+    + deserialize_TheMinimalValidGpif_WhichPopulatesVersionAndScore() : void
+}
+GPIFDeserializerTests o-> "_deserializer" GPIFDeserializer
+class GPIFExtractorTests {
+    + ExtractGpifXmlAsync_ArchiveMissingScoreGpif_ThrowsInvalidDataException() : void
+}
+class GPToMIDITimeCalculationTests {
+    + SetUp() : void
+    + calculateTheMeasureTicks_ValidTimeSignatures_WhichReturnsExpectedTicks(timeSignature:string, tpqn:int, expectedTicks:long) : void
+    + calculateTheMeasureTicks_InvalidTimeSignature_ButThrowsFormatException(badSignature:string) : void
+    + calculateTheRhythmTicks_EighthTriplet_ReturnsTwoThirdsOfEighthNote_WhichReturns160Ticks() : void
+    + calculateTheRhythmTicks_DottedQuarter_WhichReturns720Ticks() : void
+}
+GPToMIDITimeCalculationTests o-> "_calculator" GPToMIDITimeCalculator
+class ShreddageThreeJupiterLibraryTests {
+    + SetUp() : void
+    - Standard6StringTuning() : GuitarTuning
+    + processNoteArticulation_HopoOrigin_ExtendsNoteBy40TicksAndSetsVelocityTo60() : void
+    + processNoteArticulation_ShiftSlideFlag1_EmitsSlideKeyswitchAndOverlaps() : void
+    + processNoteArticulation_PalmMuteChain_EmitsKeyswitchOnlyOnFirstNote() : void
+    + createTracks_FirstNoteAtTick0_DoesNotThrowNullReferenceException() : void
+}
+ShreddageThreeJupiterLibraryTests o-> "_profile" ShreddageThreeJupiter
+class Tests {
+    + Setup() : void
+    + Test1() : void
+}
+@enduml

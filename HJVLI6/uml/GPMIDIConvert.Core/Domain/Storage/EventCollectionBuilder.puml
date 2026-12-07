@@ -1,0 +1,7 @@
+@startuml
+class EventCollectionBuilder {
+    + EventCollectionBuilder(extractor:IGPIFExtractor, deserializer:GPIFDeserializer, calculator:ITimingCalculator, noteScraper:IGPNoteScraper)
+    + BuildScoreFromFile(path:string, ticksperquarternote:int) : GuitarProScore
+}
+IEventCollectionBuilder <|-- EventCollectionBuilder
+@enduml

@@ -1,0 +1,311 @@
+@startuml
+class GPIFDeserializer {
+    + Deserialize(xmlContent:string) : GPIF
+}
+class "JsonLibraryConfig`1"<T> {
+    + JsonLibraryConfig(path:string)
+    + LoadConfig() : T
+    + ResetConfig() : T
+    + SaveConfig(settings:T) : void
+}
+class "ILibraryConfig`1"<T> {
+}
+"ILibraryConfig`1" "<T>" <|-- "JsonLibraryConfig`1"
+class MIDIScore <<sealed>> <<record>> {
+    + ticksperquarternote : int <<get>> <<init>>
+}
+class MIDITrack <<sealed>> <<record>> {
+    + TrackID : int <<get>> <<init>>
+    + Name : string <<get>> <<init>>
+}
+abstract class MIDIEvent <<record>> {
+    + absoluteTick : long <<get>> <<init>>
+    + {abstract} RecordToDryWetEventConvert() : MidiEvent
+}
+abstract class ChannelMIDIEvent <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Channel : int <<get>> <<init>>
+}
+class NoteOnMIDIEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Channel : int <<get>> <<init>>
+    + Pitch : int <<get>> <<init>>
+    + Velocity : int <<get>> <<init>>
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class NoteOffMIDIEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Channel : int <<get>> <<init>>
+    + Pitch : int <<get>> <<init>>
+    + Velocity : int <<get>> <<init>> = 0
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class PitchBendMIDIEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Channel : int <<get>> <<init>>
+    + Value : int <<get>> <<init>> = 8192
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class TrackNameMetaEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Name : string <<get>> <<init>>
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class TempoMetaEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + MicrosecondsPerQuarterNote : int <<get>> <<init>>
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class "IReadOnlyList`1"<T> {
+}
+MIDIScore --> "Tracks<MIDITrack>" "IReadOnlyList`1"
+MIDITrack --> "Events<MIDIEvent>" "IReadOnlyList`1"
+MIDIEvent <|-- ChannelMIDIEvent
+ChannelMIDIEvent <|-- NoteOnMIDIEvent
+ChannelMIDIEvent <|-- NoteOffMIDIEvent
+ChannelMIDIEvent <|-- PitchBendMIDIEvent
+MIDIEvent <|-- TrackNameMetaEvent
+MIDIEvent <|-- TempoMetaEvent
+class MIDIFileBuilder {
+    + WriteToFile(score:MIDIScore, outputPath:string, overwrite:bool) : void
+}
+IMIDIFileBuilder <|-- MIDIFileBuilder
+class EventCollectionBuilder {
+    + EventCollectionBuilder(extractor:IGPIFExtractor, deserializer:GPIFDeserializer, calculator:ITimingCalculator, noteScraper:IGPNoteScraper)
+    + BuildScoreFromFile(path:string, ticksperquarternote:int) : GuitarProScore
+}
+IEventCollectionBuilder <|-- EventCollectionBuilder
+class GPNoteScraper {
+    + ExtractTrackTuning(track:GPIFTracksTrack) : int[]
+    + NoteScraper(note:GPIFNote, beat:GPIFBeat, trackTuningPitches:int[], startTick:long, durationTicks:long) : GuitarProNote
+}
+IGPNoteScraper <|-- GPNoteScraper
+class GPToMIDITimeCalculator {
+    + CalculateMeasureTicks(timeSignature:string, ticksperquarternote:int) : long
+    + CalculateRhythmTicks(rhythm:GPIFRhythm, ticksperquarternote:int) : long
+}
+ITimingCalculator <|-- GPToMIDITimeCalculator
+abstract class NoteArticulation <<record>> {
+}
+class PalmMuteArticulation <<sealed>> <<record>> {
+}
+class DeadNoteArticulation <<sealed>> <<record>> {
+}
+class DeadSlapArticulation <<sealed>> <<record>> {
+}
+class LetRingArticulation <<sealed>> <<record>> {
+}
+class TapArticulation <<sealed>> <<record>> {
+}
+class SlapArticulation <<sealed>> <<record>> {
+}
+class PopArticulation <<sealed>> <<record>> {
+}
+class GhostNoteArticulation <<sealed>> <<record>> {
+}
+class PickStrokeArticulation <<sealed>> <<record>> {
+    + direction : string <<get>> <<init>>
+}
+class BrushArticulation <<sealed>> <<record>> {
+    + direction : string <<get>> <<init>>
+    + durationTicks : int <<get>> <<init>>
+}
+class ArpeggioArticulation <<sealed>> <<record>> {
+    + direction : string <<get>> <<init>>
+    + durationTicks : int <<get>> <<init>>
+}
+class GolpeArticulation <<sealed>> <<record>> {
+    + type : string <<get>> <<init>>
+}
+class OrnamentArticulation <<sealed>> <<record>> {
+    + type : string <<get>> <<init>>
+}
+class GraceNoteArticulation <<sealed>> <<record>> {
+    + placement : string <<get>> <<init>>
+}
+class TremoloPickingArticulation <<sealed>> <<record>> {
+    + fraction : string <<get>> <<init>>
+}
+class TrillArticulation <<sealed>> <<record>> {
+    + targetPitch : int <<get>> <<init>>
+    + speedTicks : int <<get>> <<init>>
+}
+class AccentArticulation <<sealed>> <<record>> {
+    + accentFlags : int <<get>> <<init>>
+}
+class SlideArticulation <<sealed>> <<record>> {
+    + slideFlags : int <<get>> <<init>>
+}
+class VibratoArticulation <<sealed>> <<record>> {
+    + strength : string <<get>> <<init>>
+    + isTremolo : bool <<get>> <<init>>
+}
+class TieArticulation <<sealed>> <<record>> {
+    + isOrigin : bool <<get>> <<init>>
+    + isDestination : bool <<get>> <<init>>
+}
+class LegatoArticulation <<sealed>> <<record>> {
+    + isOrigin : bool <<get>> <<init>>
+    + isDestination : bool <<get>> <<init>>
+}
+class HopoArticulation <<sealed>> <<record>> {
+    + isOrigin : bool <<get>> <<init>>
+    + isDestination : bool <<get>> <<init>>
+}
+class HarmonicArticulation <<sealed>> <<record>> {
+    + Type : string <<get>> <<init>>
+    + Fret : decimal <<get>> <<init>>
+}
+class WhammyArticulation <<sealed>> <<record>> {
+    + OriginValue : decimal <<get>> <<init>>
+    + OriginOffset : decimal <<get>> <<init>>
+    + MiddleValue : decimal <<get>> <<init>>
+    + MiddleOffset1 : decimal <<get>> <<init>>
+    + MiddleOffset2 : decimal <<get>> <<init>>
+    + DestinationValue : decimal <<get>> <<init>>
+    + DestinationOffset : decimal <<get>> <<init>>
+}
+class BendArticulation <<sealed>> <<record>> {
+    + OriginValue : decimal <<get>> <<init>>
+    + OriginOffset : decimal <<get>> <<init>>
+    + MiddleValue : decimal <<get>> <<init>>
+    + MiddleOffset1 : decimal <<get>> <<init>>
+    + MiddleOffset2 : decimal <<get>> <<init>>
+    + DestinationValue : decimal <<get>> <<init>>
+    + DestinationOffset : decimal <<get>> <<init>>
+}
+NoteArticulation <|-- PalmMuteArticulation
+NoteArticulation <|-- DeadNoteArticulation
+NoteArticulation <|-- DeadSlapArticulation
+NoteArticulation <|-- LetRingArticulation
+NoteArticulation <|-- TapArticulation
+NoteArticulation <|-- SlapArticulation
+NoteArticulation <|-- PopArticulation
+NoteArticulation <|-- GhostNoteArticulation
+NoteArticulation <|-- PickStrokeArticulation
+NoteArticulation <|-- BrushArticulation
+NoteArticulation <|-- ArpeggioArticulation
+NoteArticulation <|-- GolpeArticulation
+NoteArticulation <|-- OrnamentArticulation
+NoteArticulation <|-- GraceNoteArticulation
+NoteArticulation <|-- TremoloPickingArticulation
+NoteArticulation <|-- TrillArticulation
+NoteArticulation <|-- AccentArticulation
+NoteArticulation <|-- SlideArticulation
+NoteArticulation <|-- VibratoArticulation
+NoteArticulation <|-- TieArticulation
+NoteArticulation <|-- LegatoArticulation
+NoteArticulation <|-- HopoArticulation
+NoteArticulation <|-- HarmonicArticulation
+NoteArticulation <|-- WhammyArticulation
+NoteArticulation <|-- BendArticulation
+class GuitarProScore <<sealed>> <<record>> {
+    + Title : string <<get>> <<init>>
+    + Artist : string <<get>> <<init>>
+}
+class GuitarProTrack <<sealed>> <<record>> {
+    + TrackID : int <<get>> <<init>>
+    + Name : string <<get>> <<init>>
+}
+class GuitarProNote <<sealed>> <<record>> {
+    + NoteID : int <<get>> <<init>>
+    + MidiPitch : int <<get>> <<init>>
+    + Velocity : int <<get>> <<init>>
+    + StartTick : long <<get>> <<init>>
+    + DurationTicks : long <<get>> <<init>>
+    + StringNumber : int <<get>> <<init>>
+    + Fret : int <<get>> <<init>>
+}
+class "List`1"<T> {
+}
+GuitarProScore --> "Tracks<GuitarProTrack>" "List`1"
+GuitarProTrack --> "Notes<GuitarProNote>" "List`1"
+GuitarProTrack --> "Tuning" GuitarTuning
+GuitarProNote --> "Articulations<NoteArticulation>" "List`1"
+class GuitarString <<sealed>> <<record>> {
+    + StringIndex : int <<get>> <<init>>
+    + MidiPitch : int <<get>> <<init>>
+    + maxFret : int <<get>> <<init>>
+}
+class GuitarTuning <<sealed>> <<record>> {
+    + SupportsNote(stringIndex:int, midiPitch:int) : bool
+}
+class "IEnumerable`1"<T> {
+}
+GuitarTuning --> "Strings<GuitarString>" "IEnumerable`1"
+class GPIFExtractor {
+    + <<async>> ExtractGpifXmlAsync(filePath:string) : Task<string>
+}
+IGPIFExtractor <|-- GPIFExtractor
+interface IGPIFDeserializer {
+}
+interface IGPIFExtractor {
+}
+interface "ILibraryConfig`1"<T> {
+}
+interface ILibraryConfigurator {
+}
+abstract class InstrumentProfile {
+    + {abstract} LibraryName : string <<get>>
+    + TicksPerQuarterNote : int <<get>> <<set>> = 480
+    + TranslateScore(score:GuitarProScore, ticksPerQuarterNote:int) : MIDIScore
+    + CreateTracks(track:GuitarProTrack) : MIDITrack
+    + {static} AddNote(eventList:List<MIDIEvent>, note:GuitarProNote, channel:int) : void
+    + <<virtual>> ProcessNoteArticulation(track:GuitarProTrack, note:GuitarProNote, channel:int, eventList:List<MIDIEvent>) : void
+    + {static} LetRingExtend(track:GuitarProTrack, note:GuitarProNote) : long
+    + RemapNoteToMIDIChannel(track:GuitarProTrack, note:GuitarProNote) : int
+    + <<virtual>> IsTrackTuningCompatible(track:GuitarProTrack) : int
+    + ValidateScoreTuning(score:GuitarProScore) : List<GuitarProTrack>
+    + <<virtual>> HasArticulation(note:GuitarProNote, articulation:NoteArticulation) : bool
+    + ShouldSkipKeyswitch(track:GuitarProTrack, note:GuitarProNote, targetArticulation:NoteArticulation) : bool
+    + {static} neighbouringNotesAreSustain(track:GuitarProTrack, note:GuitarProNote) : bool
+    + {static} IsSustain(note:GuitarProNote) : bool
+    + {static} IsTieDestination(note:GuitarProNote) : bool
+    + {static} IsTieOrigin(note:GuitarProNote) : bool
+    + {static} CalculateTiedNoteDuration(track:GuitarProTrack, note:GuitarProNote) : long
+}
+InstrumentProfile --> "Tuning" GuitarTuning
+interface IMIDIFileBuilder {
+}
+interface IEventCollectionBuilder {
+}
+interface IGPNoteScraper {
+}
+interface ITimingCalculator {
+}
+interface IGuitarTuningCollection {
+}
+class ShreddageThreeJupiterConfig <<sealed>> <<record>> {
+    + NoteTimingRandomization : float <<get>> <<init>>
+    + AlternatePickingThreshold : float <<get>> <<init>>
+    + EconomyPicking : bool <<get>> <<init>> = true
+}
+class ShreddageThreeJupiterConfigurator {
+    + LibraryName : string <<get>>
+    + ShreddageThreeJupiterConfigurator(config:ILibraryConfig<ShreddageThreeJupiterConfig>)
+    + ConfigureAndCreate() : InstrumentProfile
+}
+ILibraryConfigurator <|-- ShreddageThreeJupiterConfigurator
+class ShreddageThreeJupiter {
+    + <<override>> LibraryName : string <<get>>
+    + ShreddageThreeJupiter(config:ShreddageThreeJupiterConfig?)
+    + <<override>> ProcessNoteArticulation(track:GuitarProTrack, note:GuitarProNote, channel:int, eventList:List<MIDIEvent>) : void
+    + ExtendHopoorSlideNote(note:GuitarProNote) : long
+}
+class KeySwitches <<static>> {
+    + <<const>> Sustain : int = 12
+    + <<const>> PalmMute : int = 13
+    + <<const>> DeadNote : int = 18
+    + <<const>> Tapping : int = 19
+    + <<const>> Harmonic : int = 20
+    + <<const>> PinchHarmonic : int = 21
+    + <<const>> LegatoSlideBetweenNotes : int = 29
+    + <<const>> SlideInNOut : int = 31
+    + <<const>> DownPick : int = 109
+    + <<const>> AlternatePick : int = 110
+    + <<const>> EconomyPick : int = 111
+}
+InstrumentProfile <|-- ShreddageThreeJupiter
+ShreddageThreeJupiter o-> "Tuning" GuitarTuning
+ShreddageThreeJupiter +-- KeySwitches
+@enduml

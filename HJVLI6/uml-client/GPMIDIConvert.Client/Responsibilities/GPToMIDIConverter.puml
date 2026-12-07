@@ -1,0 +1,7 @@
+@startuml
+class GPToMIDIConverter {
+    + GPToMIDIConverter(eventCollectionBuilder:IEventCollectionBuilder, midiFileBuilder:IMIDIFileBuilder, ticksPerQuarterNote:int)
+    + ConvertToMIDI(gpFilePath:string, profile:InstrumentProfile, outputDirectory:string) : string
+}
+IConverter <|-- GPToMIDIConverter
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+class MIDIScore <<sealed>> <<record>> {
+    + ticksperquarternote : int <<get>> <<init>>
+}
+class MIDITrack <<sealed>> <<record>> {
+    + TrackID : int <<get>> <<init>>
+    + Name : string <<get>> <<init>>
+}
+abstract class MIDIEvent <<record>> {
+    + absoluteTick : long <<get>> <<init>>
+    + {abstract} RecordToDryWetEventConvert() : MidiEvent
+}
+abstract class ChannelMIDIEvent <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Channel : int <<get>> <<init>>
+}
+class NoteOnMIDIEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Channel : int <<get>> <<init>>
+    + Pitch : int <<get>> <<init>>
+    + Velocity : int <<get>> <<init>>
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class NoteOffMIDIEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Channel : int <<get>> <<init>>
+    + Pitch : int <<get>> <<init>>
+    + Velocity : int <<get>> <<init>> = 0
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class PitchBendMIDIEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Channel : int <<get>> <<init>>
+    + Value : int <<get>> <<init>> = 8192
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class TrackNameMetaEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + Name : string <<get>> <<init>>
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class TempoMetaEvent <<sealed>> <<record>> {
+    + AbsoluteTick : long <<get>> <<init>>
+    + MicrosecondsPerQuarterNote : int <<get>> <<init>>
+    + <<override>> RecordToDryWetEventConvert() : MidiEvent
+}
+class "IReadOnlyList`1"<T> {
+}
+MIDIScore --> "Tracks<MIDITrack>" "IReadOnlyList`1"
+MIDITrack --> "Events<MIDIEvent>" "IReadOnlyList`1"
+MIDIEvent <|-- ChannelMIDIEvent
+ChannelMIDIEvent <|-- NoteOnMIDIEvent
+ChannelMIDIEvent <|-- NoteOffMIDIEvent
+ChannelMIDIEvent <|-- PitchBendMIDIEvent
+MIDIEvent <|-- TrackNameMetaEvent
+MIDIEvent <|-- TempoMetaEvent
+@enduml

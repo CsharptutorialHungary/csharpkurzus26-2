@@ -1,0 +1,6 @@
+@startuml
+class GPToMIDIApp {
+    + GPToMIDIApp(fileExplorer:IFileExplorer, libraryConfigs:IEnumerable<ILibraryConfigurator>, converter:IConverter, output:string)
+    + Run() : void
+}
+@enduml

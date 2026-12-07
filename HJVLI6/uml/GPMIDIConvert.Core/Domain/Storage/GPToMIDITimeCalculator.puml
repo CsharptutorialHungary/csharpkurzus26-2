@@ -1,0 +1,7 @@
+@startuml
+class GPToMIDITimeCalculator {
+    + CalculateMeasureTicks(timeSignature:string, ticksperquarternote:int) : long
+    + CalculateRhythmTicks(rhythm:GPIFRhythm, ticksperquarternote:int) : long
+}
+ITimingCalculator <|-- GPToMIDITimeCalculator
+@enduml

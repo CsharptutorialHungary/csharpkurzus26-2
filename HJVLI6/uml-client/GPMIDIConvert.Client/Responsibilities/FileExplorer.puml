@@ -1,0 +1,7 @@
+@startuml
+class FileExplorer {
+    + FileExplorer(startingDirectory:string)
+    + SelectFile() : string
+}
+IFileExplorer <|-- FileExplorer
+@enduml

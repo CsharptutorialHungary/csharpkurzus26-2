@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="GPMIDIConvert.Client/GPMIDIConvert.Client.csproj" />
+  <Project Path="GPMIDIConvert.Core/GPMIDIConvert.Core.csproj" />
+  <Project Path="GPMIDIConvert.Tests/GPMIDIConvert.Tests.csproj" Id="0e127e6c-9431-43d2-a6dc-9de616e24254" />
+</Solution>

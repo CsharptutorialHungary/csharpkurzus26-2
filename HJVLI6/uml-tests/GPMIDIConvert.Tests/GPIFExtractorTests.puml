@@ -1,0 +1,5 @@
+@startuml
+class GPIFExtractorTests {
+    + ExtractGpifXmlAsync_ArchiveMissingScoreGpif_ThrowsInvalidDataException() : void
+}
+@enduml

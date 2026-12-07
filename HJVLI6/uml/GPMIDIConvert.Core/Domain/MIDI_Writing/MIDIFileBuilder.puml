@@ -1,0 +1,6 @@
+@startuml
+class MIDIFileBuilder {
+    + WriteToFile(score:MIDIScore, outputPath:string, overwrite:bool) : void
+}
+IMIDIFileBuilder <|-- MIDIFileBuilder
+@enduml

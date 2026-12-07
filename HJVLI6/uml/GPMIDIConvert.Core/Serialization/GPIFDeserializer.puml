@@ -1,0 +1,5 @@
+@startuml
+class GPIFDeserializer {
+    + Deserialize(xmlContent:string) : GPIF
+}
+@enduml

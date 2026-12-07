@@ -1,0 +1,24 @@
+@startuml
+class ShreddageThreeJupiter {
+    + <<override>> LibraryName : string <<get>>
+    + ShreddageThreeJupiter(config:ShreddageThreeJupiterConfig?)
+    + <<override>> ProcessNoteArticulation(track:GuitarProTrack, note:GuitarProNote, channel:int, eventList:List<MIDIEvent>) : void
+    + ExtendHopoorSlideNote(note:GuitarProNote) : long
+}
+class KeySwitches <<static>> {
+    + <<const>> Sustain : int = 12
+    + <<const>> PalmMute : int = 13
+    + <<const>> DeadNote : int = 18
+    + <<const>> Tapping : int = 19
+    + <<const>> Harmonic : int = 20
+    + <<const>> PinchHarmonic : int = 21
+    + <<const>> LegatoSlideBetweenNotes : int = 29
+    + <<const>> SlideInNOut : int = 31
+    + <<const>> DownPick : int = 109
+    + <<const>> AlternatePick : int = 110
+    + <<const>> EconomyPick : int = 111
+}
+InstrumentProfile <|-- ShreddageThreeJupiter
+ShreddageThreeJupiter o-> "Tuning" GuitarTuning
+ShreddageThreeJupiter +-- KeySwitches
+@enduml

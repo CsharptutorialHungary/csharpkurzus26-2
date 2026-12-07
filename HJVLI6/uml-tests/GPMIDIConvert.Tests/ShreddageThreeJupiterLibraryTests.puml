@@ -1,0 +1,11 @@
+@startuml
+class ShreddageThreeJupiterLibraryTests {
+    + SetUp() : void
+    - Standard6StringTuning() : GuitarTuning
+    + processNoteArticulation_HopoOrigin_ExtendsNoteBy40TicksAndSetsVelocityTo60() : void
+    + processNoteArticulation_ShiftSlideFlag1_EmitsSlideKeyswitchAndOverlaps() : void
+    + processNoteArticulation_PalmMuteChain_EmitsKeyswitchOnlyOnFirstNote() : void
+    + createTracks_FirstNoteAtTick0_DoesNotThrowNullReferenceException() : void
+}
+ShreddageThreeJupiterLibraryTests o-> "_profile" ShreddageThreeJupiter
+@enduml

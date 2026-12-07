@@ -1,0 +1,13 @@
+@startuml
+class GuitarString <<sealed>> <<record>> {
+    + StringIndex : int <<get>> <<init>>
+    + MidiPitch : int <<get>> <<init>>
+    + maxFret : int <<get>> <<init>>
+}
+class GuitarTuning <<sealed>> <<record>> {
+    + SupportsNote(stringIndex:int, midiPitch:int) : bool
+}
+class "IEnumerable`1"<T> {
+}
+GuitarTuning --> "Strings<GuitarString>" "IEnumerable`1"
+@enduml
