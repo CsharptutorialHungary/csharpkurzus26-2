@@ -10,5 +10,8 @@
     <ItemGroup>
       <ProjectReference Include="..\CICTrophyEvaluation.Core\CICTrophyEvaluation.Core.csproj" />
     </ItemGroup>
+    <ItemGroup>
+      <InternalsVisibleTo Include="CICTrophyEvaluation.Tests" />
+    </ItemGroup>
 
 </Project>

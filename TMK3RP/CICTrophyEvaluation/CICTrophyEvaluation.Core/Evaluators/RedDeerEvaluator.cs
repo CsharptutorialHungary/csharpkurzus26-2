@@ -10,7 +10,8 @@ namespace CICTrophyEvaluation.Core.Evaluators;
 public sealed class RedDeerEvaluator : ITrophyEvaluator
 {
     public string SpeciesName => "Red Deer";
-    
+
+    // Placeholder CIC thresholds — update when finalizing medal cutoffs
     private MedalThresholds Thresholds { get; } = new(Bronze: 170.0, Silver: 190.0, Gold: 210.0);
 
     public IReadOnlyList<MetricDefinition> Metrics { get; } =
