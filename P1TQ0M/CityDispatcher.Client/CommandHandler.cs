@@ -58,6 +58,10 @@ internal class CommandHandler
                     ShowConnections();
                     break;
 
+                case "save":
+                    SaveNetwork();
+                    break;
+
                 default:
                     Console.WriteLine("Unknown command.");
                     break;
@@ -75,6 +79,7 @@ internal class CommandHandler
         Console.WriteLine("clear - Clear the console");
         Console.WriteLine("connect - Connect two cities");
         Console.WriteLine("connections - List all connections");
+        Console.WriteLine("save - Save the network");
         Console.WriteLine("exit - Exit the application");
     }
 
@@ -305,6 +310,30 @@ internal class CommandHandler
             City secondCity = _network.GetCity(connection.SecondCityId);
 
             Console.WriteLine($"{firstCity.Name} - {secondCity.Name} | {connection.TransportType} | {connection.Distance:F2} km");
+        }
+    }
+
+    private void SaveNetwork()
+    {
+        if (_network == null)
+        {
+            Console.WriteLine("No network exists.");
+            return;
+        }
+
+        try
+        {
+            SaveManager.Save(_network, "network.json");
+
+            Console.WriteLine("Network successfully saved.");
+        }
+        catch (IOException e)
+        {
+            Console.WriteLine($"File error: {e.Message}");
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            Console.WriteLine($"Access error: {e.Message}");
         }
     }
 }
