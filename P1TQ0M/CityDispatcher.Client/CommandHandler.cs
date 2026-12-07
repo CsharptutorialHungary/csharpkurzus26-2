@@ -30,6 +30,10 @@ internal class CommandHandler
                     Console.WriteLine("Exiting.");
                     return;
 
+                case "new":
+                    CreateNetwork();
+                    break;
+
                 default:
                     Console.WriteLine("Unknown command.");
                     break;
@@ -40,6 +44,39 @@ internal class CommandHandler
     private void ShowHelp()
     {
         Console.WriteLine("Available commands:");
+        Console.WriteLine("new - Create new network");
         Console.WriteLine("exit - Exit the application");
+    }
+
+    private void CreateNetwork()
+    {
+        if (_network != null)
+        {
+            Console.WriteLine("Network already exists.");
+            return;
+        }
+
+        Console.Write("Capital name: ");
+        string? name = Console.ReadLine();
+
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            Console.WriteLine("Invalid city name.");
+            return;
+        }
+
+        Console.Write("Population: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int population) || population <= 0)
+        {
+            Console.WriteLine("Invalid population.");
+            return;
+        }
+
+        City capital = new City(name.Trim(), population, new Position(0, 0));
+
+        _network = new TransportNetwork(capital);
+
+        Console.WriteLine("Network created.");
     }
 }
